@@ -44,7 +44,8 @@
 
     .app-img-container {
         width: 100%;
-        height: 160px;
+        aspect-ratio: 400 / 160;
+        height: auto;
         overflow: hidden;
         border-bottom: 1px solid var(--border-color);
         position: relative;
@@ -53,8 +54,8 @@
     .app-img-container img,
     .app-img-container svg {
         width: 100%;
-        aspect-ratio: 400 / 160;
-        object-fit: cover;
+        height: 100%;
+        object-fit: contain;
         display: block;
         filter: grayscale(60%) opacity(0.85);
         transition:

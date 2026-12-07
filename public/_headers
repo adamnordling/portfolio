@@ -15,15 +15,38 @@
   Cache-Control: public, max-age=31536000, immutable
   Server-Timing: cfEdge;desc="Cloudflare Edge"
 
+/assets/svg/*
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Type: image/svg+xml; charset=utf-8
+  Server-Timing: cfEdge;desc="Cloudflare Edge"
+
+/assets/og-image.png
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+  Server-Timing: cfEdge;desc="Cloudflare Edge"
+
+/assets/favicons/*
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+  Server-Timing: cfEdge;desc="Cloudflare Edge"
+
+/assets/*.pdf
+  ! Cache-Control
+  Content-Type: application/pdf
+  Content-Disposition: inline
+  Cache-Control: public, max-age=0, must-revalidate
+
+/favicon.svg
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+  Server-Timing: cfEdge;desc="Cloudflare Edge"
+
+
 /manifest.webmanifest
   ! Cache-Control
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
   Content-Type: application/manifest+json; charset=utf-8
-  Server-Timing: cfEdge;desc="Cloudflare Edge"
-
-/favicon.ico
-  ! Cache-Control
-  Cache-Control: public, max-age=604800
   Server-Timing: cfEdge;desc="Cloudflare Edge"
 
 /robots.txt
@@ -43,11 +66,6 @@
   Cache-Control: public, max-age=86400
   Content-Type: text/plain; charset=utf-8
   Server-Timing: cfEdge;desc="Cloudflare Edge"
-
-/assets/*.pdf
-  Content-Type: application/pdf
-  Content-Disposition: inline
-  Cache-Control: public, max-age=31536000, immutable
 
 /health
   Content-Type: application/json; charset=utf-8

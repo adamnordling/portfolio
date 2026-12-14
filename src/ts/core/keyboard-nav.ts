@@ -1,4 +1,4 @@
-import { qs, qsa, on } from '../utils/dom';
+import { qs, qsa, on, isTwoPanel, scrollBehavior } from '../utils/dom';
 
 let lastFocusedElement: HTMLElement | null = null;
 
@@ -105,7 +105,7 @@ export function initKeyboardNav(): (e: KeyboardEvent, activeEl: HTMLElement | nu
         }
 
         // 3. Global Desktop Tab & Arrow Sequence
-        if (window.innerWidth > 1250 && (e.key === 'Tab' || e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+        if (isTwoPanel() && (e.key === 'Tab' || e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
             const isForward = e.key === 'Tab' ? !e.shiftKey : e.key === 'ArrowDown';
             const skipLink = qs('.skip-link');
             const topHeaderElements = getTopHeaderElements();
@@ -140,12 +140,12 @@ export function initKeyboardNav(): (e: KeyboardEvent, activeEl: HTMLElement | nu
             // Scroll panel if whole panel target is focused
             if (rightPanel && activeEl === rightPanel && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
                 e.preventDefault();
-                rightPanel.scrollBy({ top: isForward ? 140 : -140, behavior: 'smooth' });
+                rightPanel.scrollBy({ top: isForward ? 140 : -140, behavior: scrollBehavior() });
                 return;
             }
             if (leftPanel && activeEl === leftPanel && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
                 e.preventDefault();
-                leftPanel.scrollBy({ top: isForward ? 140 : -140, behavior: 'smooth' });
+                leftPanel.scrollBy({ top: isForward ? 140 : -140, behavior: scrollBehavior() });
                 return;
             }
 
@@ -153,7 +153,7 @@ export function initKeyboardNav(): (e: KeyboardEvent, activeEl: HTMLElement | nu
             if ((!activeEl || activeEl === document.body) && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
                 e.preventDefault();
                 if (activeScrollTarget) {
-                    activeScrollTarget.scrollBy({ top: isForward ? 140 : -140, behavior: 'smooth' });
+                    activeScrollTarget.scrollBy({ top: isForward ? 140 : -140, behavior: scrollBehavior() });
                 }
                 return;
             }

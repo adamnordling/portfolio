@@ -7,6 +7,11 @@
         margin-bottom: 28px;
     }
 
+    /* An open bubble paints above the portrait (z-index 120 to 125) */
+    .section-edu:has(.has-bubble-open) {
+        z-index: 130;
+    }
+
     .education-list {
         list-style: none;
         padding-left: 0;

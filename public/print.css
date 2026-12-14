@@ -16,6 +16,13 @@
     }
 
     body {
+        /* The light theme's colours: dark theme text would print pale on white paper */
+        --text-primary: #20222b;
+        --text-secondary: #3a3d48;
+        --text-muted: #535766;
+        --accent: #1d4ed8;
+        --card-bg: #ffffff;
+        --border-color: #c9ccd5;
         background: #ffffff !important;
         color: #000000 !important;
         font-size: 11pt;

@@ -6,6 +6,11 @@
         contain: none;
     }
 
+    /* An open bubble paints above the portrait */
+    .section-skills:has(.has-bubble-open) {
+        z-index: 130;
+    }
+
     /* 2 rena kolumner med tunna linjer */
     .skills-grid {
         display: grid;

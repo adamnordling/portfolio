@@ -1,4 +1,4 @@
-import { qs, qsa, on } from '../utils/dom';
+import { qs, qsa, on, prefersReducedMotion } from '../utils/dom';
 
 export function initProjectFilter(): void {
     const filterDropdown = qs('.filter-dropdown');
@@ -50,7 +50,7 @@ export function initProjectFilter(): void {
                     if (e.detail === 0) cards.find(card => card.style.display !== 'none')?.focus();
                 };
 
-                if ('startViewTransition' in document) {
+                if ('startViewTransition' in document && !prefersReducedMotion()) {
                     document.startViewTransition(update);
                 } else {
                     update();

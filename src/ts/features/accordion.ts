@@ -1,4 +1,4 @@
-import { qs, qsa, on } from '../utils/dom';
+import { qs, qsa, on, isTwoPanel, onScrolledOut } from '../utils/dom';
 import type { Popup } from './popup';
 
 interface AccordionOptions {
@@ -117,7 +117,7 @@ export function initAccordion({ section, groupSelector, headerSelector, itemSele
     window.addEventListener(
         'scroll',
         () => {
-            if (window.innerWidth > 1250) return;
+            if (isTwoPanel()) return;
             popup.close();
             collapseAtBottom(document.documentElement);
         },
@@ -135,15 +135,4 @@ export function initAccordion({ section, groupSelector, headerSelector, itemSele
     );
 
     onScrolledOut(section, collapse);
-}
-
-/** Runs when the element leaves view, whether the page or a desktop panel scrolls. */
-export function onScrolledOut(element: HTMLElement, callback: (entry: IntersectionObserverEntry) => void): void {
-    if (typeof IntersectionObserver === 'undefined') return;
-
-    new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) callback(entry);
-        });
-    }).observe(element);
 }

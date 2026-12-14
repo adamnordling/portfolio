@@ -288,11 +288,4 @@
             display: none;
         }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-        html,
-        .scroll-box {
-            scroll-behavior: auto;
-        }
-    }
 }

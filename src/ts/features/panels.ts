@@ -1,3 +1,4 @@
+import { isTwoPanel } from '../utils/dom';
 import { isModalOpen } from './modal';
 
 export function initPanels(): void {
@@ -61,7 +62,7 @@ function initZoneScrolling(): void {
     window.addEventListener(
         'wheel',
         (e: WheelEvent) => {
-            if (window.innerWidth <= 1250) return;
+            if (!isTwoPanel()) return;
 
             // 1. Never scroll background if CV Modal is open
             if (isModalOpen()) return;

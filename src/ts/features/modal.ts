@@ -2,6 +2,9 @@ import { qs, qsa, on } from '../utils/dom';
 
 let previousActiveElement: HTMLElement | null = null;
 
+/** Everything the open CV covers. */
+const BEHIND_MODAL = '.portfolio-wrapper, .site-header, .mobile-footer, .skip-link';
+
 function getFocusableElements(element: HTMLElement): HTMLElement[] {
     return qsa('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', element).filter(
         el => !el.hasAttribute('disabled') && el.getAttribute('aria-hidden') !== 'true'
@@ -10,12 +13,13 @@ function getFocusableElements(element: HTMLElement): HTMLElement[] {
 
 export function openModal(): void {
     const cvModal = qs('#cv-modal');
-    const mainContent = qs('.portfolio-wrapper');
     if (!cvModal) return;
 
-    if (mainContent) mainContent.setAttribute('inert', '');
-
+    // Read before `inert` takes focus away from it
     previousActiveElement = document.activeElement as HTMLElement | null;
+    qsa(BEHIND_MODAL).forEach(el => {
+        el.setAttribute('inert', '');
+    });
     const cvIframe = cvModal.querySelector('iframe');
 
     if (cvIframe && !cvIframe.getAttribute('src')) {
@@ -33,10 +37,11 @@ export function openModal(): void {
 
 export function closeModal(): void {
     const cvModal = qs('#cv-modal');
-    const mainContent = qs('.portfolio-wrapper');
     if (!cvModal) return;
 
-    if (mainContent) mainContent.removeAttribute('inert');
+    qsa(BEHIND_MODAL).forEach(el => {
+        el.removeAttribute('inert');
+    });
 
     cvModal.classList.remove('is-open');
     cvModal.setAttribute('aria-hidden', 'true');

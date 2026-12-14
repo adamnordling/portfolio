@@ -44,6 +44,12 @@ function setLanguage(lang: Language): void {
 }
 
 export function toggleLanguage(): void {
+    // A ?lang= left in the address would undo this choice on reload
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('lang')) {
+        url.searchParams.delete('lang');
+        window.history.replaceState(window.history.state, '', url);
+    }
     setLanguage(currentLanguage() === 'sv' ? 'en' : 'sv');
 }
 

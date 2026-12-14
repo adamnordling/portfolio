@@ -1,4 +1,4 @@
-import { qs, on } from '../utils/dom';
+import { qs, on, isTwoPanel } from '../utils/dom';
 
 interface CachedRect {
     pageLeft: number;
@@ -151,7 +151,7 @@ export function initCanvasBackground(): void {
     function cacheDocumentExclusions(): void {
         cachedExclusionRects = [];
         // Single column layouts skip text clearance: measuring costs more than it shows
-        if (window.innerWidth <= 1250) {
+        if (!isTwoPanel()) {
             updateViewportExclusionsMath();
             return;
         }
@@ -215,7 +215,7 @@ export function initCanvasBackground(): void {
     function updateViewportExclusionsMath(): void {
         const rightPanelEl = document.querySelector<HTMLElement>('#projects-view');
         const leftPanelEl = document.querySelector<HTMLElement>('.left-panel');
-        const isDesktop = window.innerWidth > 1250 && leftPanelEl !== null;
+        const isDesktop = isTwoPanel() && leftPanelEl !== null;
 
         const windowScrollY = window.scrollY;
         const leftScrollY = isDesktop ? leftPanelEl.scrollTop : 0;
@@ -257,7 +257,7 @@ export function initCanvasBackground(): void {
     function rebuildDotGridCache(): void {
         cachedGridDots = [];
         isLayerStale = true;
-        const isMobile = width <= 1250;
+        const isMobile = !isTwoPanel(width);
         const maxZone = TEXT_CLEARANCE + FADE_ZONE;
         const maxZoneSq = maxZone * maxZone;
         const clearSq = TEXT_CLEARANCE * TEXT_CLEARANCE;
@@ -341,7 +341,7 @@ export function initCanvasBackground(): void {
         wrapperLeft = rect.left;
         wrapperRight = rect.right;
 
-        const divider = window.innerWidth > 1250 ? qs('.panel-divider')?.getBoundingClientRect() : undefined;
+        const divider = isTwoPanel() ?qs('.panel-divider')?.getBoundingClientRect() : undefined;
         dividerX = divider ? divider.left + divider.width / 2 : null;
 
         if (hasMeasuredExclusions) {
@@ -366,8 +366,8 @@ export function initCanvasBackground(): void {
 
     function initCanvasDimensions(): void {
         if (!canvas) return;
-        // On mobile (<= 1250px), bypass getBoundingClientRect() to avoid forced layout during bootup
-        if (window.innerWidth <= 1250) {
+        // On mobile, bypass getBoundingClientRect() to avoid forced layout during bootup
+        if (!isTwoPanel()) {
             width = canvas.width = window.innerWidth;
             height = canvas.height = window.innerHeight;
             wrapperLeft = 0;
@@ -406,7 +406,7 @@ export function initCanvasBackground(): void {
 
     /** Only the two panel layout clears dots around text, so elsewhere scrolling and edits change nothing. */
     function followsContent(): boolean {
-        return hasMeasuredExclusions && window.innerWidth > 1250;
+        return hasMeasuredExclusions && isTwoPanel();
     }
 
     function handleSmoothScroll(): void {
@@ -548,7 +548,7 @@ export function initCanvasBackground(): void {
         if (!ctx || !layerCtx || width === 0 || height === 0) return;
 
         const isLight = document.body.classList.contains('light-theme');
-        const touchRadius = width <= 1250 ? 100 : 140;
+        const touchRadius = isTwoPanel(width) ? 140 : 100;
         const touchRadiusSq = touchRadius * touchRadius;
         const defaultAlpha = (isLight ? LIGHT_BASE_ALPHA : DARK_BASE_ALPHA) * 0.7;
         const baseColor = `rgba(${isLight ? '0, 0, 0' : '255, 255, 255'}, ${defaultAlpha.toString()})`;

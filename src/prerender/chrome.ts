@@ -28,6 +28,9 @@ export const THEME_SCRIPT = `<script>
                     const v = f === 'serif' ? '--font-serif' : f === 'monospace' ? '--font-mono' : '';
                     if (v) document.documentElement.style.setProperty('--font-stack', 'var(' + v + ')');
                 } catch {}
+                // The browser's own bar follows the site's theme, not the system's
+                const c = document.body.classList.contains('light-theme') ? '#dfe1e6' : '#16181d';
+                document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', c));
             })();
         </script>`;
 

@@ -1,5 +1,4 @@
-import { on, qs, qsa } from '../utils/dom';
-import { onScrolledOut } from './accordion';
+import { on, qs, qsa, isTwoPanel, onScrolledOut, scrollBehavior } from '../utils/dom';
 
 /** On desktop, a pointer this far from an open card means it is no longer being read. */
 const LEAVE_DISTANCE = 500;
@@ -7,10 +6,9 @@ const LEAVE_DISTANCE = 500;
 /** Scrolls back to the title if it is above the screen, so the text is read from its start. */
 function revealTitle(card: HTMLElement): void {
     const title = qs('h3', card);
-    if (window.innerWidth > 1250 || !title || title.getBoundingClientRect().top >= 0) return;
+    if (isTwoPanel() || !title || title.getBoundingClientRect().top >= 0) return;
 
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    title.scrollIntoView({ block: 'start', behavior: still ? 'instant' : 'smooth' });
+    title.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
 }
 
 /** "Read more" on the project cards. */
@@ -56,14 +54,14 @@ export function initProjectText(): void {
         });
 
         on(document, 'click', (e: MouseEvent) => {
-            if (window.innerWidth > 1250 && !card.contains(e.target as Node)) setExpanded(false);
+            if (isTwoPanel() && !card.contains(e.target as Node)) setExpanded(false);
         });
 
         on(
             document,
             'mousemove',
             (e: MouseEvent) => {
-                if (window.innerWidth <= 1250 || !card.classList.contains('is-expanded')) return;
+                if (!isTwoPanel() ||!card.classList.contains('is-expanded')) return;
 
                 const { left, right, top, bottom } = card.getBoundingClientRect();
                 const dx = Math.max(left - e.clientX, 0, e.clientX - right);

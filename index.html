@@ -15,11 +15,6 @@
         <link rel="canonical" href="https://adamnordling.se/" />
         <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-        <!-- Language Alternatives -->
-        <link rel="alternate" hreflang="en" href="https://adamnordling.se/?lang=en" />
-        <link rel="alternate" hreflang="sv" href="https://adamnordling.se/?lang=sv" />
-        <link rel="alternate" hreflang="x-default" href="https://adamnordling.se/" />
-
         <!-- 2. CRITICAL RENDERING PATH -->
         <link
             rel="preload"
@@ -759,8 +754,8 @@
                                     class="project-search-field"
                                     placeholder="Search projects"
                                     data-sv-placeholder="Sök projekt"
-                                    aria-label="Search projects by keyword"
-                                    data-sv-aria-label="Sök projekt på nyckelord"
+                                    aria-label="Search projects by name"
+                                    data-sv-aria-label="Sök projekt på namn"
                                     autocomplete="off"
                                 />
                             </div>
@@ -775,12 +770,13 @@
                                     aria-expanded="false"
                                     aria-label="Filter projects by category"
                                     data-sv-aria-label="Filtrera projekt efter kategori"
+                                    aria-describedby="filter-selected"
                                 >
                                     <span class="filter-prefix">
                                         <span lang="en">Category:</span>
                                         <span lang="sv">Kategori:</span>
                                     </span>
-                                    <span class="filter-selected">
+                                    <span class="filter-selected" id="filter-selected">
                                         <span lang="en">
                                             <span class="filter-label-desktop">All Projects</span>
                                             <span class="filter-label-mobile">All</span>

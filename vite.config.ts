@@ -1,6 +1,27 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
 import { minify } from 'html-minifier-terser';
+import { LANG_SCRIPT, THEME_SCRIPT } from './src/prerender/chrome.ts';
 import { renderSections } from './src/prerender/render.ts';
+
+/** public/_headers allows the inline scripts by hash, so a stale one would block them in production. */
+function checkScriptHashes(): Plugin {
+    return {
+        name: 'check-script-hashes',
+        apply: 'build',
+        buildStart(): void {
+            const headers = readFileSync(new URL('./public/_headers', import.meta.url), 'utf8');
+
+            for (const [name, script] of Object.entries({ LANG_SCRIPT, THEME_SCRIPT })) {
+                // The minifier trims the content, and the browser hashes what is left
+                const content = script.replace(/^<script>|<\/script>$/g, '').trim();
+                const hash = `'sha256-${createHash('sha256').update(content).digest('base64')}'`;
+                if (!headers.includes(hash)) this.error(`public/_headers is missing ${hash} for ${name}`);
+            }
+        }
+    };
+}
 
 /** Fills the `<!-- build:name -->` markers in index.html, in dev and in the build. */
 function renderSectionsPlugin(): Plugin {
@@ -44,7 +65,7 @@ export default defineConfig({
     base: '/',
     root: './',
     publicDir: 'public',
-    plugins: [renderSectionsPlugin(), inlineAndMinifyHtml()],
+    plugins: [checkScriptHashes(), renderSectionsPlugin(), inlineAndMinifyHtml()],
     build: {
         outDir: 'dist',
         emptyOutDir: true,

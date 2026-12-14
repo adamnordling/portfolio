@@ -1,4 +1,4 @@
-import { qs, qsa, on, closeMenus } from '../utils/dom';
+import { qs, qsa, on, closeMenus, isTwoPanel, scrollBehavior } from '../utils/dom';
 import { areHotkeysEnabled, handlePageHotkey, initHotkeyToggle } from './hotkeys';
 import { initKeyboardNav, isProfileMenuOpen } from './keyboard-nav';
 import { openModal, closeModal, isModalOpen } from '../features/modal';
@@ -70,10 +70,10 @@ function initBackToTop(): void {
     qsa('a[href="#main-content"], a[href="#top"], .return-to-top').forEach(link => {
         on(link, 'click', (e: MouseEvent) => {
             e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            if (window.innerWidth > 1250) {
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
+            if (isTwoPanel()) {
                 panels.forEach(panel => {
-                    panel.scrollTo({ top: 0, behavior: 'smooth' });
+                    panel.scrollTo({ top: 0, behavior: scrollBehavior() });
                 });
             }
             mainContent?.focus({ preventScroll: true });

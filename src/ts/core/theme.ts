@@ -1,4 +1,4 @@
-import { qs, on } from '../utils/dom';
+import { qs, qsa, on } from '../utils/dom';
 import { readStorage, writeStorage } from '../utils/storage';
 
 type FontType = 'default' | 'serif' | 'monospace';
@@ -30,6 +30,9 @@ export function toggleTheme(): void {
     const isLight = document.body.classList.toggle('light-theme');
     const theme = isLight ? 'light' : 'dark';
     writeStorage('site_theme', theme);
+    qsa('meta[name="theme-color"]').forEach(meta => {
+        meta.setAttribute('content', isLight ? '#dfe1e6' : '#16181d');
+    });
     window.dispatchEvent(new CustomEvent('site:themechange', { detail: { theme } }));
 }
 

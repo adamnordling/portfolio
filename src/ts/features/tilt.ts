@@ -1,10 +1,8 @@
-import { qs, on } from '../utils/dom';
+import { qs, on, prefersReducedMotion } from '../utils/dom';
 
+/** Tilts the portrait towards a hovering mouse or a pressing finger. */
 export function initCardTilt(): void {
-    // Only run on desktop devices with hover and a mouse pointer
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        return;
-    }
+    if (prefersReducedMotion()) return;
 
     const container = qs('.profile-card-container');
     const card = qs('.profile-card-inner');
@@ -22,7 +20,8 @@ export function initCardTilt(): void {
     let isHovering = false;
     let rafId: number | null = null;
 
-    on(cardContainer, 'mouseenter', () => {
+    // For touch, enter and leave come with the press and the release, or when a scroll takes over
+    on(cardContainer, 'pointerenter', () => {
         containerRect = cardContainer.getBoundingClientRect();
         isHovering = true;
         cardElement.style.transition = 'transform 120ms ease-out, box-shadow 200ms ease-out';
@@ -69,21 +68,23 @@ export function initCardTilt(): void {
         rafId = null;
     }
 
-    on(
-        cardContainer,
-        'mousemove',
-        (e: MouseEvent) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
+    const track = (e: PointerEvent): void => {
+        // Tapping the menu below the portrait must not swing it away under the finger
+        if (e.pointerType !== 'mouse' && (e.target as Element).closest('.profile-img-menu')) return;
 
-            if (rafId === null) {
-                rafId = requestAnimationFrame(updateTilt);
-            }
-        },
-        { passive: true }
-    );
+        mouseX = e.clientX;
+        mouseY = e.clientY;
 
-    on(cardContainer, 'mouseleave', () => {
+        if (rafId === null) {
+            rafId = requestAnimationFrame(updateTilt);
+        }
+    };
+
+    // A finger that holds still sends no move
+    on(cardContainer, 'pointerdown', track, { passive: true });
+    on(cardContainer, 'pointermove', track, { passive: true });
+
+    on(cardContainer, 'pointerleave', () => {
         isHovering = false;
         containerRect = null;
         if (rafId !== null) {

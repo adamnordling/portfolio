@@ -168,8 +168,7 @@
             contain-intrinsic-size: 0 450px;
         }
 
-        .section-edu:has(.has-bubble-open),
-        .section-edu.has-active-bubble {
+        .section-edu:has(.has-bubble-open) {
             content-visibility: visible;
             contain: none;
             z-index: 1000;
@@ -180,8 +179,7 @@
             contain-intrinsic-size: 0 500px;
         }
 
-        .section-skills:has(.has-bubble-open),
-        .section-skills.has-active-bubble {
+        .section-skills:has(.has-bubble-open) {
             content-visibility: visible;
             contain: none;
             z-index: 1000;

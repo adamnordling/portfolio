@@ -43,6 +43,31 @@ export function whenIdle(callback: () => void): void {
     }
 }
 
+/** The side by side desktop layout. The stylesheets break at the same width. */
+export function isTwoPanel(width = window.innerWidth): boolean {
+    return width > 1250;
+}
+
+export function prefersReducedMotion(): boolean {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+/** For scripted scrolling: an explicit `smooth` would override the stylesheet. */
+export function scrollBehavior(): ScrollBehavior {
+    return prefersReducedMotion() ? 'instant' : 'smooth';
+}
+
+/** Runs when the element leaves view, whether the page or a desktop panel scrolls. */
+export function onScrolledOut(element: HTMLElement, callback: (entry: IntersectionObserverEntry) => void): void {
+    if (typeof IntersectionObserver === 'undefined') return;
+
+    new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) callback(entry);
+        });
+    }).observe(element);
+}
+
 /** Closes the language, filter and portrait menus. */
 export function closeMenus(): void {
     qsa('.menu-open, .profile-menu-open').forEach(el => {

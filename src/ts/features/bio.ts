@@ -1,5 +1,4 @@
-import { qs, on } from '../utils/dom';
-import { onScrolledOut } from './accordion';
+import { qs, on, onScrolledOut } from '../utils/dom';
 
 function setExpanded(bioCard: HTMLElement, expanded: boolean): void {
     bioCard.classList.toggle('is-expanded', expanded);

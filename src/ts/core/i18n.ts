@@ -59,6 +59,14 @@ function initDropdownInteractions(): void {
         });
     }
 
+    // Tabbing out of the menu closes it
+    on(filterDropdown, 'focusout', (e: FocusEvent) => {
+        if (e.relatedTarget && !filterDropdown?.contains(e.relatedTarget as Node)) {
+            filterDropdown?.classList.remove('menu-open');
+            filterTrigger?.setAttribute('aria-expanded', 'false');
+        }
+    });
+
     on(document, 'click', () => {
         qsa('.menu-open').forEach(el => {
             el.classList.remove('menu-open');

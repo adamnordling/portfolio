@@ -51,7 +51,7 @@ export function initProjectFilter(): void {
     // 3. Category button selection
     if (filterButtons.length > 0) {
         filterButtons.forEach(button => {
-            on(button, 'click', () => {
+            on(button, 'click', (e: MouseEvent) => {
                 filterButtons.forEach(btn => {
                     btn.classList.remove('active');
                     btn.setAttribute('aria-pressed', 'false');
@@ -76,12 +76,16 @@ export function initProjectFilter(): void {
                     `;
                 }
 
-                if ('startViewTransition' in document) {
-                    document.startViewTransition(() => {
-                        applyFilters();
-                    });
-                } else {
+                // Chosen by keyboard: carry focus on to the first project, once it is showing
+                const update = (): void => {
                     applyFilters();
+                    if (e.detail === 0) cards.find(card => card.style.display !== 'none')?.focus();
+                };
+
+                if ('startViewTransition' in document) {
+                    document.startViewTransition(update);
+                } else {
+                    update();
                 }
 
                 filterDropdown?.classList.remove('menu-open');

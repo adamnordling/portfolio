@@ -154,7 +154,8 @@
         border: none;
     }
 
-    .desc-hint:hover {
+    .desc-hint:hover,
+    .app-card:not(.fits) .desc-clamp:hover + .desc-hint {
         text-decoration: underline;
         text-underline-offset: 4px;
     }

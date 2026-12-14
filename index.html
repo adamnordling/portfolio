@@ -476,15 +476,6 @@
                                         <span lang="en">View</span>
                                         <span lang="sv">Visa</span>
                                     </button>
-                                    <span class="cv-divider">/</span>
-                                    <a
-                                        href="./assets/resume.pdf"
-                                        download="Adam_Nordling_CV.pdf"
-                                        class="cv-btn"
-                                    >
-                                        <span lang="en">Download</span>
-                                        <span lang="sv">Ladda ner</span>
-                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -884,28 +875,6 @@
                         <span lang="sv">Adam Nordling — CV</span>
                     </div>
                     <div class="cv-modal-actions">
-                        <!-- Native tab link fallback for iOS Safari / Mobile -->
-                        <a
-                            href="./assets/resume.pdf"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="btn-secondary cv-modal-download-btn"
-                        >
-                            <span lang="en">Open Tab ↗</span>
-                            <span lang="sv">Öppna flik ↗</span>
-                            <span class="sr-only"
-                                ><span lang="en"> (opens in new tab)</span
-                                ><span lang="sv"> (öppnas i ny flik)</span></span
-                            >
-                        </a>
-                        <a
-                            href="./assets/resume.pdf"
-                            download="Adam_Nordling_CV.pdf"
-                            class="btn-primary cv-modal-download-btn"
-                        >
-                            <span lang="en">Download PDF</span>
-                            <span lang="sv">Ladda ner PDF</span>
-                        </a>
                         <button
                             type="button"
                             class="cv-modal-close"
@@ -918,71 +887,10 @@
                     </div>
                 </div>
                 <div class="cv-modal-body">
-                    <!-- Desktop: Standard inbäddad iframe -->
-                    <iframe
-                        data-src="./assets/resume.pdf#page=1&navpanes=0&zoom=80"
-                        title="Adam Nordling Resume PDF Preview"
-                        data-sv-title="Förhandsvisning av Adam Nordlings CV"
-                    ></iframe>
-
-                    <!-- Mobil / Touch: Ersätter den blockerade iframen med en ren touch-panel -->
-                    <div class="cv-mobile-fallback">
-                        <div class="cv-fallback-icon" aria-hidden="true">
-                            <svg
-                                width="44"
-                                height="44"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.8"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                            >
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                                <polyline points="14 2 14 8 20 8"></polyline>
-                                <line x1="16" y1="13" x2="8" y2="13"></line>
-                                <line x1="16" y1="17" x2="8" y2="17"></line>
-                                <polyline points="10 9 9 9 8 9"></polyline>
-                            </svg>
-                        </div>
-                        <h3>
-                            <span lang="en">Mobile PDF Preview</span>
-                            <span lang="sv">PDF-visning på mobil</span>
-                        </h3>
-                        <p>
-                            <span lang="en"
-                                >Mobile browsers block embedded PDF documents. Open the document directly or download
-                                it:</span
-                            >
-                            <span lang="sv"
-                                >Mobila webbläsare blockerar inbäddade PDF-dokument. Öppna dokumentet direkt i en ny
-                                flik eller ladda ner det:</span
-                            >
-                        </p>
-                        <div class="cv-fallback-buttons">
-                            <a
-                                href="./assets/resume.pdf"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="btn-primary cv-fallback-btn"
-                            >
-                                <span lang="en">Open in New Tab ↗</span>
-                                <span lang="sv">Öppna i ny flik ↗</span>
-                                <span class="sr-only"
-                                    ><span lang="en"> (opens in new tab)</span
-                                    ><span lang="sv"> (öppnas i ny flik)</span></span
-                                >
-                            </a>
-                            <a
-                                href="./assets/resume.pdf"
-                                download="Adam_Nordling_CV.pdf"
-                                class="btn-secondary cv-fallback-btn"
-                            >
-                                <span lang="en">Download PDF</span>
-                                <span lang="sv">Ladda ner PDF</span>
-                            </a>
-                        </div>
-                    </div>
+                    <p class="cv-notice">
+                        <span lang="en">My CV is being updated and will be back shortly.</span>
+                        <span lang="sv">Mitt CV uppdateras och kommer snart tillbaka.</span>
+                    </p>
                 </div>
             </div>
         </div>

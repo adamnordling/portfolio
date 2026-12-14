@@ -85,6 +85,18 @@
         pointer-events: auto;
     }
 
+    /* While there is no CV file the window only needs room for a sentence */
+    .cv-modal-window:has(.cv-notice) {
+        height: auto;
+        max-width: 420px;
+    }
+
+    .cv-notice {
+        padding: 32px 24px;
+        text-align: center;
+        color: var(--text-secondary);
+    }
+
     .cv-modal-window {
         overscroll-behavior: contain;
         background: var(--card-bg);

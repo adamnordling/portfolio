@@ -127,7 +127,7 @@ function renderProject(project: Project, index: number): string {
                 <span class="status-dot"></span>
                 <span>${text(badge)}</span>
             </div>
-            <a ${href(url)} class="app-img-link" ${tooltip ? translated('title', tooltip) : ''} ${translated('aria-label', linkLabel)}>
+            <a ${href(url)} class="app-img-link" tabindex="-1" ${tooltip ? translated('title', tooltip) : ''} ${translated('aria-label', linkLabel)}>
                 ${renderImages(project, translated('alt', alt))}
             </a>
         </div>

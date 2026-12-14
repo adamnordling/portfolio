@@ -2,13 +2,6 @@ import { qs, qsa, on } from '../utils/dom';
 
 let lastFocusedElement: HTMLElement | null = null;
 
-// Helper: Find first visible project card
-function getFirstVisibleProjectCard(): HTMLElement | null {
-    const cards = qsa('.app-card');
-    const visible = cards.find(card => card.style.display !== 'none' && card.offsetWidth > 0);
-    return visible ?? cards[0] ?? null;
-}
-
 export function isProfileMenuOpen(): boolean {
     return qs('#profile-card')?.classList.contains('profile-menu-open') ?? false;
 }
@@ -38,6 +31,7 @@ function getMainContentElements(): HTMLElement[] {
             return false;
         }
         return (
+            el.tabIndex >= 0 &&
             el.offsetWidth > 0 &&
             el.offsetHeight > 0 &&
             !el.hidden &&
@@ -45,6 +39,10 @@ function getMainContentElements(): HTMLElement[] {
             !el.closest('[aria-hidden="true"]')
         );
     });
+}
+
+function isShown(el: HTMLElement): boolean {
+    return el.getClientRects().length > 0 && window.getComputedStyle(el).visibility !== 'hidden';
 }
 
 /** Tab and arrow-key order across the header and the two panels. */
@@ -89,91 +87,24 @@ export function initKeyboardNav(): (e: KeyboardEvent, activeEl: HTMLElement | nu
                 lastFocusedElement = cardTrigger;
             }
 
-            if (lastFocusedElement && document.contains(lastFocusedElement)) {
+            // Something since hidden cannot take focus, and preventing Tab would then strand the user
+            if (lastFocusedElement && isShown(lastFocusedElement)) {
                 e.preventDefault();
                 lastFocusedElement.focus();
                 return;
             }
         }
 
-        // 2. Category Selection with Enter
-        if ((e.key === 'Enter' || e.key === ' ') && activeEl && activeEl.classList.contains('filter-btn')) {
+        // 2. Arrows move within the category menu. Tab keeps its normal order
+        if (activeEl?.classList.contains('filter-btn') && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
             e.preventDefault();
-            activeEl.click();
-            requestAnimationFrame(() => {
-                const firstProject = getFirstVisibleProjectCard();
-                if (firstProject) firstProject.focus();
-            });
+            const filterBtns = qsa('.filter-btn');
+            const step = e.key === 'ArrowDown' ? 1 : -1;
+            filterBtns.at((filterBtns.indexOf(activeEl) + step) % filterBtns.length)?.focus();
             return;
         }
 
-        // 3. Category Navigation (Tab / Arrows)
-        if (
-            activeEl &&
-            activeEl.classList.contains('filter-btn') &&
-            (e.key === 'Tab' || e.key === 'ArrowDown' || e.key === 'ArrowUp')
-        ) {
-            const isForward = e.key === 'Tab' ? !e.shiftKey : e.key === 'ArrowDown';
-            const filterBtns = qsa('.filter-btn');
-            const currentIndex = filterBtns.indexOf(activeEl);
-
-            if (currentIndex !== -1) {
-                if (isForward) {
-                    if (currentIndex < filterBtns.length - 1) {
-                        e.preventDefault();
-                        filterBtns[currentIndex + 1]?.focus();
-                        return;
-                    } else {
-                        e.preventDefault();
-                        if (!filterBtns[0]?.classList.contains('active')) {
-                            filterBtns[0]?.click();
-                        }
-                        requestAnimationFrame(() => {
-                            const firstProject = getFirstVisibleProjectCard();
-                            if (firstProject) firstProject.focus();
-                        });
-                        return;
-                    }
-                } else {
-                    if (currentIndex > 0) {
-                        e.preventDefault();
-                        filterBtns[currentIndex - 1]?.focus();
-                        return;
-                    } else {
-                        e.preventDefault();
-                        if (!filterBtns[0]?.classList.contains('active')) {
-                            filterBtns[0]?.click();
-                        }
-                        const lastActivityItem = qs('.activity-feed a:last-child');
-                        if (lastActivityItem) {
-                            lastActivityItem.focus();
-                        } else if (leftPanel) {
-                            leftPanel.focus();
-                        }
-                        return;
-                    }
-                }
-            }
-        }
-
-        // 4. Backward navigation from first visible project card into Category filter
-        if (
-            activeEl &&
-            (e.key === 'ArrowUp' || (e.key === 'Tab' && e.shiftKey)) &&
-            activeEl.classList.contains('app-card') &&
-            activeEl === getFirstVisibleProjectCard()
-        ) {
-            const filterBtns = qsa('.filter-btn');
-            if (filterBtns.length > 0) {
-                e.preventDefault();
-                const dropdown = qs('.filter-dropdown');
-                if (dropdown) dropdown.classList.add('menu-open');
-                filterBtns.at(-1)?.focus();
-                return;
-            }
-        }
-
-        // 5. Global Desktop Tab & Arrow Sequence
+        // 3. Global Desktop Tab & Arrow Sequence
         if (window.innerWidth > 1250 && (e.key === 'Tab' || e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
             const isForward = e.key === 'Tab' ? !e.shiftKey : e.key === 'ArrowDown';
             const skipLink = qs('.skip-link');

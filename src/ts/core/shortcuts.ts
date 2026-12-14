@@ -38,15 +38,13 @@ export function initShortcuts(): void {
 
 function closeOnEscape(activeEl: HTMLElement | null): void {
     const cardTrigger = qs('#profile-card-trigger');
-    const shouldRefocusCard = cardTrigger !== null && isProfileMenuOpen();
+    // Closing a menu must not drop keyboard users back to the top of the page
+    let returnTo: HTMLElement | null = null;
+    if (isProfileMenuOpen()) returnTo = cardTrigger;
+    else if (activeEl?.closest('#projects-filter')) returnTo = qs('#active-filter-label');
 
     closeMenus();
-
-    if (shouldRefocusCard) {
-        cardTrigger.focus();
-    } else {
-        activeEl?.blur();
-    }
+    returnTo?.focus();
 }
 
 /** C opens the CV, 1-3 open the visible projects. */

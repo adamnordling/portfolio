@@ -62,7 +62,13 @@ export function initAccordion({ section, groupSelector, headerSelector, itemSele
     });
 
     on(document, 'keydown', (e: KeyboardEvent) => {
-        if (e.key === 'Escape') collapse();
+        if (e.key !== 'Escape') return;
+
+        // Focus inside a closing group would be lost, so it moves to the group's header
+        const active = document.activeElement;
+        const group = section.contains(active) ? active?.closest(groupSelector) : null;
+        collapse();
+        if (group) qs(headerSelector, group)?.focus();
     });
 
     window.addEventListener(

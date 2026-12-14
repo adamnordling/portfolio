@@ -79,9 +79,8 @@ function renderSkillGroup({ name, preview, skills }: SkillGroup): string {
 
 const LEGAL_LINKS = [
     { hash: '', en: 'Privacy', sv: 'Integritet' },
-    { hash: '#terms', en: 'Terms', sv: 'Villkor' },
     { hash: '#cookies', en: 'Cookies', sv: 'Kakor' },
-    { hash: '#accessibility', en: 'Accessibility', sv: 'Tillgänglighet' }
+    { hash: '#terms', en: 'Terms', sv: 'Villkor' }
 ];
 
 /** Shared by the desktop and the phone footer. */

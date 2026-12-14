@@ -11,49 +11,27 @@
   Cache-Control: public, max-age=0, must-revalidate
   Server-Timing: cfEdge;desc="Cloudflare Edge"
 
-/assets/*
+# Caching: everything above revalidates on each visit (a cheap 304 when unchanged), so replaced files show at once.
+# Only /static/ is cached for a year: Vite names those files by content hash, so a changed file gets a new URL.
+/static/*
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
-  Server-Timing: cfEdge;desc="Cloudflare Edge"
-
-/assets/profile-*
-  ! Cache-Control
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
 /assets/*.pdf
-  ! Cache-Control
   Content-Type: application/pdf
   Content-Disposition: inline
-  Cache-Control: public, max-age=0, must-revalidate
-
-/favicon.ico
-  ! Cache-Control
-  Cache-Control: public, max-age=0, must-revalidate
-  Server-Timing: cfEdge;desc="Cloudflare Edge"
 
 /manifest.webmanifest
-  ! Cache-Control
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
   Content-Type: application/manifest+json; charset=utf-8
-  Server-Timing: cfEdge;desc="Cloudflare Edge"
 
 /robots.txt
-  ! Cache-Control
-  Cache-Control: public, max-age=86400
   Content-Type: text/plain; charset=utf-8
-  Server-Timing: cfEdge;desc="Cloudflare Edge"
 
 /sitemap.xml
-  ! Cache-Control
-  Cache-Control: public, max-age=86400
   Content-Type: application/xml; charset=utf-8
-  Server-Timing: cfEdge;desc="Cloudflare Edge"
 
 /.well-known/security.txt
-  ! Cache-Control
-  Cache-Control: public, max-age=86400
   Content-Type: text/plain; charset=utf-8
-  Server-Timing: cfEdge;desc="Cloudflare Edge"
 
 /health
   ! Cache-Control

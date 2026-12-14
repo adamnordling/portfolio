@@ -69,6 +69,10 @@ export default defineConfig({
     build: {
         outDir: 'dist',
         emptyOutDir: true,
+        // Content-hashed output only, so public/_headers can cache this folder forever (public/assets keeps fixed URLs)
+        assetsDir: 'static',
+        // Every image stays a file: inlined ones would bloat the HTML, which is never cached
+        assetsInlineLimit: 0,
         target: 'es2022',
         cssCodeSplit: true,
         rolldownOptions: {

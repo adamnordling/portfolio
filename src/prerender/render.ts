@@ -82,19 +82,20 @@ const NEW_TAB = `<span class="sr-only">${text({ en: ' (opens in new tab)', sv: '
 
 const SCREENSHOT_WIDTHS = [400, 800, 1200];
 /**
- * How wide a card is drawn, so the browser can pick a sharp file. Desktop claims the largest width
- * on purpose, so it always gets the 1200px screenshot.
+ * How wide a card is drawn, so the browser picks the file closest to its real pixel size. Above 956px
+ * the grid never draws a card much wider than 400px. A far larger file would be shrunk several times
+ * over on the GPU (the cards are composited layers), which makes thin lines and text jagged.
  */
-const SCREENSHOT_SIZES = '(max-width: 520px) calc(100vw - 30px), (max-width: 956px) calc(50vw - 30px), 1200px';
+const SCREENSHOT_SIZES = '(max-width: 520px) calc(100vw - 30px), (max-width: 956px) calc(50vw - 30px), 400px';
 
 /** One image, or a light and a dark one of which CSS shows the one matching the theme. */
-function renderImages({ image, screenshotVersion, hasThemes }: Project, attributes: string): string {
+function renderImages({ image, isScreenshot, hasThemes }: Project, attributes: string): string {
     const img = (source: string): string =>
         `<img ${source} ${attributes} width="400" height="213" loading="lazy" decoding="async" />`;
-    if (screenshotVersion === undefined) return img(`src="${image}"`);
+    if (!isScreenshot) return img(`src="${image}"`);
 
     const screenshot = (name: string, className: string): string => {
-        const file = (width: number): string => `${name}-${width.toString()}.webp?v=${screenshotVersion.toString()}`;
+        const file = (width: number): string => `${name}-${width.toString()}.webp`;
         const srcset = SCREENSHOT_WIDTHS.map(width => `${file(width)} ${width.toString()}w`).join(', ');
         return img(`class="${className}" src="${file(800)}" srcset="${srcset}" sizes="${SCREENSHOT_SIZES}"`);
     };
@@ -173,7 +174,7 @@ const LEGAL_LINKS = [
 function legalLinks(): string {
     return LEGAL_LINKS.map(
         ({ hash, en, sv, hintEn, hintSv }) =>
-            `<a href="./privacy.html${hash}" title="${hintEn}" data-sv-title="${hintSv}">${text({ en, sv })}</a>`
+            `<a href="/privacy${hash}" title="${hintEn}" data-sv-title="${hintSv}">${text({ en, sv })}</a>`
     ).join('\n');
 }
 

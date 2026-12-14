@@ -14,7 +14,10 @@ function getTopHeaderElements(): HTMLElement[] {
 }
 
 function isMainContentFocusable(el: HTMLElement): boolean {
-    if (el.closest('.profile-img-menu') && !el.closest('.profile-card-inner')?.classList.contains('profile-menu-open')) {
+    if (
+        el.closest('.profile-img-menu') &&
+        !el.closest('.profile-card-inner')?.classList.contains('profile-menu-open')
+    ) {
         return false;
     }
     const card = el.closest<HTMLElement>('.app-card');

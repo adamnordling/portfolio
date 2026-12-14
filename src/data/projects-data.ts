@@ -17,8 +17,11 @@ export interface Project {
     tooltip?: Translated;
     linkLabel: Translated;
     image: string;
-    /** `image` is then a path without `-<width>.webp?v=<version>`, exported at 400, 800 and 1200px wide. */
-    screenshotVersion?: number;
+    /**
+     * `image` is then a path without `-<width>.webp`, exported at 400, 800 and 1200px wide. Kept in src/assets
+     * so the build names each file by its content: a replaced screenshot shows at once, no version to bump.
+     */
+    isScreenshot?: boolean;
     /** The screenshot comes in two files: `<image>-light-<width>` and `<image>-dark-<width>`. */
     hasThemes?: boolean;
     alt: Translated;
@@ -50,8 +53,8 @@ export const PROJECTS: Project[] = [
             en: 'Open the Everything app (opens in new tab)',
             sv: 'Öppna Everything (öppnas i ny flik)'
         },
-        image: './assets/projects/everything',
-        screenshotVersion: 1,
+        image: '/src/assets/projects/everything',
+        isScreenshot: true,
         alt: { en: 'The Everything dashboard', sv: 'Startsidan i Everything' },
         description: {
             en: 'A dashboard for the day and 32 focused tools for everyday life and development, with no accounts, analytics or ads, and files processed on your own device. The dashboard brings together a precise clock, time zone converter, live weather, network telemetry with a speed test, a Swedish calendar, tasks and tech news. Around it are Brain Training with ten drills, Coding Flashcards, a job tracker that builds CVs, a Swedish salary calculator, a WebAssembly image/PDF converter, a SHA/CSP hash calculator, an Open Graph image maker and setup guides for Windows, Linux, phones and TVs.',
@@ -90,8 +93,8 @@ export const PROJECTS: Project[] = [
             en: 'Trajectory ML Augmentation GitHub Repository (opens in new tab)',
             sv: 'Trajektorieaugmentering på GitHub (öppnas i ny flik)'
         },
-        image: './assets/projects/thesis-portfolio-cover',
-        screenshotVersion: 1,
+        image: '/src/assets/projects/thesis-portfolio-cover',
+        isScreenshot: true,
         hasThemes: true,
         alt: {
             en: 'Thesis summary with UMAP decision boundaries and a results table',
@@ -134,8 +137,8 @@ export const PROJECTS: Project[] = [
             en: 'Open Nutrition live web application (opens in new tab)',
             sv: 'Öppna webbappen Open Nutrition (öppnas i ny flik)'
         },
-        image: './assets/projects/opennutrition',
-        screenshotVersion: 1,
+        image: '/src/assets/projects/opennutrition',
+        isScreenshot: true,
         alt: {
             en: 'Open Nutrition food tracker with a nutrient breakdown',
             sv: 'Open Nutritions matdagbok med näringsöversikt'

@@ -109,10 +109,26 @@ export function initAccordion({ section, groupSelector, headerSelector, itemSele
         if (group) qs(headerSelector, group)?.focus();
     });
 
+    // At the very bottom the list can still be partly in view, so the observer below would not fire
+    const collapseAtBottom = ({ scrollTop, clientHeight, scrollHeight }: Element): void => {
+        if (scrollTop > 0 && scrollTop + clientHeight >= scrollHeight - 2) collapse();
+    };
+
     window.addEventListener(
         'scroll',
         () => {
-            if (window.innerWidth <= 1250) popup.close();
+            if (window.innerWidth > 1250) return;
+            popup.close();
+            collapseAtBottom(document.documentElement);
+        },
+        { passive: true }
+    );
+
+    const panel = section.closest('.left-panel');
+    panel?.addEventListener(
+        'scroll',
+        () => {
+            collapseAtBottom(panel);
         },
         { passive: true }
     );

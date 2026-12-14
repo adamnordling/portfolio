@@ -37,6 +37,74 @@
         }
     }
 
+    /* Panel scrollbars: a short pill, only shown while the pointer is over a panel that can scroll */
+    @media (min-width: 1251px) {
+        /* The left panel reaches over the gap, so its bar sits by the divider and its content stays put */
+        .left-panel {
+            --reach: calc(var(--panel-gap, 70px) - 6px);
+
+            flex-basis: calc(var(--panel-share, 42%) + var(--reach));
+            margin-right: calc(-1 * var(--reach));
+            padding-right: calc(var(--panel-pad, 25px) + var(--reach) - 10px);
+        }
+
+        /* The bar takes 10px, taken back from the padding */
+        .right-panel {
+            padding-right: max(0px, var(--panel-pad, 12px) - 10px);
+        }
+
+        .left-panel::-webkit-scrollbar,
+        .right-panel::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .left-panel::-webkit-scrollbar-track,
+        .right-panel::-webkit-scrollbar-track {
+            background: transparent;
+            margin: 28vh 0;
+        }
+
+        .left-panel::-webkit-scrollbar-thumb,
+        .right-panel::-webkit-scrollbar-thumb {
+            background-color: transparent;
+            background-clip: content-box;
+            border: 3px solid transparent;
+            border-radius: 999px;
+        }
+
+        .left-panel:hover::-webkit-scrollbar-thumb,
+        .right-panel:hover::-webkit-scrollbar-thumb {
+            background-color: var(--border-color);
+        }
+
+        .left-panel::-webkit-scrollbar-thumb:hover,
+        .right-panel::-webkit-scrollbar-thumb:hover {
+            background-color: var(--text-muted);
+        }
+
+        /* Firefox. Chromium would drop the pill above if it saw these properties */
+        @supports not selector(::-webkit-scrollbar) {
+            .left-panel,
+            .right-panel {
+                scrollbar-width: thin;
+                scrollbar-color: transparent transparent;
+            }
+
+            .left-panel:hover,
+            .right-panel:hover {
+                scrollbar-color: var(--border-color) transparent;
+            }
+        }
+    }
+
+    /* At these widths the right panel would run off the window and take its scrollbar with it */
+    @media (min-width: 1251px) and (max-width: 1365px), (min-width: 1451px) and (max-width: 1569px) {
+        .right-panel {
+            flex-shrink: 1;
+            min-width: 0;
+        }
+    }
+
     @media (max-width: 1250px) {
         .section-edu {
             content-visibility: auto;

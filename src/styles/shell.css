@@ -10,18 +10,16 @@
 
     .main-container {
         display: flex;
-        gap: 70px;
+        gap: var(--panel-gap, 70px);
         height: 100%;
         align-items: stretch;
     }
 
     .left-panel {
-        flex: 0 0 42%;
+        flex: 0 0 var(--panel-share, 42%);
         max-height: 100%;
         overflow-y: auto;
-        padding-right: 25px;
-        scrollbar-width: thin;
-        scrollbar-color: var(--border-color) transparent;
+        padding-right: var(--panel-pad, 25px);
     }
 
     .left-panel h2 {
@@ -49,10 +47,8 @@
         flex: 0 0 58%;
         max-height: 100%;
         overflow-y: auto;
-        padding-right: 12px;
+        padding-right: var(--panel-pad, 12px);
         padding-bottom: 30px;
-        scrollbar-width: thin;
-        scrollbar-color: var(--border-color) transparent;
     }
 
     .right-header {
@@ -83,21 +79,6 @@
         height: 100vh;
         z-index: -1;
         pointer-events: none;
-    }
-
-    /* ==========================================================================
-       SEAMLESS NO-SCROLLBAR PANELS
-       ========================================================================== */
-    .left-panel,
-    .right-panel {
-        /* Döljer scrollbars på Firefox, IE/Edge & Chrome/Safari */
-        scrollbar-width: none;
-        -ms-overflow-style: none;
-    }
-
-    .left-panel::-webkit-scrollbar,
-    .right-panel::-webkit-scrollbar {
-        display: none;
     }
 
     /* ==========================================================================

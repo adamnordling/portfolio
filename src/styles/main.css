@@ -31,8 +31,8 @@
         }
 
         .left-panel {
-            flex: 0 0 40%;
-            padding-right: 40px;
+            --panel-share: 40%;
+            --panel-pad: 40px;
         }
 
         .right-panel {
@@ -59,12 +59,12 @@
         }
 
         .main-container {
-            gap: 50px;
+            --panel-gap: 50px;
         }
 
         .left-panel {
-            flex: 0 0 43%;
-            padding-right: 20px;
+            --panel-share: 43%;
+            --panel-pad: 20px;
         }
 
         .profile-card-container {
@@ -77,7 +77,7 @@
 
         .right-panel {
             flex: 0 0 57%;
-            padding-right: 8px;
+            --panel-pad: 8px;
         }
 
         .apps-grid {

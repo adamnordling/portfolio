@@ -81,8 +81,11 @@ function renderSkillGroup({ name, preview, skills }: SkillGroup): string {
 const NEW_TAB = `<span class="sr-only">${text({ en: ' (opens in new tab)', sv: ' (öppnas i ny flik)' })}</span>`;
 
 const SCREENSHOT_WIDTHS = [400, 800, 1200];
-/** How wide a card is drawn, so the browser can pick the smallest sharp file. */
-const SCREENSHOT_SIZES = '(max-width: 520px) calc(100vw - 30px), (max-width: 956px) calc(50vw - 30px), 400px';
+/**
+ * How wide a card is drawn, so the browser can pick a sharp file. Desktop claims the largest width
+ * on purpose, so it always gets the 1200px screenshot.
+ */
+const SCREENSHOT_SIZES = '(max-width: 520px) calc(100vw - 30px), (max-width: 956px) calc(50vw - 30px), 1200px';
 
 /** One image, or a light and a dark one of which CSS shows the one matching the theme. */
 function renderImages({ image, screenshotVersion, hasThemes }: Project, attributes: string): string {

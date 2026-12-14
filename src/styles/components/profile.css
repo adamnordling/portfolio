@@ -124,7 +124,6 @@
         object-fit: cover;
         border-radius: 50%;
         border: none;
-        image-rendering: -webkit-optimize-contrast;
     }
 
     /* =========================================================================

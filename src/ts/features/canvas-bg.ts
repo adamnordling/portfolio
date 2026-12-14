@@ -341,7 +341,7 @@ export function initCanvasBackground(): void {
         wrapperLeft = rect.left;
         wrapperRight = rect.right;
 
-        const divider = isTwoPanel() ?qs('.panel-divider')?.getBoundingClientRect() : undefined;
+        const divider = isTwoPanel() ? qs('.panel-divider')?.getBoundingClientRect() : undefined;
         dividerX = divider ? divider.left + divider.width / 2 : null;
 
         if (hasMeasuredExclusions) {

@@ -61,7 +61,7 @@ export function initProjectText(): void {
             document,
             'mousemove',
             (e: MouseEvent) => {
-                if (!isTwoPanel() ||!card.classList.contains('is-expanded')) return;
+                if (!isTwoPanel() || !card.classList.contains('is-expanded')) return;
 
                 const { left, right, top, bottom } = card.getBoundingClientRect();
                 const dx = Math.max(left - e.clientX, 0, e.clientX - right);

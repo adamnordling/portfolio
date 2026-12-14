@@ -4,6 +4,15 @@ import { onScrolledOut } from './accordion';
 /** On desktop, a pointer this far from an open card means it is no longer being read. */
 const LEAVE_DISTANCE = 500;
 
+/** Scrolls back to the title if it is above the screen, so the text is read from its start. */
+function revealTitle(card: HTMLElement): void {
+    const title = qs('h3', card);
+    if (window.innerWidth > 1250 || !title || title.getBoundingClientRect().top >= 0) return;
+
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    title.scrollIntoView({ block: 'start', behavior: still ? 'instant' : 'smooth' });
+}
+
 /** "Read more" on the project cards. */
 export function initProjectText(): void {
     qsa('.app-card').forEach(card => {
@@ -31,6 +40,7 @@ export function initProjectText(): void {
 
         const toggle = (): void => {
             setExpanded(!card.classList.contains('is-expanded'));
+            revealTitle(card);
         };
 
         on(button, 'click', toggle);

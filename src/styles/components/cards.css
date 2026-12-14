@@ -117,6 +117,8 @@
     .app-content h3 {
         font-size: 1.1rem;
         margin-bottom: 8px;
+        /* Where "Read more" scrolls to: below the fixed corner buttons */
+        scroll-margin-top: 72px;
         font-weight: 600;
         user-select: text;
         -webkit-user-select: text;

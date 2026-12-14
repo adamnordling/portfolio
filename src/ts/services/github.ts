@@ -235,7 +235,7 @@ function renderActivity({ commits, dates, totalCommits, totalRepos }: Activity):
             const shortSha = escapeHTML(rawSha);
 
             return `
-                <a href="${commitUrl}" target="_blank" rel="noopener noreferrer" class="activity-item" title="${commitMessage}">
+                <a href="${commitUrl}" target="_blank" rel="noopener noreferrer" class="activity-item" title="See what changed in this commit (opens in new tab)" data-sv-title="Se vad som ändrades i committen (öppnas i ny flik)">
                     <div class="activity-icon" aria-hidden="true">${commitIconSvg}</div>
                     <div class="activity-body">
                         <div class="activity-title">${commitMessage} <span style="font-size: 0.75rem; color: var(--accent);">↗</span></div>

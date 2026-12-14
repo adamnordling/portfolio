@@ -2,15 +2,19 @@ import type { SkillData } from '../../data/skills-data';
 import type { Language } from '../core/i18n';
 import { qs, on } from '../utils/dom';
 import { initAccordion } from './accordion';
+import { closeButton, renderDetails } from './bubble';
 import { createPopup } from './popup';
 
 function renderSkill(data: SkillData, lang: Language): string {
     return `
         <div class="bubble-header">
             <span class="bubble-title">${data.title[lang]}</span>
-            <button type="button" class="bubble-close-btn" aria-label="${lang === 'sv' ? 'Stäng kompetensrutan' : 'Close skill popup'}">✕</button>
+            ${closeButton(lang, { en: 'skill popup', sv: 'kompetensrutan' })}
         </div>
-        <p>${data.desc[lang]}</p>
+        <div class="bubble-body">
+            <p>${data.summary[lang]}</p>
+            ${renderDetails(data.points[lang], data.tags)}
+        </div>
     `;
 }
 

@@ -1,0 +1,143 @@
+@layer components {
+    /* How course and skill bubbles look. Where they sit is in education.css and skills.css */
+    .white-talk-bubble.dynamic-bubble {
+        padding: 12px 14px;
+        background: var(--card-bg);
+        border: 1px solid var(--accent);
+        border-radius: 8px;
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+        color: var(--text-secondary);
+        font-weight: 400;
+        text-align: left;
+        isolation: isolate;
+    }
+
+    .bubble-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .bubble-title,
+    .course-bubble-code {
+        font-family: var(--font-mono), monospace;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        color: var(--accent);
+    }
+
+    .bubble-title {
+        text-transform: uppercase;
+    }
+
+    .bubble-close-btn {
+        padding: 0 4px;
+        background: transparent;
+        border: none;
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    .bubble-close-btn:hover {
+        color: var(--text-primary);
+    }
+
+    /* Only the body scrolls, so the pointer under the bubble is never clipped */
+    .bubble-body {
+        max-height: min(360px, 55vh);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+    }
+
+    .course-bubble-title {
+        margin-bottom: 4px;
+        font-size: 0.9rem;
+        font-weight: 700;
+        line-height: 1.35;
+        color: var(--text-primary);
+    }
+
+    .white-talk-bubble.dynamic-bubble p {
+        margin: 0 0 8px;
+        font-size: 0.82rem;
+        line-height: 1.5;
+        color: var(--text-primary);
+    }
+
+    .bubble-points {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        margin-bottom: 10px;
+        list-style: none;
+        font-size: 0.8rem;
+        line-height: 1.45;
+    }
+
+    .bubble-points li {
+        position: relative;
+        padding-left: 14px;
+    }
+
+    .bubble-points li::before {
+        content: '▸';
+        position: absolute;
+        left: 0;
+        color: var(--accent);
+    }
+
+    .bubble-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .bubble-tags span {
+        padding: 1px 7px;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        font-family: var(--font-mono), monospace;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+    }
+
+    .course-bubble-meta {
+        margin-top: 10px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border-color);
+        font-size: 0.76rem;
+        line-height: 1.4;
+        color: var(--text-muted);
+    }
+
+    .course-links-row {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+    }
+
+    .course-ext-btn {
+        display: inline-flex;
+        padding: 4px 10px;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        font-family: var(--font-mono), monospace;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        text-decoration: none;
+    }
+
+    .course-ext-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+    }
+}

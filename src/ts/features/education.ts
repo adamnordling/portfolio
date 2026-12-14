@@ -2,6 +2,7 @@ import type { CourseData } from '../../data/education-data';
 import type { Language } from '../core/i18n';
 import { qs } from '../utils/dom';
 import { initAccordion } from './accordion';
+import { closeButton, renderDetails } from './bubble';
 import { createPopup } from './popup';
 
 function renderCourse(data: CourseData, lang: Language): string {
@@ -16,12 +17,15 @@ function renderCourse(data: CourseData, lang: Language): string {
     return `
         <div class="bubble-header">
             <span class="course-bubble-code">${data.code}</span>
-            <button type="button" class="bubble-close-btn" aria-label="${lang === 'sv' ? 'Stäng kursrutan' : 'Close course popup'}">✕</button>
+            ${closeButton(lang, { en: 'course popup', sv: 'kursrutan' })}
         </div>
-        <div class="course-bubble-title">${data.title[lang]}</div>
-        <p>${data.desc[lang]}</p>
-        <div class="course-bubble-meta">${data.meta[lang]}</div>
-        ${links ? `<div class="course-links-row">${links}</div>` : ''}
+        <div class="bubble-body">
+            <div class="course-bubble-title">${data.title[lang]}</div>
+            <p>${data.summary[lang]}</p>
+            ${renderDetails(data.points[lang], data.tags)}
+            <div class="course-bubble-meta"><strong>${lang === 'sv' ? 'Examination' : 'Assessment'}:</strong> ${data.exam[lang]}</div>
+            ${links ? `<div class="course-links-row">${links}</div>` : ''}
+        </div>
     `;
 }
 

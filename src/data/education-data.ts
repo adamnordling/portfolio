@@ -1,29 +1,37 @@
 export interface CourseData {
     code: string;
     title: { en: string; sv: string };
-    desc: { en: string; sv: string };
-    meta: { en: string; sv: string };
+    /** One plain sentence: what the course was about. */
+    summary: { en: string; sv: string };
+    /** What I did and covered, one short line each. */
+    points: { en: string[]; sv: string[] };
+    tags: string[];
+    exam: { en: string; sv: string };
     links?: { label: string; url: string }[];
 }
 
 export const EDUCATION_COURSES = {
-    // =========================================================================
-    // MASTER'S PROGRAMME (16 COURSES)
-    // =========================================================================
     '4DV650': {
         code: '4DV650 · 5 HP (A1N)',
         title: {
             en: 'Systems Modeling and Simulation',
             sv: 'Systemmodellering och simulering'
         },
-        desc: {
-            en: 'Design and evaluation of deterministic and stochastic models. Focuses on event-driven simulations, continuous physical systems, queueing bottleneck analysis, agent-based multi-agent systems, and Monte Carlo sampling.',
-            sv: 'Design och utvärdering av deterministiska och stokastiska modeller. Fokuserar på händelsestyrda simuleringar, köteori, agentbaserade system och Monte Carlo-metoder.'
+        summary: { en: 'Modelling systems and simulating how they behave.', sv: 'Att modellera system och simulera hur de beter sig.' },
+        points: {
+            en: [
+                'Simulated queue bottlenecks and interacting agents',
+                'Worked with event-driven, continuous, deterministic and stochastic models',
+                'Used Monte Carlo sampling and queueing analysis'
+            ],
+            sv: [
+                'Simulerade flaskhalsar i köer och agenter som samverkar',
+                'Arbetade med händelsestyrda, kontinuerliga, deterministiska och stokastiska modeller',
+                'Använde Monte Carlo-metoder och köteori'
+            ]
         },
-        meta: {
-            en: '<strong>Practical Work:</strong> Simulated queueing bottlenecks and agent interactions in Simulink/Modelica. Written take-home examination.',
-            sv: '<strong>Examination:</strong> Simuleringsmoduler i Simulink/Modelica samt teoretisk hemtentamen.'
-        }
+        tags: ['Simulink', 'Modelica', 'Monte Carlo'],
+        exam: { en: 'Written take-home exam', sv: 'Skriftlig hemtentamen' }
     },
     '4DV507': {
         code: '4DV507 · 5 HP (A1N)',
@@ -31,14 +39,21 @@ export const EDUCATION_COURSES = {
             en: 'Code Transformation and Interpretation',
             sv: 'Kodtransformation och interpretatorer'
         },
-        desc: {
-            en: 'Full compiler pipeline construction: lexical analysis, Context-Free Grammars with ANTLR, Abstract Syntax Tree (AST) construction, symbol tables, static type checking, target code generation to Python, and bytecode execution via ASM.',
-            sv: 'Komplett kompilatorkonstruktion: lexikal analys, syntaxanalys med ANTLR, AST-konstruktion, symboltabeller, statisk typkontroll, kodgenerering till Python och ASM-bytekod.'
+        summary: { en: 'How a compiler works, by building one from scratch.', sv: 'Hur en kompilator fungerar, genom att bygga en från grunden.' },
+        points: {
+            en: [
+                'Built a 4-stage compiler in Java',
+                'Parsed code with ANTLR into a syntax tree, with symbol tables and type checks',
+                'Generated Python code and ran Java bytecode with ASM'
+            ],
+            sv: [
+                'Byggde en kompilator i fyra steg i Java',
+                'Tolkade kod med ANTLR till ett syntaxträd med symboltabeller och typkontroll',
+                'Genererade Python-kod och körde Java-bytekod med ASM'
+            ]
         },
-        meta: {
-            en: '<strong>Projects:</strong> Built 4-stage compiler in Java from scratch; written campus exam on parsing theory and bytecode interpreters.',
-            sv: '<strong>Projekt:</strong> Skrev 4-stegs kompilator i Java med ANTLR och ASM-interpretator; salstentamen.'
-        }
+        tags: ['Java', 'ANTLR', 'ASM', 'AST'],
+        exam: { en: 'Campus exam on parsing and bytecode interpreters', sv: 'Salstentamen om parsning och bytekod' }
     },
     '4DV651': {
         code: '4DV651 · 10 HP (A1N)',
@@ -46,14 +61,21 @@ export const EDUCATION_COURSES = {
             en: 'Project in Model-based Development',
             sv: 'Projekt i modellbaserad utveckling'
         },
-        desc: {
-            en: 'Model-Driven Software Engineering (MDSE): domain-specific modeling using the Eclipse Modeling Framework (EMF), Model-to-Model (M2M) transformations with QVTo, Model-to-Text (M2T) generation with Acceleo, and Papyrus UML Profiles.',
-            sv: 'Modellbaserad mjukvaruutveckling (MDSE): metamodellering i EMF, M2M-transformationer i QVTo, M2T-kodgenerering i Acceleo och UML-profiler i Papyrus.'
+        summary: { en: 'Generating software from models instead of writing it all by hand.', sv: 'Att generera programvara från modeller i stället för att skriva allt för hand.' },
+        points: {
+            en: [
+                'Built a complete model transformation pipeline that runs in Docker',
+                'Designed domain models in EMF and UML profiles in Papyrus',
+                'Transformed models with QVTo and generated code with Acceleo'
+            ],
+            sv: [
+                'Byggde en komplett kedja för modelltransformationer som körs i Docker',
+                'Designade domänmodeller i EMF och UML-profiler i Papyrus',
+                'Transformerade modeller med QVTo och genererade kod med Acceleo'
+            ]
         },
-        meta: {
-            en: '<strong>Deliverables:</strong> Engineered an end-to-end model transformation pipeline deployed in Docker, supported by group architecture and reflection reports.',
-            sv: '<strong>Projekt:</strong> Konstruerade en komplett modelltrafoskedja körd i Docker samt teknisk slutrapport.'
-        }
+        tags: ['EMF', 'QVTo', 'Acceleo', 'Papyrus', 'Docker'],
+        exam: { en: 'Group architecture and reflection reports', sv: 'Gruppens arkitektur- och reflektionsrapporter' }
     },
     '4DV701': {
         code: '4DV701 · 5 HP (A1N)',
@@ -61,14 +83,21 @@ export const EDUCATION_COURSES = {
             en: 'Formal Methods',
             sv: 'Formella metoder'
         },
-        desc: {
-            en: 'Mathematical reasoning and correctness verification: axiomatic semantics, Hoare logic (preconditions, postconditions, loop invariants) in Dafny, concurrent timed automata, and temporal logic (LTL/CTL) verification in UPPAAL.',
-            sv: 'Formell programkorrekthet och matematisk verifiering: Hoare-logik och automatiska bevis i Dafny samt modellprovning av tidskritiska automater (LTL/CTL) i UPPAAL.'
+        summary: { en: 'Proving mathematically that a program does what it should.', sv: 'Att matematiskt bevisa att ett program gör det det ska.' },
+        points: {
+            en: [
+                'Proved recursive algorithms correct in Dafny with Hoare logic',
+                'Modelled concurrent, timed systems in UPPAAL',
+                'Checked their behaviour with temporal logic'
+            ],
+            sv: [
+                'Bevisade rekursiva algoritmer i Dafny med Hoare-logik',
+                'Modellerade samtidiga, tidsstyrda system i UPPAAL',
+                'Verifierade deras beteende med temporallogik'
+            ]
         },
-        meta: {
-            en: '<strong>Practical Labs:</strong> Formally verified recursive algorithms in Dafny; modeled reactive systems in UPPAAL; final theoretical home exam.',
-            sv: '<strong>Laborationer:</strong> Bevisade algoritmer i Dafny; verifierade tillståndsrymder i UPPAAL; hemtentamen.'
-        }
+        tags: ['Dafny', 'UPPAAL', 'Hoare', 'LTL/CTL'],
+        exam: { en: 'Practical labs and a theoretical home exam', sv: 'Laborationer och teoretisk hemtentamen' }
     },
     '4DV504': {
         code: '4DV504 · 5 HP (A1N)',
@@ -76,14 +105,21 @@ export const EDUCATION_COURSES = {
             en: 'Selected Topics in Computer Science',
             sv: 'Valda ämnen inom datavetenskap'
         },
-        desc: {
-            en: 'Advanced research seminar analyzing contemporary software engineering paradigms: Self-Adaptive Software Systems, feedback loops, runtime verification, and Human-Computer Interaction (HCI).',
-            sv: 'Avancerad forskningskurs med fokus på självadaptiva programvarusystem, arkitekturella återkopplingsloopar och människa-datorinteraktion.'
+        summary: { en: 'A research seminar on where software engineering is heading.', sv: 'Ett forskningsseminarium om vart mjukvaruutvecklingen är på väg.' },
+        points: {
+            en: [
+                'Studied self-adaptive systems, feedback loops and runtime verification',
+                'Covered human-computer interaction',
+                'Wrote a popular science post and presented the research on video'
+            ],
+            sv: [
+                'Studerade självadaptiva system, återkopplingsloopar och verifiering under körning',
+                'Behandlade människa-datorinteraktion',
+                'Skrev en populärvetenskaplig artikel och presenterade forskningen på video'
+            ]
         },
-        meta: {
-            en: '<strong>Outputs:</strong> Published a popular-science research blog post, completed double-blind peer reviews, and delivered a video defense on state-of-the-art literature.',
-            sv: '<strong>Moment:</strong> Författade populärvetenskaplig artikel, peer review och muntlig videopresentation.'
-        }
+        tags: ['HCI', 'Self-adaptive'],
+        exam: { en: 'Double-blind peer review and video defence', sv: 'Anonym peer review och videopresentation' }
     },
     '4DV660': {
         code: '4DV660 · 5 HP (A1N)',
@@ -91,14 +127,21 @@ export const EDUCATION_COURSES = {
             en: 'Machine Learning',
             sv: 'Maskininlärning'
         },
-        desc: {
-            en: 'Mathematical modeling and scientific pipeline implementation: multiple linear regression, logistic classification, decision trees, random forests, kernel Support Vector Machines (SVM), K-Means clustering, and PCA dimensionality reduction.',
-            sv: 'Matematisk modellering och maskininlärningspipor: multipel regression, logistisk klassificering, beslutsträd, SVM, K-Means-klustring och PCA.'
+        summary: { en: 'The core methods of machine learning, from data to evaluation.', sv: 'Grunderna i maskininlärning, från data till utvärdering.' },
+        points: {
+            en: [
+                'Built 7 complete pipelines in Python',
+                'Used regression, logistic classification, decision trees, random forests, SVM, K-Means and PCA',
+                'Compared models through bias-variance trade-offs and F-statistics'
+            ],
+            sv: [
+                'Byggde sju kompletta pipelines i Python',
+                'Använde regression, logistisk klassificering, beslutsträd, random forest, SVM, K-Means och PCA',
+                'Jämförde modeller utifrån bias–varians och F-statistik'
+            ]
         },
-        meta: {
-            en: '<strong>Assignments:</strong> Programmed 7 end-to-end Python pipelines in NumPy, Pandas, and Scikit-Learn evaluating bias-variance tradeoffs and F-statistics.',
-            sv: '<strong>Uppgifter:</strong> Implementerade 7 maskininlärningspipor i Scikit-Learn och Pandas i Jupyter Notebook.'
-        }
+        tags: ['Scikit-Learn', 'NumPy', 'Pandas', 'Jupyter'],
+        exam: { en: 'Seven programming assignments', sv: 'Sju programmeringsuppgifter' }
     },
     '4DV657': {
         code: '4DV657 · 5 HP (A1N)',
@@ -106,14 +149,21 @@ export const EDUCATION_COURSES = {
             en: 'Parallel Computing',
             sv: 'Parallella beräkningar'
         },
-        desc: {
-            en: 'High-performance computing and concurrent architectures: multi-core cache coherence, memory walls, C++11 concurrency, OpenMP compiler directives, MPI message-passing, and massively parallel SIMT CUDA programming on GPU architectures.',
-            sv: 'Högpresterande och parallell beräkning: minneshierarkier, C++11-flertrådning, OpenMP-direktiv, distribuerad MPI och SIMT CUDA-programmering på NVIDIA GPU.'
+        summary: { en: 'Making programs fast by running work in parallel on CPUs and GPUs.', sv: 'Att göra program snabba genom att köra arbete parallellt på CPU och GPU.' },
+        points: {
+            en: [
+                'Optimised parallel sorting and Pearson correlation in C++ with OpenMP',
+                'Wrote CUDA reduction kernels and ran them on the university GPU cluster',
+                'Covered C++11 threads, MPI, cache coherence and memory limits'
+            ],
+            sv: [
+                'Optimerade parallell sortering och Pearson-korrelation i C++ med OpenMP',
+                'Skrev CUDA-kernels för reduktioner och körde dem på universitetets GPU-kluster',
+                'Behandlade C++11-trådar, MPI, cachekoherens och minnesbegränsningar'
+            ]
         },
-        meta: {
-            en: '<strong>Projects:</strong> Benchmarked parallel sorting and Pearson correlation in C++/OpenMP; engineered CUDA reduction kernels on LNU GPU clusters; live oral code defense.',
-            sv: '<strong>Projekt:</strong> Optimerade parallell sortering och Pearson-korrelation; skrev CUDA-kernels för GPU-reduktioner.'
-        }
+        tags: ['C++11', 'OpenMP', 'MPI', 'CUDA'],
+        exam: { en: 'Live oral defence of the code', sv: 'Muntligt kodförsvar' }
     },
     '4DV652': {
         code: '4DV652 · 10 HP (A1N)',
@@ -121,14 +171,21 @@ export const EDUCATION_COURSES = {
             en: 'Project in Data Intensive Systems',
             sv: 'Projekt i dataintensiva system'
         },
-        desc: {
-            en: 'Engineering large-scale data architectures: exploratory data cleansing, training and scaling machine learning pipelines, and deploying distributed data consumption services in realistic production settings.',
-            sv: 'Storskaliga dataintensiva system: datatvätt, feature engineering, träning och skalning av ML-modeller samt konstruktion av distribuerade dataflöden.'
+        summary: { en: 'A team project: a machine learning system from raw data to deployment.', sv: 'Ett teamprojekt: ett ML-system från rådata till driftsättning.' },
+        points: {
+            en: [
+                'Cleaned and explored large datasets',
+                'Trained and scaled machine learning pipelines',
+                'Deployed distributed services that serve the data'
+            ],
+            sv: [
+                'Tvättade och utforskade stora datamängder',
+                'Tränade och skalade ML-pipelines',
+                'Driftsatte distribuerade tjänster som levererar datan'
+            ]
         },
-        meta: {
-            en: '<strong>Deliverables:</strong> Delivered 18 progressive agile milestones across data ingestion, feature extraction, model tuning, and final deployment.',
-            sv: '<strong>Moment:</strong> Levererade 18 iterativa milstolpar från dataingestion och modelloptimering till driftsättning.'
-        }
+        tags: ['Feature engineering', 'Distributed systems'],
+        exam: { en: '18 agile milestones delivered', sv: '18 agila milstolpar levererade' }
     },
     '4DV661': {
         code: '4DV661 · 5 HP (A1N)',
@@ -136,14 +193,21 @@ export const EDUCATION_COURSES = {
             en: 'Deep Machine Learning',
             sv: 'Djup maskininlärning'
         },
-        desc: {
-            en: 'Deep neural architectures: Convolutional Neural Networks (CNNs) for computer vision, optimization algorithms (Adam, RMSProp), regularization (dropout, batch norm), Recurrent Neural Networks (RNNs), LSTMs for time-series, and Reinforcement Learning (RL).',
-            sv: 'Djupa neurala nätverk: CNN för datorseende, optimeringsalgoritmer, regularisering (dropout/batch norm), RNN och LSTM för tidsserier samt förstärkningsinlärning.'
+        summary: { en: 'Designing and training neural networks.', sv: 'Att designa och träna neurala nätverk.' },
+        points: {
+            en: [
+                'Built image classifiers with convolutional networks',
+                'Trained RNNs and LSTMs on time series',
+                'Tuned with Adam, RMSProp, dropout and batch normalisation, and studied reinforcement learning'
+            ],
+            sv: [
+                'Byggde bildklassificerare med konvolutionella nätverk',
+                'Tränade RNN och LSTM på tidsserier',
+                'Optimerade med Adam, RMSProp, dropout och batch-normalisering, samt studerade förstärkningsinlärning'
+            ]
         },
-        meta: {
-            en: '<strong>Assignments:</strong> Programmed neural classifiers in TensorFlow/Keras, tuned hyperparameters, trained sequence LSTMs, and evaluated convergence.',
-            sv: '<strong>Uppgifter:</strong> Tränade konvolutionella nätverk, byggde tidsserie-LSTMs och utvärderade konvergens.'
-        }
+        tags: ['TensorFlow', 'Keras', 'CNN', 'LSTM'],
+        exam: { en: 'Programming assignments', sv: 'Programmeringsuppgifter' }
     },
     '2DV614': {
         code: '2DV614 · 5 HP (G2F)',
@@ -151,14 +215,21 @@ export const EDUCATION_COURSES = {
             en: 'Lean Startup',
             sv: 'Lean Startup'
         },
-        desc: {
-            en: 'Entrepreneurship under extreme uncertainty: Design Thinking principles (empathy, ideation, prototyping), Lean Canvas assumption mapping, rapid customer discovery, building MVPs, and the Build-Measure-Learn feedback loop.',
-            sv: 'Entreprenörskap under osäkerhet: Design Thinking, Lean Canvas-modellering, kundintervjuer, framtagning av MVP och iterativa Build-Measure-Learn-loopar.'
+        summary: { en: 'Testing a business idea on real users before building too much.', sv: 'Att testa en affärsidé på riktiga användare innan man bygger för mycket.' },
+        points: {
+            en: [
+                'Mapped assumptions with Lean Canvas and design thinking',
+                'Interviewed users and built a minimum viable product',
+                'Iterated with build, measure, learn'
+            ],
+            sv: [
+                'Kartlade antaganden med Lean Canvas och design thinking',
+                'Intervjuade användare och byggde en MVP',
+                'Itererade enligt bygg, mät, lär'
+            ]
         },
-        meta: {
-            en: '<strong>Deliverables:</strong> Formulated business model hypotheses, validated real user assumptions, constructed an MVP prototype, and pitched in seminar rounds.',
-            sv: '<strong>Projekt:</strong> Byggde och validerade en MVP mot riktiga användare med Lean Canvas och pitchseminarier.'
-        }
+        tags: ['Lean Canvas', 'MVP', 'Design thinking'],
+        exam: { en: 'Pitches in seminar rounds', sv: 'Pitchar i seminarier' }
     },
     '4DV805': {
         code: '4DV805 · 5 HP (A1N)',
@@ -166,14 +237,21 @@ export const EDUCATION_COURSES = {
             en: 'Information Visualization',
             sv: 'Informationsvisualisering'
         },
-        desc: {
-            en: 'Perception theory, cognitive design, pre-attentive processing, dynamic query filters, zooming/panning, multidimensional data visualization (parallel coordinates, scatterplot matrices), and interactive Plotly Dash web dashboards.',
-            sv: 'Perceptionsteori, kognitiv design, dynamisk filtrering och visualisering av flerdimensionella datamängder (parallella koordinater) i interaktiva Dash-gränssnitt.'
+        summary: { en: 'Turning complex data into charts people understand.', sv: 'Att göra komplex data till diagram som går att förstå.' },
+        points: {
+            en: [
+                'Built a dashboard analysing traffic accidents in Barcelona 2017',
+                'Added filtering, zooming and multidimensional views such as parallel coordinates',
+                'Applied perception and cognitive design theory'
+            ],
+            sv: [
+                'Byggde en dashboard som analyserar trafikolyckor i Barcelona 2017',
+                'La till filtrering, zoom och flerdimensionella vyer som parallella koordinater',
+                'Tillämpade perceptionsteori och kognitiv design'
+            ]
         },
-        meta: {
-            en: '<strong>Project:</strong> Built the Barcelona 2017 Traffic Accident visual analytics dashboard in Python (Dash, Pandas, Plotly); individual oral theory exam.',
-            sv: '<strong>Projekt:</strong> Utvecklade interaktiv dashboard för Barcelonas trafikolyckor 2017 i Plotly/Dash; muntlig salstentamen.'
-        }
+        tags: ['Python', 'Plotly Dash', 'Pandas'],
+        exam: { en: 'Individual oral theory exam', sv: 'Individuell muntlig tentamen' }
     },
     '4DV510': {
         code: '4DV510 · 5 HP (A1F)',
@@ -181,14 +259,21 @@ export const EDUCATION_COURSES = {
             en: 'Data Mining',
             sv: 'Data Mining'
         },
-        desc: {
-            en: 'Algorithmic data mining from first principles: K-Means, DBSCAN density clustering, Sammon Mapping, graph modularity, Fast Newman community detection, Local Outlier Factor (LOF), and vector space document retrieval.',
-            sv: 'Algoritmisk data mining från grunden: DBSCAN-densitetsklustring, Sammon Mapping, Fast Newman-nätverksdetektering, LOF-avvikelseanalys och text mining.'
+        summary: { en: 'Finding patterns in data by writing the algorithms myself.', sv: 'Att hitta mönster i data genom att skriva algoritmerna själv.' },
+        points: {
+            en: [
+                'Built a modular data mining framework in Python',
+                'Implemented K-Means, DBSCAN, Sammon mapping, Fast Newman and LOF',
+                'Covered graph modularity and document retrieval'
+            ],
+            sv: [
+                'Byggde ett modulärt ramverk för data mining i Python',
+                'Implementerade K-Means, DBSCAN, Sammon Mapping, Fast Newman och LOF',
+                'Behandlade grafmodularitet och dokumentsökning'
+            ]
         },
-        meta: {
-            en: '<strong>Framework:</strong> Engineered an extensible Python Data Mining Software Framework integrating clustering, dimensionality reduction, and network algorithms; oral defense.',
-            sv: '<strong>Projekt:</strong> Utvecklade ett modulärt Data Mining-ramverk i Python med egna algoritmer; muntlig tentamen.'
-        }
+        tags: ['Python', 'Clustering', 'Anomaly detection'],
+        exam: { en: 'Oral defence', sv: 'Muntlig tentamen' }
     },
     '4DV807': {
         code: '4DV807 · 10 HP (A1F)',
@@ -196,14 +281,21 @@ export const EDUCATION_COURSES = {
             en: 'Project in Visualization and Data Analysis',
             sv: 'Projekt i visualisering och dataanalys'
         },
-        desc: {
-            en: 'Visual analytics engineering: coupling statistical analysis and machine learning backends with interactive web dashboards on large datasets (VAST Challenge data), containerized in Docker, and formal user study evaluation.',
-            sv: 'Visuell dataanalys: integration av maskininlärning och interaktiva webbdashboards för storskaliga dataströmmar (VAST Challenge), paketerat i Docker, samt användarstudier.'
+        summary: { en: 'A full visual analytics application on large datasets.', sv: 'En komplett applikation för visuell analys av stora datamängder.' },
+        points: {
+            en: [
+                'Connected statistics and machine learning to an interactive web dashboard',
+                'Worked with VAST Challenge data and packaged the app in Docker',
+                'Ran a quantitative user study'
+            ],
+            sv: [
+                'Kopplade statistik och maskininlärning till en interaktiv webbdashboard',
+                'Arbetade med data från VAST Challenge och paketerade appen i Docker',
+                'Genomförde en kvantitativ användarstudie'
+            ]
         },
-        meta: {
-            en: '<strong>Deliverables:</strong> Deployed a full visual analytics application, executed formal quantitative user usability studies, and passed an individual technical interview.',
-            sv: '<strong>Moment:</strong> Levererade Dockeriserat visual analytics-system, genomförde användarstudie och teknisk intervju.'
-        }
+        tags: ['Visual analytics', 'Docker', 'Usability'],
+        exam: { en: 'Individual technical interview', sv: 'Individuell teknisk intervju' }
     },
     '4DV806': {
         code: '4DV806 · 5 HP (A1F)',
@@ -211,14 +303,21 @@ export const EDUCATION_COURSES = {
             en: 'Advanced Information Visualization and Applications',
             sv: 'Avancerad informationsvisualisering och tillämpningar'
         },
-        desc: {
-            en: 'Advanced visual analytics: hierarchical tree layouts, non-linear dimensionality reduction projections (t-SNE, UMAP), temporal visual representations, and text document visualization.',
-            sv: 'Avancerad visualisering: hierarkiska trädlayouter, icke-linjär dimensionsreduktion (t-SNE, UMAP), tidsserievisualisering och text mining.'
+        summary: { en: 'Visualising hierarchies, high-dimensional data, time and text.', sv: 'Att visualisera hierarkier, högdimensionell data, tid och text.' },
+        points: {
+            en: [
+                'Built 3 interactive applications combining clustering and projections',
+                'Used t-SNE and UMAP to show high-dimensional data',
+                'Designed tree layouts and views for time series and text'
+            ],
+            sv: [
+                'Byggde tre interaktiva applikationer med klustring och projektioner',
+                'Använde t-SNE och UMAP för att visa högdimensionell data',
+                'Designade trädlayouter samt vyer för tidsserier och text'
+            ]
         },
-        meta: {
-            en: '<strong>Projects:</strong> Built 3 interactive visual applications combining clustering with non-linear projections; passed comprehensive theoretical oral examination.',
-            sv: '<strong>Projekt:</strong> Utvecklade 3 applikationer för trädlayouter och UMAP/t-SNE-projektioner; muntlig tentamen.'
-        }
+        tags: ['t-SNE', 'UMAP', 'Tree layouts'],
+        exam: { en: 'Oral theory exam', sv: 'Muntlig tentamen' }
     },
     '4DV502': {
         code: '4DV502 · 5 HP (A1N)',
@@ -226,14 +325,21 @@ export const EDUCATION_COURSES = {
             en: 'Scientific Methods in Computer Science',
             sv: 'Vetenskapliga metoder inom datavetenskap'
         },
-        desc: {
-            en: 'Research methodology: epistemology, systematic literature reviews (SLR), empirical experimental design, data collection standards, research ethics, and academic opposition.',
-            sv: 'Forskningsmetodik: vetenskapsteori, systematiska litteraturöversikter (SLR), empirisk experimentdesign, forskningsetik och vetenskaplig opposition.'
+        summary: { en: 'How to do research properly.', sv: 'Hur man forskar på riktigt.' },
+        points: {
+            en: [
+                'Wrote and defended the research proposal for my thesis',
+                'Was the official opponent on another thesis plan',
+                'Covered literature reviews, experiment design and research ethics'
+            ],
+            sv: [
+                'Skrev och försvarade forskningsplanen för examensarbetet',
+                'Var opponent på en annan forskningsplan',
+                'Behandlade litteraturöversikter, experimentdesign och forskningsetik'
+            ]
         },
-        meta: {
-            en: '<strong>Deliverables:</strong> Delivered a peer-reviewed research proposal for the Master’s thesis project and served as official opponent on a peer thesis plan.',
-            sv: '<strong>Moment:</strong> Författade och försvarade forskningsplan för examensarbetet samt genomförde opposition.'
-        }
+        tags: ['SLR', 'Experiment design', 'Ethics'],
+        exam: { en: 'Peer-reviewed proposal and opposition', sv: 'Granskad forskningsplan och opposition' }
     },
     '5DV50E': {
         code: '5DV50E · 30 HP (A2E)',
@@ -241,37 +347,49 @@ export const EDUCATION_COURSES = {
             en: "Master's Thesis in Computer Science",
             sv: 'Examensarbete på masternivå i datavetenskap'
         },
-        desc: {
-            en: '<strong>A Systematic Approach for Selecting Trajectories for Data Augmentation</strong>: Framework evaluating 5 strategic trajectory selection heuristics with an automated Optuna HPO loop and UMAP topological analysis across 200GB+ trajectory archives (Foxes, Starkey, AIS, Car).',
-            sv: '<strong>Systematiskt urval av trajektorier för dataaugmentering</strong>: Forskningsramverk som utvärderar fem urvalsstrategier för geospatial dataaugmentering med Optuna HPO-loopar och topologisk UMAP-analys.'
+        summary: { en: 'Which trajectories are worth augmenting to train better models?', sv: 'Vilka trajektorier är värda att augmentera för att träna bättre modeller?' },
+        points: {
+            en: [
+                'Compared 5 strategies for selecting trajectories',
+                'Automated hyperparameter tuning with Optuna',
+                'Analysed the results with UMAP',
+                'Used 200GB+ of data: Foxes, Starkey, AIS and Car'
+            ],
+            sv: [
+                'Jämförde fem strategier för att välja trajektorier',
+                'Automatiserade hyperparameteroptimeringen med Optuna',
+                'Analyserade resultaten med UMAP',
+                'Använde över 200 GB data: Foxes, Starkey, AIS och Car'
+            ]
         },
-        meta: {
-            en: '<strong>Deliverables:</strong> 39-page research manuscript, Python augmentation architecture, thesis defense, and official student opposition.',
-            sv: '<strong>Moment:</strong> 39-sidig forskningsrapport, Python-ramverk, muntligt försvar och studentopposition.'
-        },
+        tags: ['Python', 'Optuna', 'UMAP'],
+        exam: { en: '39-page thesis, defence and opposition', sv: '39-sidig rapport, försvar och opposition' },
         links: [
             { label: 'DiVA Portal ↗', url: 'https://www.diva-portal.org/smash/record.jsf?pid=diva2%3A2057524' },
             { label: 'arXiv ↗', url: 'https://arxiv.org/abs/2606.10938' }
         ]
     },
-
-    // =========================================================================
-    // BACHELOR'S PROGRAMME (22 COURSES)
-    // =========================================================================
     '1MA441': {
         code: '1MA441 · 7.5 HP (G1N)',
         title: {
             en: 'Basic Mathematics for Computer Scientists',
             sv: 'Grundläggande matematik för datavetare'
         },
-        desc: {
-            en: 'Mathematical foundations: logic, set theory, functions, inequalities, exponential/logarithmic functions, complex numbers, sequences, number theory, combinatorics, systems of linear equations, and matrices.',
-            sv: 'Matematiska grunder: logik, mängdlära, funktioner, olikheter, exponential- och logaritmfunktioner, komplexa tal, talföljder, talteori, kombinatorik och matriser.'
+        summary: { en: 'The mathematics everything else builds on.', sv: 'Matematiken som allt annat bygger på.' },
+        points: {
+            en: [
+                'Logic, sets, functions and inequalities',
+                'Exponentials, logarithms, complex numbers and sequences',
+                'Number theory, combinatorics, linear equations and matrices'
+            ],
+            sv: [
+                'Logik, mängder, funktioner och olikheter',
+                'Exponentialfunktioner, logaritmer, komplexa tal och talföljder',
+                'Talteori, kombinatorik, linjära ekvationssystem och matriser'
+            ]
         },
-        meta: {
-            en: '<strong>Examination:</strong> Written take-home examination covering the entire course syllabus, followed by an oral defense examination.',
-            sv: '<strong>Examination:</strong> Skriftlig hemtentamen över hela kursplanen samt avslutande muntlig examination.'
-        }
+        tags: ['Logic', 'Matrices', 'Combinatorics'],
+        exam: { en: 'Written take-home exam and oral exam', sv: 'Skriftlig hemtentamen och muntlig examination' }
     },
     '1DV501': {
         code: '1DV501 · 7.5 HP (G1N)',
@@ -279,14 +397,21 @@ export const EDUCATION_COURSES = {
             en: 'Introduction to Programming',
             sv: 'Introduktion till programmering'
         },
-        desc: {
-            en: 'Python programming: variables, boolean logic, loops, functions, data structures, file I/O, recursion, and implementing data structures from scratch.',
-            sv: 'Programmering i Python: variabler, logik, loopar, funktioner, datastrukturer, filhantering, rekursion och datastrukturimplementation.'
+        summary: { en: 'My first programming course, in Python.', sv: 'Min första programmeringskurs, i Python.' },
+        points: {
+            en: [
+                'Built a word frequency analyser for 100,000 sentences',
+                'Wrote my own hash set (with rehashing) and binary search tree',
+                'Learned loops, functions, recursion, files and data structures'
+            ],
+            sv: [
+                'Byggde en textanalysator för ordfrekvens över 100 000 meningar',
+                'Skrev egna hash-sets (med rehashing) och binära sökträd',
+                'Lärde mig loopar, funktioner, rekursion, filer och datastrukturer'
+            ]
         },
-        meta: {
-            en: '<strong>Mini-Project:</strong> Built a word frequency text analyzer on 100K sentences implementing custom HashSets (with rehashing) and Binary Search Trees; timed practical programming exam.',
-            sv: '<strong>Projekt:</strong> Utvecklade textanalysator med hash-sets och binära sökträd; tidsbegränsad praktisk salstentamen.'
-        }
+        tags: ['Python', 'Data structures', 'Recursion'],
+        exam: { en: 'Timed practical programming exam', sv: 'Tidsbegränsat praktiskt programmeringsprov' }
     },
     '1DV700': {
         code: '1DV700 · 7.5 HP (G1F)',
@@ -294,14 +419,21 @@ export const EDUCATION_COURSES = {
             en: 'Computer Security',
             sv: 'Datorsäkerhet'
         },
-        desc: {
-            en: 'Foundational security: symmetric and public-key cryptography, buffer overflows, operating system security, risk modeling, and corporate ISO/IEC 27002 policies.',
-            sv: 'Säkerhetsgrunder: symmetrisk och asymmetrisk kryptografi, buffertspill, operativsystemsskydd, riskanalys och ISO/IEC 27002.'
+        summary: { en: 'The basics of keeping computers and information safe.', sv: 'Grunderna i att skydda datorer och information.' },
+        points: {
+            en: [
+                'Wrote encryption scripts in Python',
+                'Designed a company security policy based on ISO/IEC 27002',
+                'Studied cryptography, buffer overflows, operating system security and risk'
+            ],
+            sv: [
+                'Skrev krypteringsskript i Python',
+                'Tog fram en säkerhetspolicy för företag enligt ISO/IEC 27002',
+                'Studerade kryptografi, buffertspill, operativsystemsskydd och risk'
+            ]
         },
-        meta: {
-            en: '<strong>Assignments:</strong> Python encryption scripts, corporate ISO/IEC 27002 policy design, and timed written exam with risk calculations.',
-            sv: '<strong>Uppgifter:</strong> Python-kryptering, framtagning av ISO 27002-säkerhetspolicy och salstentamen med riskkalkyler.'
-        }
+        tags: ['Python', 'ISO 27002', 'Risk analysis'],
+        exam: { en: 'Timed written exam with risk calculations', sv: 'Salstentamen med riskkalkyler' }
     },
     '1DV510': {
         code: '1DV510 · 7.5 HP (G1F)',
@@ -309,14 +441,21 @@ export const EDUCATION_COURSES = {
             en: 'Technical Information and Communication',
             sv: 'Teknisk information och kommunikation'
         },
-        desc: {
-            en: 'Scientific communication: research database searching, IEEE referencing standards, academic technical report structure (Aim, Method, Results, Discussion), LaTeX typesetting, and oral presentation rhetoric.',
-            sv: 'Vetenskaplig kommunikation: informationssökning, IEEE-referensstandard, rapportstruktur, typsättning i LaTeX och presentationsteknik.'
+        summary: { en: 'Writing and presenting technical work clearly.', sv: 'Att skriva och presentera tekniskt arbete tydligt.' },
+        points: {
+            en: [
+                'Wrote a full technical report in LaTeX',
+                'Searched research databases and referenced in IEEE style',
+                'Opposed another report and defended mine'
+            ],
+            sv: [
+                'Skrev en komplett teknisk rapport i LaTeX',
+                'Sökte i forskningsdatabaser och refererade enligt IEEE',
+                'Opponerade på en annan rapport och försvarade min'
+            ]
         },
-        meta: {
-            en: '<strong>Deliverables:</strong> Authored a full technical research report, conducted peer opposition, and defended in an oral seminar.',
-            sv: '<strong>Moment:</strong> Författade vetenskaplig rapport i LaTeX, genomförde opposition och muntligt försvar.'
-        }
+        tags: ['LaTeX', 'IEEE', 'Presentation'],
+        exam: { en: 'Oral seminar', sv: 'Muntligt seminarium' }
     },
     '1DV503': {
         code: '1DV503 · 7.5 HP (G1F)',
@@ -324,14 +463,21 @@ export const EDUCATION_COURSES = {
             en: 'Database Technology',
             sv: 'Databasteknik'
         },
-        desc: {
-            en: 'Relational database systems: conceptual Entity-Relationship (E/R) modeling, relational algebra, SQL DDL/DML, transaction management (ACID properties), B-tree indexing, and application connectivity.',
-            sv: 'Relationsdatabaser: E/R-modellering, relationsalgebra, SQL, transaktionshantering (ACID), indexering och applikationsintegration.'
+        summary: { en: 'Designing relational databases and querying them.', sv: 'Att designa relationsdatabaser och ställa frågor mot dem.' },
+        points: {
+            en: [
+                'Built a MySQL database and a Python application on top of it',
+                'Modelled data with E/R diagrams and relational algebra',
+                'Covered SQL, transactions (ACID) and B-tree indexes'
+            ],
+            sv: [
+                'Byggde en MySQL-databas och en Python-applikation ovanpå',
+                'Modellerade data med E/R-diagram och relationsalgebra',
+                'Behandlade SQL, transaktioner (ACID) och B-trädsindex'
+            ]
         },
-        meta: {
-            en: '<strong>Projects:</strong> Implemented relational database in MySQL; built Python application with `mysql-connector-python`; passed mandatory oral examination.',
-            sv: '<strong>Projekt:</strong> Byggde MySQL-databas och Python-applikation via `mysql-connector`; muntlig tentamen.'
-        }
+        tags: ['MySQL', 'SQL', 'Python', 'E/R'],
+        exam: { en: 'Oral exam', sv: 'Muntlig tentamen' }
     },
     '1DV502': {
         code: '1DV502 · 7.5 HP (G1F)',
@@ -339,14 +485,21 @@ export const EDUCATION_COURSES = {
             en: 'Object-Oriented Programming',
             sv: 'Objektorienterad programmering'
         },
-        desc: {
-            en: 'Java OOP principles: encapsulation, inheritance, polymorphism, interfaces, UML class diagrams, design patterns, JUnit unit testing, Gradle build automation, and GitLab CI/CD pipelines.',
-            sv: 'Objektorienterad programmering i Java: inkapsling, arv, polymorfism, gränssnitt, designmönster, enhetstestning i JUnit, Gradle och GitLab CI/CD.'
+        summary: { en: 'Object-oriented programming in Java.', sv: 'Objektorienterad programmering i Java.' },
+        points: {
+            en: [
+                'Built a full Monopoly game engine following Google’s Java style',
+                'Built a recipe inventory manager',
+                'Used design patterns, UML, unit tests and CI/CD'
+            ],
+            sv: [
+                'Byggde en komplett Monopol-spelmotor enligt Googles Java-standard',
+                'Byggde ett system för receptlager',
+                'Använde designmönster, UML, enhetstester och CI/CD'
+            ]
         },
-        meta: {
-            en: '<strong>Projects:</strong> Implemented a full Monopoly game engine following Google Java standards; built recipe inventory manager; comprehensive written exam.',
-            sv: '<strong>Projekt:</strong> Konstruerade Monopol-spelmotor enligt Google Java-standard; skriftlig salstentamen.'
-        }
+        tags: ['Java', 'JUnit', 'Gradle', 'GitLab CI'],
+        exam: { en: 'Written exam', sv: 'Skriftlig salstentamen' }
     },
     '1MA462': {
         code: '1MA462 · 7.5 HP (G1F)',
@@ -354,14 +507,21 @@ export const EDUCATION_COURSES = {
             en: 'Discrete Mathematics',
             sv: 'Diskret matematik'
         },
-        desc: {
-            en: "Discrete structures: combinatorics, counting techniques, generating functions, recurrence relations, binary relations, partial orders, graph theory, and cellular automata models (Conway's Game of Life).",
-            sv: 'Diskret matematik: kombinatorik, genererande funktioner, differensekvationer, partialordningar, grafteori och cellulära automater.'
+        summary: { en: 'The maths of counting, structures and graphs.', sv: 'Matematiken för att räkna, strukturera och arbeta med grafer.' },
+        points: {
+            en: [
+                'Wrote a report on recurrence relations and cellular automata',
+                'Worked with combinatorics and generating functions',
+                'Studied relations, partial orders, graph theory and Conway’s Game of Life'
+            ],
+            sv: [
+                'Skrev en rapport om differensekvationer och cellulära automater',
+                'Arbetade med kombinatorik och genererande funktioner',
+                'Studerade relationer, partialordningar, grafteori och Conway’s Game of Life'
+            ]
         },
-        meta: {
-            en: '<strong>Examination:</strong> Authored scientific project report on recurrence relations and cellular automata; written campus examination.',
-            sv: '<strong>Moment:</strong> Projektrapport om differensekvationer och cellulära automater samt skriftlig salstentamen.'
-        }
+        tags: ['Graph theory', 'Combinatorics'],
+        exam: { en: 'Project report and campus exam', sv: 'Projektrapport och salstentamen' }
     },
     '1DV508': {
         code: '1DV508 · 7.5 HP (G1F)',
@@ -369,14 +529,21 @@ export const EDUCATION_COURSES = {
             en: 'Project Course in Computer Science',
             sv: 'Projektkurs i datavetenskap'
         },
-        desc: {
-            en: 'Agile software development: delivering in a 10-person Scrum team, sprint planning, backlog grooming, Git workflow, desktop GUI development in JavaFX, and MySQL database integration.',
-            sv: 'Agil mjukvaruutveckling i team: Scrum-ramverket, sprintplanering, versionshantering i Git, GUI-arkitektur i JavaFX och MySQL-databasintegration.'
+        summary: { en: 'Building a real application in a team of 10 with Scrum.', sv: 'Att bygga en riktig applikation i ett team på tio med Scrum.' },
+        points: {
+            en: [
+                'Built “Team Carbon”, a hotel booking desktop app',
+                'Used JavaFX for the interface and MySQL for the data',
+                'Planned sprints, held reviews and recorded a video demo'
+            ],
+            sv: [
+                'Byggde “Team Carbon”, ett skrivbordsprogram för hotellbokning',
+                'Använde JavaFX för gränssnittet och MySQL för datan',
+                'Planerade sprintar, höll sprintdemos och spelade in en videodemo'
+            ]
         },
-        meta: {
-            en: '<strong>Project:</strong> Engineered the "Team Carbon" hotel booking desktop application in JavaFX/MySQL; delivered stakeholder sprint reviews and YouTube video demo.',
-            sv: '<strong>Projekt:</strong> Utvecklade hotellbokningssystem i JavaFX och MySQL; sprintdemo och videopresentation.'
-        }
+        tags: ['Java', 'JavaFX', 'MySQL', 'Scrum', 'Git'],
+        exam: { en: 'Sprint reviews and video demo', sv: 'Sprintdemos och videopresentation' }
     },
     '1DT301': {
         code: '1DT301 · 7.5 HP (G1F)',
@@ -384,14 +551,21 @@ export const EDUCATION_COURSES = {
             en: 'Computer Technology I',
             sv: 'Datorteknik I'
         },
-        desc: {
-            en: 'Microcomputer architectures (AVR ATmega2560/ATmega16): assembly programming, instruction sets, register mapping, digital I/O, software/hardware timers, interrupts, LCD modules, and embedded C.',
-            sv: 'Mikrodatorarkitektur på AVR (ATmega2560): assembler, registermappning, digital I/O, hårdvarutimers, avbrottshantering, LCD-skärmar och inbyggd C.'
+        summary: { en: 'Programming microcontrollers close to the hardware.', sv: 'Att programmera mikrokontrollers nära hårdvaran.' },
+        points: {
+            en: [
+                'Completed 6 hardware labs on AVR chips (ATmega2560/16)',
+                'Wrote C drivers for an LCD display (JHD202C)',
+                'Used assembly, registers, timers, interrupts and digital I/O'
+            ],
+            sv: [
+                'Genomförde sex hårdvarulabbar på AVR-kretsar (ATmega2560/16)',
+                'Skrev C-drivrutiner för en LCD-skärm (JHD202C)',
+                'Använde assembler, register, timers, avbrott och digital I/O'
+            ]
         },
-        meta: {
-            en: '<strong>Labs:</strong> Programmed 6 hardware modules in PICSimLab & Atmel Studio; wrote C drivers for JHD202C displays; final written exam.',
-            sv: '<strong>Laborationer:</strong> 6 hårdvarulabbar i PICSimLab/Atmel Studio; skrev C-drivrutin för LCD; salstentamen.'
-        }
+        tags: ['C', 'Assembly', 'AVR', 'PICSimLab', 'Atmel Studio'],
+        exam: { en: 'Written exam', sv: 'Salstentamen' }
     },
     '1DV607': {
         code: '1DV607 · 7.5 HP (G1F)',
@@ -399,14 +573,21 @@ export const EDUCATION_COURSES = {
             en: 'Object Oriented Analysis and Design using UML',
             sv: 'Objektorienterad analys och design med UML'
         },
-        desc: {
-            en: 'Object-oriented software engineering: domain modeling, UML Class and Sequence diagrams, mapping design models to Java, reverse engineering, responsibility-driven design (MVC), and GoF design patterns.',
-            sv: 'Objektorienterad mjukvaruarkitektur: domänmodellering, formell UML (klass- och sekvensdiagram), MVC-separation, GoF-designmönster och kodrefaktorisering.'
+        summary: { en: 'Designing software before and while coding it.', sv: 'Att designa mjukvara före och under kodningen.' },
+        points: {
+            en: [
+                'Designed and built 3 Java applications with UML models',
+                'Applied MVC, GoF design patterns and responsibility-driven design',
+                'Reverse engineered code and set up GitLab CI/CD'
+            ],
+            sv: [
+                'Designade och byggde tre Java-applikationer med UML-modeller',
+                'Tillämpade MVC, GoF-designmönster och ansvarsdriven design',
+                'Gjorde reverse engineering av kod och satte upp GitLab CI/CD'
+            ]
         },
-        meta: {
-            en: '<strong>Assignments:</strong> Designed and implemented 3 Java applications with UML models and GitLab CI/CD pipelines; defended designs in code reviews.',
-            sv: '<strong>Moment:</strong> 3 applikationer med formella UML-modeller och GitLab CI/CD; muntligt arkitekturförsvar.'
-        }
+        tags: ['Java', 'UML', 'MVC', 'GitLab CI'],
+        exam: { en: 'Design defended in code reviews', sv: 'Designen försvarades i kodgranskningar' }
     },
     '1DV512': {
         code: '1DV512 · 7.5 HP (G1F)',
@@ -414,14 +595,21 @@ export const EDUCATION_COURSES = {
             en: 'Operating Systems',
             sv: 'Operativsystem'
         },
-        desc: {
-            en: 'OS kernel mechanisms: multi-threaded process scheduling, CPU execution algorithms, synchronization locks, deadlocks, main memory paging, virtual memory, and file-system structures.',
-            sv: 'Operativsystemets kärna: schemaläggning, processynkronisering, dödlägen, virtuellt minne, sidallokering och filsystem.'
+        summary: { en: 'How an operating system shares the processor and memory.', sv: 'Hur ett operativsystem delar på processor och minne.' },
+        points: {
+            en: [
+                'Simulated CPU scheduling and synchronisation in Java, in 2 group projects',
+                'Studied threads, locks and deadlocks',
+                'Covered paging, virtual memory and file systems'
+            ],
+            sv: [
+                'Simulerade processorschemaläggning och synkronisering i Java i två grupparbeten',
+                'Studerade trådar, lås och dödlägen',
+                'Behandlade sidindelning, virtuellt minne och filsystem'
+            ]
         },
-        meta: {
-            en: '<strong>Assignments:</strong> 3 individual theoretical evaluations on memory/scheduling + 2 collaborative group projects emulating CPU scheduling and synchronization in Java.',
-            sv: '<strong>Moment:</strong> 3 individuella teoretiska inlämningar samt 2 grupparbeten med schemaläggningssimulatorer.'
-        }
+        tags: ['Java', 'Threads', 'Memory'],
+        exam: { en: '3 individual theory assignments', sv: 'Tre individuella teoretiska inlämningar' }
     },
     '1ME321': {
         code: '1ME321 · 7.5 HP (G1F) · Elective',
@@ -429,14 +617,21 @@ export const EDUCATION_COURSES = {
             en: 'Web Technology 1 (Elective Course)',
             sv: 'Webbteknik 1 (Valbar kurs)'
         },
-        desc: {
-            en: 'Web foundations: client-server communication, HTTP protocols, semantic HTML5, responsive CSS layouts, media integration, accessibility standards, and usability evaluation.',
-            sv: 'Webbteknologier (valbar kurs): klient-server-kommunikation, semantisk HTML5, responsiv CSS-layout, tillgänglighet och användbarhetsanalys.'
+        summary: { en: 'How the web works, and how to make a good website.', sv: 'Hur webben fungerar och hur man gör en bra webbplats.' },
+        points: {
+            en: [
+                'Published a responsive website that follows the standards',
+                'Wrote a usability evaluation of a website',
+                'Covered HTTP, semantic HTML5, CSS layout, media and accessibility'
+            ],
+            sv: [
+                'Publicerade en responsiv webbplats enligt standarderna',
+                'Skrev en användbarhetsutvärdering av en webbplats',
+                'Behandlade HTTP, semantisk HTML5, CSS-layout, media och tillgänglighet'
+            ]
         },
-        meta: {
-            en: '<strong>Projects:</strong> Deployed a fully standards-compliant responsive website; authored a comprehensive website usability evaluation; written exam.',
-            sv: '<strong>Projekt:</strong> Utvecklade responsiv webbplats enligt W3C-standard, användbarhetsrapport och salstentamen.'
-        }
+        tags: ['HTML5', 'CSS', 'Accessibility'],
+        exam: { en: 'Written exam', sv: 'Salstentamen' }
     },
     '1DV701': {
         code: '1DV701 · 7.5 HP (G1F)',
@@ -444,14 +639,21 @@ export const EDUCATION_COURSES = {
             en: 'Computer Networks - An Introduction',
             sv: 'Datanät - en introduktion'
         },
-        desc: {
-            en: '5-layer Internet protocol stack: application protocols (HTTP, DNS, DHCP), transport layer (TCP flow/congestion control, UDP), routing algorithms (RIP, OSPF, BGP), and data link layer.',
-            sv: 'Datanätverk och Internetstacken: protokoll (HTTP, DNS, DHCP), transportlager (TCP/UDP), routing (RIP, OSPF, BGP) och datalänkprotokoll.'
+        summary: { en: 'How data travels across the internet.', sv: 'Hur data tar sig fram över internet.' },
+        points: {
+            en: [
+                'Wrote a multi-threaded HTTP web server in C',
+                'Wrote a TFTP server over UDP that follows the RFC',
+                'Analysed traffic in Wireshark and set up routing in GNS3'
+            ],
+            sv: [
+                'Skrev en flertrådad HTTP-webbserver i C',
+                'Skrev en RFC-kompatibel TFTP-server över UDP',
+                'Analyserade trafik i Wireshark och satte upp routing i GNS3'
+            ]
         },
-        meta: {
-            en: '<strong>Labs:</strong> Wireshark packet analysis; implemented multi-threaded HTTP web server in C; coded RFC-compliant TFTP UDP server; GNS3 routing; written exam.',
-            sv: '<strong>Laborationer:</strong> Paketanalys i Wireshark; skrev HTTP-webbserver i C; skrev RFC-kompatibel TFTP-server; salstentamen.'
-        }
+        tags: ['C', 'Wireshark', 'TCP/UDP', 'GNS3'],
+        exam: { en: 'Labs and written exam', sv: 'Laborationer och salstentamen' }
     },
     '1MA464': {
         code: '1MA464 · 7.5 HP (G1F)',
@@ -459,14 +661,21 @@ export const EDUCATION_COURSES = {
             en: 'Cryptography and Coding Theory',
             sv: 'Kryptografi och kodningsteori'
         },
-        desc: {
-            en: 'Mathematical cryptology and algebraic coding: symmetric block ciphers (AES with GF(2^8) Galois Field arithmetic, DES), public-key crypto (RSA, ElGamal, Diffie-Hellman), digital signatures, Hamming codes, syndrome decoding, and CRC.',
-            sv: 'Matematisk kryptologi och kodningsteori: AES med Galois Field-aritmetik, RSA, ElGamal, Diffie-Hellman, digitala signaturer, Hammingkoder och CRC.'
+        summary: { en: 'The mathematics behind encryption and error correction.', sv: 'Matematiken bakom kryptering och felrättning.' },
+        points: {
+            en: [
+                'Implemented and broke ciphers in Wolfram Mathematica',
+                'Studied AES, DES, RSA, ElGamal, Diffie-Hellman and digital signatures',
+                'Covered Hamming codes, syndrome decoding and CRC'
+            ],
+            sv: [
+                'Implementerade och knäckte chiffer i Wolfram Mathematica',
+                'Studerade AES, DES, RSA, ElGamal, Diffie-Hellman och digitala signaturer',
+                'Behandlade Hammingkoder, syndromavkodning och CRC'
+            ]
         },
-        meta: {
-            en: '<strong>Project:</strong> Implemented and cryptanalyzed cipher algorithms in Wolfram Mathematica; written campus examination with formal mathematical proofs.',
-            sv: '<strong>Projekt:</strong> Implementerade kryptoanalys i Wolfram Mathematica samt skriftlig salstentamen med matematiska bevis.'
-        }
+        tags: ['Mathematica', 'AES', 'RSA'],
+        exam: { en: 'Campus exam with mathematical proofs', sv: 'Salstentamen med matematiska bevis' }
     },
     '2DV702': {
         code: '2DV702 · 7.5 HP (G2F)',
@@ -474,14 +683,21 @@ export const EDUCATION_COURSES = {
             en: 'Internet Security',
             sv: 'Internetsäkerhet'
         },
-        desc: {
-            en: 'Network threat mitigation: Public Key Infrastructure (PKI), X.509 Certificate Signing Requests, SSL/TLS, PGP/GPG encrypted email, IPsec, web vulnerability audits, and GNU/Linux firewalls (iptables/nftables).',
-            sv: 'Nätverkssäkerhet: PKI, certifikathantering, SSL/TLS, PGP/GPG-kryptering, webbsårbarhetstestning i sandbox och Linux iptables/nftables-brandväggar.'
+        summary: { en: 'Protecting networks, servers and messages from attacks.', sv: 'Att skydda nätverk, servrar och meddelanden mot angrepp.' },
+        points: {
+            en: [
+                'Configured TLS and certificates, and encrypted email with PGP',
+                'Ran web penetration tests on the university’s practice shop',
+                'Built Linux firewalls with iptables and nftables, and studied IPsec'
+            ],
+            sv: [
+                'Konfigurerade TLS och certifikat samt krypterade e-post med PGP',
+                'Penetrationstestade universitetets övningsbutik',
+                'Byggde Linux-brandväggar med iptables och nftables samt studerade IPsec'
+            ]
         },
-        meta: {
-            en: '<strong>Labs:</strong> 4 laboratory reports (TLS configuration, PGP encryption, web penetration testing on LNU Student Shop, iptables firewall filtering); written exam.',
-            sv: '<strong>Laborationer:</strong> 4 labbrapporter (TLS, PGP, penetrationstestning i sandbox, iptables-filtrering); salstentamen.'
-        }
+        tags: ['PKI', 'TLS', 'PGP', 'iptables'],
+        exam: { en: '4 lab reports and written exam', sv: 'Fyra labbrapporter och salstentamen' }
     },
     '1DV721': {
         code: '1DV721 · 7.5 HP (G1F)',
@@ -489,14 +705,21 @@ export const EDUCATION_COURSES = {
             en: 'Systems Administration',
             sv: 'Systemadministration'
         },
-        desc: {
-            en: 'Infrastructure administration: installing and hardening Unix/Linux servers, routine backup/restore operations, Bash automation scripting, network flow analysis, QoS metrics (latency, jitter), and Service Level Agreements (SLAs).',
-            sv: 'Systemadministration: Linux-serverdrift, Bash-automatisering, nätverksflödesanalys i Wireshark, QoS-policyer och SLA-modellering.'
+        summary: { en: 'Running and securing Linux servers.', sv: 'Att drifta och säkra Linux-servrar.' },
+        points: {
+            en: [
+                'Hardened a live Linux server',
+                'Automated tasks, backups and restores with Bash',
+                'Analysed network flows, latency, jitter and service level agreements'
+            ],
+            sv: [
+                'Härdade en Linux-server i drift',
+                'Automatiserade rutiner, säkerhetskopiering och återställning med Bash',
+                'Analyserade nätverksflöden, latens, jitter och servicenivåavtal'
+            ]
         },
-        meta: {
-            en: '<strong>Assignments:</strong> Programmed Bash automation scripts; hardened a live Linux server; executed flow analysis in Wireshark; oral architecture examination.',
-            sv: '<strong>Moment:</strong> Skriptade Bash-automatisering, härdade Linux-server, flödesanalys i Wireshark och muntlig tentamen.'
-        }
+        tags: ['Linux', 'Bash', 'Wireshark', 'QoS'],
+        exam: { en: 'Oral architecture exam', sv: 'Muntlig tentamen' }
     },
     '2DV505': {
         code: '2DV505 · 7.5 HP (G2F)',
@@ -504,14 +727,21 @@ export const EDUCATION_COURSES = {
             en: 'Current Topics within Computer Science',
             sv: 'Aktuella ämnen inom datavetenskap'
         },
-        desc: {
-            en: 'Research self-study focusing on Human-Computer Interaction (HCI): scientific paper analysis, popular science communication, emerging interactive technologies (VR/AR, robotics), and peer review.',
-            sv: 'Forskningsfördjupning inom människa-datorinteraktion (HCI): vetenskaplig analys, populärvetenskaplig publicering, framväxande interaktiva teknologier och peer review.'
+        summary: { en: 'Self-study of current research in human-computer interaction.', sv: 'Självstudier av aktuell forskning inom människa-datorinteraktion.' },
+        points: {
+            en: [
+                'Wrote an accessible blog post explaining a research paper',
+                'Recorded a video presentation on the state of the art',
+                'Looked into VR/AR and robotics, and reviewed peers'
+            ],
+            sv: [
+                'Skrev en lättillgänglig artikel om en forskningsrapport',
+                'Spelade in en videopresentation av forskningsläget',
+                'Fördjupade mig i VR/AR och robotik samt granskade andras arbeten'
+            ]
         },
-        meta: {
-            en: '<strong>Outputs:</strong> Published an accessible popular science blog post on an academic paper; created a recorded state-of-the-art video presentation; completed peer critiques.',
-            sv: '<strong>Moment:</strong> Författade populärvetenskaplig artikel, producerade forskningspresentation på video samt opposition.'
-        }
+        tags: ['HCI', 'VR/AR', 'Robotics'],
+        exam: { en: 'Blog post, video and peer review', sv: 'Artikel, video och opposition' }
     },
     '2DV703': {
         code: '2DV703 · 7.5 HP (G2F)',
@@ -519,14 +749,21 @@ export const EDUCATION_COURSES = {
             en: 'Mobile and Wireless Data Security',
             sv: 'Mobil och trådlös datasäkerhet'
         },
-        desc: {
-            en: 'Wireless protocols and defense: auditing WEP, WPA2, and WPA3 standards, enterprise 802.1X/RADIUS backend authentication, encrypted VPN tunnels, MFA access control, and hardware-encrypted USB testing.',
-            sv: 'Trådlös datasäkerhet: granskning av WEP/WPA2/WPA3, 802.1X/RADIUS-företagsautentisering, krypterade VPN-tunnlar, MFA och mobil hårdvarukryptering.'
+        summary: { en: 'Securing Wi-Fi and mobile devices.', sv: 'Att säkra trådlösa nätverk och mobila enheter.' },
+        points: {
+            en: [
+                'Completed 6 practical labs with technical reports',
+                'Audited WEP, WPA2 and WPA3 networks',
+                'Set up 802.1X/RADIUS, VPN and MFA, and tested encrypted USB drives'
+            ],
+            sv: [
+                'Genomförde sex praktiska labbar med tekniska rapporter',
+                'Granskade WEP-, WPA2- och WPA3-nätverk',
+                'Satte upp 802.1X/RADIUS, VPN och MFA samt testade krypterade USB-minnen'
+            ]
         },
-        meta: {
-            en: '<strong>Labs:</strong> 6 hands-on lab modules with technical reports; live seminar presentations; written exam report.',
-            sv: '<strong>Moment:</strong> 6 praktiska labbmoduler med tekniska rapporter, seminariepresentationer och skriftlig tentamensrapport.'
-        }
+        tags: ['WPA3', 'RADIUS', 'VPN', 'MFA'],
+        exam: { en: 'Seminars and written exam report', sv: 'Seminarier och skriftlig tentamensrapport' }
     },
     '2DV704': {
         code: '2DV704 · 7.5 HP (G2F)',
@@ -534,14 +771,21 @@ export const EDUCATION_COURSES = {
             en: 'Digital Forensics',
             sv: 'Digital forensik'
         },
-        desc: {
-            en: 'Electronic evidence lifecycle and cybercrime law (Budapest Convention, ACPO principles): Windows registry parsing, Prefetch analysis, browser history carving, network packet persistence footprints, and chain-of-custody.',
-            sv: 'Digital forensik och IT-brottslagstiftning: Windows-registeranalys, Prefetch-spårsäkring, webbhistorik, minnesextraktion, nätverksspår och bevisintegritet.'
+        summary: { en: 'Finding and preserving digital evidence after an incident.', sv: 'Att hitta och säkra digitala bevis efter en incident.' },
+        points: {
+            en: [
+                'Solved 3 investigation cases in DeterLab',
+                'Read the Windows registry, Prefetch files, browser history, memory and network traces',
+                'Built timelines and kept the chain of custody, under cybercrime law (Budapest Convention, ACPO)'
+            ],
+            sv: [
+                'Löste tre utredningsfall i DeterLab',
+                'Analyserade Windows-registret, Prefetch-filer, webbhistorik, minne och nätverksspår',
+                'Byggde tidslinjer och bevarade beviskedjan enligt IT-brottslagstiftningen (Budapestkonventionen, ACPO)'
+            ]
         },
-        meta: {
-            en: '<strong>Investigations:</strong> Completed 3 practical forensic cases in DeterLab virtual environments (target triage, artifact timeline reconstruction, complex incident footprint analysis).',
-            sv: '<strong>Undersökningar:</strong> 3 forensiska utredningsfall i DeterLab (spårsäkring, tidslinjerekonstruktion och intrångsanalys).'
-        }
+        tags: ['Forensics', 'Windows Registry', 'DeterLab'],
+        exam: { en: '3 practical investigations', sv: 'Tre praktiska utredningar' }
     },
     '1DV528': {
         code: '1DV528 · 15 HP (G1F/G2F)',
@@ -549,14 +793,21 @@ export const EDUCATION_COURSES = {
             en: 'Web Programming',
             sv: 'Webbprogrammering'
         },
-        desc: {
-            en: 'Fullstack web engineering: client-side SPAs with WebSockets, Node.js and Express MVC backends, MongoDB Atlas persistence via Mongoose, OAuth integration, and automated web scrapers (Cheerio/Axios).',
-            sv: 'Fullstack webbutveckling: SPA i ren JavaScript med WebSockets, Node.js och Express MVC-backends, MongoDB Atlas via Mongoose, OAuth och web scraping i Cheerio.'
+        summary: { en: 'Building full web applications, front and back.', sv: 'Att bygga hela webbapplikationer, både klient och server.' },
+        points: {
+            en: [
+                'Built 6 applications, including a Windows 10-style desktop in the browser with live chat',
+                'Built a web scraper, a snippet service and a GitLab webhook dashboard',
+                'Used WebSockets, OAuth and MongoDB Atlas'
+            ],
+            sv: [
+                'Byggde sex applikationer, bland annat ett Windows 10-liknande skrivbord i webbläsaren med realtidschatt',
+                'Byggde en web scraper, en snippet-tjänst och en dashboard med GitLab-webhooks',
+                'Använde WebSockets, OAuth och MongoDB Atlas'
+            ]
         },
-        meta: {
-            en: '<strong>Projects:</strong> Built 6 applications: responsive site, async REST quiz, Windows 10 desktop simulator SPA, automated scraper, CRUD snippet service, and production GitLab webhook dashboard.',
-            sv: '<strong>Projekt:</strong> 6 applikationer: Windows 10 PWD/SPA med realtidschatt, web scraper, CRUD-tjänst och produktionsdashboard.'
-        }
+        tags: ['JavaScript', 'Node.js', 'Express', 'MongoDB', 'Cheerio'],
+        exam: { en: 'Six graded projects', sv: 'Sex bedömda projekt' }
     },
     '1ME322': {
         code: '1ME322 · 7.5 HP (G2F)',
@@ -564,14 +815,21 @@ export const EDUCATION_COURSES = {
             en: 'Web Technology 2',
             sv: 'Webbteknik 2'
         },
-        desc: {
-            en: 'Client-side scripting: DOM tree manipulation, asynchronous browser event handling, dynamic UI components, state persistence, and debugging with developer tools.',
-            sv: 'Klientsidans skriptprogrammering: DOM-manipulering, asynkrona händelser, dynamiska gränssnittskomponenter, tillståndshantering och felsökning i webbläsaren.'
+        summary: { en: 'Making web pages interactive with JavaScript.', sv: 'Att göra webbsidor interaktiva med JavaScript.' },
+        points: {
+            en: [
+                'Built and published interactive web applications',
+                'Changed the page through the DOM and handled events',
+                'Saved state and debugged with the browser tools'
+            ],
+            sv: [
+                'Byggde och publicerade interaktiva webbapplikationer',
+                'Ändrade sidan via DOM och hanterade händelser',
+                'Sparade tillstånd och felsökte i webbläsarens verktyg'
+            ]
         },
-        meta: {
-            en: '<strong>Projects:</strong> Developed and deployed interactive web applications demonstrating dynamic DOM alterations and custom event architectures; written exam.',
-            sv: '<strong>Projekt:</strong> Utvecklade och driftsatte interaktiva klientsideapplikationer med anpassade händelser; salstentamen.'
-        }
+        tags: ['JavaScript', 'DOM'],
+        exam: { en: 'Written exam', sv: 'Salstentamen' }
     },
     '2DV50E': {
         code: '2DV50E · 15 HP (G2E)',
@@ -579,14 +837,21 @@ export const EDUCATION_COURSES = {
             en: 'Degree Project at Bachelor Level',
             sv: 'Självständigt arbete på kandidatexamen'
         },
-        desc: {
-            en: '<strong>Edge Computing Security for IoT: A Systematic Literature Review</strong>: SLR evaluating 82 primary studies from 1,667 papers to classify threats across sensors, gateways, and edge cloud nodes, examining firewalls, cryptography, blockchain, and 5G.',
-            sv: '<strong>Edge Computing Security for IoT: En systematisk litteraturstudie</strong>: SLR som granskade 82 primärstudier från 1 667 artiklar för att kartlägga sårbarheter, IDS, kryptografi och arkitekturer i edge-miljöer.'
+        summary: { en: 'What threatens the security of edge computing for IoT?', sv: 'Vad hotar säkerheten i edge computing för IoT?' },
+        points: {
+            en: [
+                'Reviewed 1,667 papers and analysed 82 primary studies',
+                'Classified threats to sensors, gateways and edge cloud nodes',
+                'Examined firewalls, intrusion detection, cryptography, blockchain and 5G'
+            ],
+            sv: [
+                'Granskade 1 667 artiklar och analyserade 82 primärstudier',
+                'Klassificerade hot mot sensorer, gateways och edge-noder',
+                'Undersökte brandväggar, IDS, kryptografi, blockkedjor och 5G'
+            ]
         },
-        meta: {
-            en: '<strong>Deliverables:</strong> Authored a formal scientific thesis report in IEEE format, defended findings in an academic presentation, and served as official student opponent.',
-            sv: '<strong>Moment:</strong> Författade vetenskaplig uppsats, genomförde muntligt försvar och agerade opponent på peer-arbete.'
-        },
+        tags: ['IoT', 'Edge', 'SLR'],
+        exam: { en: 'IEEE-format thesis, presentation and opposition', sv: 'Uppsats i IEEE-format, försvar och opposition' },
         links: [{ label: 'DiVA Portal ↗', url: 'https://diva-portal.org/smash/record.jsf?pid=diva2%3A1764518' }]
     }
 } satisfies Record<string, CourseData>;

@@ -1,5 +1,5 @@
 @media print {
-    /* Dölj alla interaktiva element och bakgrundseffekter */
+    /* Hide all interactive elements and background effects */
     #bg-canvas,
     .site-header,
     .mobile-footer,

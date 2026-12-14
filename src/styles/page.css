@@ -1,4 +1,11 @@
-@import './main.css';
+/* Only what the standalone pages use: header, buttons and tooltips, not the portfolio sections */
+@import './layers.css';
+@import './variables.css';
+@import './reset.css';
+@import './shell.css';
+@import './components/buttons.css';
+@import './components/header.css';
+@import './components/tooltip.css';
 
 @layer components {
     html {

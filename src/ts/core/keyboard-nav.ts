@@ -13,32 +13,33 @@ function getTopHeaderElements(): HTMLElement[] {
     return qsa('button:not([disabled]), [tabindex]:not([tabindex="-1"])', header);
 }
 
-// Helper: Focusable elements in Main Portfolio Wrapper (including the Metacard)
-function getMainContentElements(): HTMLElement[] {
+function isMainContentFocusable(el: HTMLElement): boolean {
+    if (el.closest('.profile-img-menu') && !el.closest('.profile-card-inner')?.classList.contains('profile-menu-open')) {
+        return false;
+    }
+    const card = el.closest<HTMLElement>('.app-card');
+    if (card && card.style.display === 'none') {
+        return false;
+    }
+    return (
+        el.tabIndex >= 0 &&
+        el.offsetWidth > 0 &&
+        el.offsetHeight > 0 &&
+        !el.hidden &&
+        window.getComputedStyle(el).visibility !== 'hidden' &&
+        !el.closest('[aria-hidden="true"]')
+    );
+}
+
+/**
+ * The first and last focusable elements in the portfolio wrapper, metacard included.
+ * Scans in from each end, so a keypress checks a few elements rather than all of them.
+ */
+function getMainContentEnds(): { first: HTMLElement | undefined; last: HTMLElement | undefined } {
     const wrapper = qs('.portfolio-wrapper');
-    if (!wrapper) return [];
-    return Array.from(
-        wrapper.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
-    ).filter(el => {
-        if (
-            el.closest('.profile-img-menu') &&
-            !el.closest('.profile-card-inner')?.classList.contains('profile-menu-open')
-        ) {
-            return false;
-        }
-        const card = el.closest<HTMLElement>('.app-card');
-        if (card && card.style.display === 'none') {
-            return false;
-        }
-        return (
-            el.tabIndex >= 0 &&
-            el.offsetWidth > 0 &&
-            el.offsetHeight > 0 &&
-            !el.hidden &&
-            window.getComputedStyle(el).visibility !== 'hidden' &&
-            !el.closest('[aria-hidden="true"]')
-        );
-    });
+    if (!wrapper) return { first: undefined, last: undefined };
+    const candidates = qsa('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])', wrapper);
+    return { first: candidates.find(isMainContentFocusable), last: candidates.findLast(isMainContentFocusable) };
 }
 
 function isShown(el: HTMLElement): boolean {
@@ -107,12 +108,6 @@ export function initKeyboardNav(): (e: KeyboardEvent, activeEl: HTMLElement | nu
         // 3. Global Desktop Tab & Arrow Sequence
         if (isTwoPanel() && (e.key === 'Tab' || e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
             const isForward = e.key === 'Tab' ? !e.shiftKey : e.key === 'ArrowDown';
-            const skipLink = qs('.skip-link');
-            const topHeaderElements = getTopHeaderElements();
-            const mainElements = getMainContentElements();
-
-            const topCount = topHeaderElements.length;
-            const mainCount = mainElements.length;
 
             // Profile photo menu item navigation
             if (activeEl && activeEl.closest('.profile-img-menu')) {
@@ -137,26 +132,24 @@ export function initKeyboardNav(): (e: KeyboardEvent, activeEl: HTMLElement | nu
                 }
             }
 
-            // Scroll panel if whole panel target is focused
-            if (rightPanel && activeEl === rightPanel && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+            // A focused panel scrolls itself. With nothing focused, the panel last pointed at or focused in scrolls
+            const isBodyFocused = !activeEl || activeEl === document.body;
+            if (
+                (e.key === 'ArrowDown' || e.key === 'ArrowUp') &&
+                (isBodyFocused || activeEl === leftPanel || activeEl === rightPanel)
+            ) {
                 e.preventDefault();
-                rightPanel.scrollBy({ top: isForward ? 140 : -140, behavior: scrollBehavior() });
-                return;
-            }
-            if (leftPanel && activeEl === leftPanel && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
-                e.preventDefault();
-                leftPanel.scrollBy({ top: isForward ? 140 : -140, behavior: scrollBehavior() });
+                (isBodyFocused ? activeScrollTarget : activeEl)?.scrollBy({
+                    top: isForward ? 140 : -140,
+                    behavior: scrollBehavior()
+                });
                 return;
             }
 
-            // Scroll active panel if body is focused
-            if ((!activeEl || activeEl === document.body) && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
-                e.preventDefault();
-                if (activeScrollTarget) {
-                    activeScrollTarget.scrollBy({ top: isForward ? 140 : -140, behavior: scrollBehavior() });
-                }
-                return;
-            }
+            const skipLink = qs('.skip-link');
+            const topHeaderElements = getTopHeaderElements();
+            const topCount = topHeaderElements.length;
+            const { first: mainFirst, last: mainLast } = getMainContentEnds();
 
             // FORWARD SEQUENCING
             if (isForward) {
@@ -165,13 +158,13 @@ export function initKeyboardNav(): (e: KeyboardEvent, activeEl: HTMLElement | nu
                     topHeaderElements[0]?.focus();
                     return;
                 }
-                if (topCount > 0 && activeEl === topHeaderElements[topCount - 1] && mainCount > 0) {
+                if (topCount > 0 && activeEl === topHeaderElements[topCount - 1] && mainFirst) {
                     e.preventDefault();
-                    mainElements[0]?.focus();
+                    mainFirst.focus();
                     return;
                 }
                 // Wrap around at the end of all projects
-                if (mainCount > 0 && activeEl === mainElements[mainCount - 1]) {
+                if (mainLast && activeEl === mainLast) {
                     e.preventDefault();
                     if (skipLink) {
                         skipLink.focus();
@@ -184,9 +177,9 @@ export function initKeyboardNav(): (e: KeyboardEvent, activeEl: HTMLElement | nu
 
             // BACKWARD SEQUENCING
             if (!isForward) {
-                if (activeEl === skipLink && mainCount > 0) {
+                if (activeEl === skipLink && mainLast) {
                     e.preventDefault();
-                    mainElements[mainCount - 1]?.focus();
+                    mainLast.focus();
                     return;
                 }
                 if (topCount > 0 && activeEl === topHeaderElements[0] && skipLink) {
@@ -194,7 +187,7 @@ export function initKeyboardNav(): (e: KeyboardEvent, activeEl: HTMLElement | nu
                     skipLink.focus();
                     return;
                 }
-                if (mainCount > 0 && activeEl === mainElements[0] && topCount > 0) {
+                if (mainFirst && activeEl === mainFirst && topCount > 0) {
                     e.preventDefault();
                     topHeaderElements[topCount - 1]?.focus();
                     return;

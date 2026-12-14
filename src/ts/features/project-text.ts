@@ -13,6 +13,8 @@ function revealTitle(card: HTMLElement): void {
 
 /** "Read more" on the project cards. */
 export function initProjectText(): void {
+    const cards: { card: HTMLElement; setExpanded: (expanded: boolean) => void }[] = [];
+
     qsa('.app-card').forEach(card => {
         const clamp = qs('.desc-clamp', card);
         const paragraph = qs('p', card);
@@ -53,22 +55,31 @@ export function initProjectText(): void {
             setExpanded(false);
         });
 
-        on(document, 'click', (e: MouseEvent) => {
-            if (isTwoPanel() && !card.contains(e.target as Node)) setExpanded(false);
-        });
+        cards.push({ card, setExpanded });
+    });
 
-        on(
-            document,
-            'mousemove',
-            (e: MouseEvent) => {
-                if (!isTwoPanel() || !card.classList.contains('is-expanded')) return;
+    // One pair of document listeners serves every card
+    on(document, 'click', (e: MouseEvent) => {
+        if (!isTwoPanel()) return;
+        for (const { card, setExpanded } of cards) {
+            if (!card.contains(e.target as Node)) setExpanded(false);
+        }
+    });
+
+    on(
+        document,
+        'mousemove',
+        (e: MouseEvent) => {
+            if (!isTwoPanel()) return;
+            for (const { card, setExpanded } of cards) {
+                if (!card.classList.contains('is-expanded')) continue;
 
                 const { left, right, top, bottom } = card.getBoundingClientRect();
                 const dx = Math.max(left - e.clientX, 0, e.clientX - right);
                 const dy = Math.max(top - e.clientY, 0, e.clientY - bottom);
                 if (Math.hypot(dx, dy) > LEAVE_DISTANCE) setExpanded(false);
-            },
-            { passive: true }
-        );
-    });
+            }
+        },
+        { passive: true }
+    );
 }

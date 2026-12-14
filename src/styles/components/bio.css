@@ -13,7 +13,7 @@
         border-radius: 0 6px 6px 0;
     }
 
-    /* Den blå linjen visas vid hover, tangentbordsfokus OCH när kortet är expanderat */
+    /* The blue line shows on hover, on keyboard focus AND while the card is expanded */
     .intro-quote.bio-card:hover,
     .intro-quote.bio-card:has(.bio-hint:focus-visible),
     .intro-quote.bio-card.is-expanded {
@@ -58,7 +58,7 @@
         transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* Pilen roterar uppåt när bion är öppen */
+    /* The arrow points up while the bio is open */
     .intro-quote.bio-card.is-expanded .bio-chevron {
         transform: rotate(180deg);
     }

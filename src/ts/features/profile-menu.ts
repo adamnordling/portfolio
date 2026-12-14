@@ -65,6 +65,7 @@ export function initProfileMenu(): void {
 
     // Copy High-Res Link Action (profile-600.webp)
     if (copyBtn && idleText && doneText) {
+        let resetTimer: ReturnType<typeof setTimeout> | undefined;
         copyBtn.addEventListener('click', e => {
             e.stopPropagation();
             const imgUrl = `${window.location.origin}/assets/profile-600.webp`;
@@ -73,7 +74,9 @@ export function initProfileMenu(): void {
                 .then(() => {
                     idleText.hidden = true;
                     doneText.hidden = false;
-                    setTimeout(() => {
+                    // A second copy restarts the confirmation rather than cutting it short
+                    clearTimeout(resetTimer);
+                    resetTimer = setTimeout(() => {
                         idleText.hidden = false;
                         doneText.hidden = true;
                     }, 1200);

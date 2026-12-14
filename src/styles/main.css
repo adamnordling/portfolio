@@ -9,6 +9,7 @@
 @import './components/skills.css';
 @import './components/bubble.css';
 @import './components/dropdowns.css';
+@import './components/buttons.css';
 @import './components/cards.css';
 @import './components/activity.css';
 @import './components/header.css';
@@ -23,7 +24,7 @@
        RESPONSIVE BREAKPOINTS & PRINT
        ========================================================================== */
 
-    /* 1. STORA SKÄRMAR (> 1600px) */
+    /* 1. LARGE SCREENS (> 1600px) */
     @media (min-width: 1600px) {
         .portfolio-wrapper {
             max-width: 1440px;
@@ -46,8 +47,8 @@
         }
     }
 
-    /* 2. BÄRBAR DATOR (1251px till 1450px)
-       Garanterar 80px+ dot-matrix på sidorna & naturliga proportioner */
+    /* 2. LAPTOPS (1251px to 1450px)
+       Keeps 80px+ of dot matrix at the sides and natural proportions */
     @media (min-width: 1251px) and (max-width: 1450px) {
         .portfolio-wrapper {
             width: calc(100vw - 160px);
@@ -88,8 +89,8 @@
         }
     }
 
-    /* 3. SURFPLATTA & MOBIL LAYOUT (<= 1250px)
-       Enkel kolumn, stäng av cockpit & sätt vertikal ordning */
+    /* 3. TABLET & PHONE LAYOUT (<= 1250px)
+       Single column, no cockpit, and a vertical order */
     @media (max-width: 1250px) {
         .portfolio-wrapper {
             height: auto;
@@ -109,7 +110,7 @@
             display: contents;
         }
 
-        /* Ordning på mobil/tablet */
+        /* Order on phones and tablets */
         .profile-header {
             order: 1;
         }
@@ -147,7 +148,7 @@
         }
     }
 
-    /* Begränsa bredden vid enkelkolumn mellan 957px och 1250px */
+    /* Limit the width of the single column between 957px and 1250px */
     @media (min-width: 957px) and (max-width: 1250px) {
         .portfolio-wrapper {
             max-width: 860px;
@@ -156,7 +157,7 @@
         }
     }
 
-    /* 5. PROJEKTKORT MELLAN 521px OCH 956px (2 balanserade kolumner) */
+    /* 5. PROJECT CARDS BETWEEN 521px AND 956px (2 balanced columns) */
     @media (min-width: 521px) and (max-width: 956px) {
         .apps-grid {
             grid-template-columns: repeat(2, 1fr);
@@ -168,7 +169,7 @@
         }
     }
 
-    /* 6. MOBILER UNDER 768px (Generella justeringar) */
+    /* 6. PHONES UNDER 768px (general adjustments) */
     @media (max-width: 768px) {
         .portfolio-wrapper {
             padding: 68px 18px 24px 18px;
@@ -200,7 +201,7 @@
         }
     }
 
-    /* 7. PROJEKTKORT I 1 KOLUMN UNDER 520px (Stående mobil) */
+    /* 7. PROJECT CARDS IN 1 COLUMN UNDER 520px (portrait phones) */
     @media (max-width: 520px) {
         .apps-grid {
             grid-template-columns: 1fr;
@@ -208,7 +209,7 @@
         }
     }
 
-    /* 8. MINDRE MOBILER (<= 480px) */
+    /* 8. SMALL PHONES (<= 480px) */
     @media (max-width: 480px) {
         .portfolio-wrapper {
             padding: 68px 14px 24px 14px;
@@ -228,12 +229,6 @@
             gap: 8px;
         }
 
-        .btn-primary:not(.cv-fallback-btn),
-        .btn-secondary:not(.cv-fallback-btn) {
-            width: 100%;
-            padding: 10px 14px;
-        }
-
         .filter-menu {
             right: 0;
             left: auto;
@@ -244,8 +239,8 @@
     }
 
     /* ==========================================================================
-       9. ROTERAD MOBIL FIX (t.ex. iPhone 16 på 852x393 px / 956x440 px)
-       Centrerad profil, skalad bild och 2 kolumner för projekten
+       9. ROTATED PHONE FIX (e.g. iPhone 16 at 852x393 px / 956x440 px)
+       Centred profile, scaled portrait and 2 project columns
        ========================================================================== */
 
     @media (min-width: 750px) and (max-width: 950px) and (max-height: 500px) and (orientation: landscape) {
@@ -263,24 +258,10 @@
         }
     }
 
-    /* Om en roterad telefon har extremt låg skärmhöjd (< 340px), dölj bilden så texten syns */
+    /* A rotated phone with a very short screen (< 340px) hides the portrait so the text shows */
     @media (max-height: 340px) and (orientation: landscape) {
         .profile-card-container {
             display: none;
-        }
-    }
-
-    /* No movement for those who ask for none. Not zero, so animationend and transitionend still fire */
-    @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
-            animation-delay: 0s !important;
-            animation-duration: 0.01ms !important;
-            animation-iteration-count: 1 !important;
-            transition-delay: 0s !important;
-            transition-duration: 0.01ms !important;
-            scroll-behavior: auto !important;
         }
     }
 }

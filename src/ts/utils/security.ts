@@ -15,7 +15,8 @@ export function sanitizeGithubUrl(urlStr: string | null | undefined, fallback: s
     try {
         const parsed = new URL(urlStr);
         if (parsed.protocol === 'https:' && parsed.hostname === 'github.com') {
-            return encodeURI(parsed.href);
+            // Already percent-encoded by the URL parser: encoding again would turn %xx into %25xx
+            return parsed.href;
         }
     } catch {
         // Fallback on invalid URL

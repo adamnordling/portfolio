@@ -12,7 +12,9 @@
         padding: 2px 8px;
         font-family: var(--font-mono), monospace;
         font-size: 0.75rem;
-        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        transition:
+            background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+            border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .cv-action-wrapper:hover {
@@ -180,7 +182,7 @@
        CV MODAL MOBILE FALLBACK
        ========================================================================== */
     .cv-mobile-fallback {
-        display: none; /* Dold som standard på desktop */
+        display: none; /* Hidden by default on desktop */
         width: 100%;
         height: 100%;
         flex-direction: column;
@@ -230,7 +232,7 @@
         font-size: 0.9rem;
     }
 
-    /* PÅ MOBIL / SURFPLATTA (<= 768px): Dölj den blockerade iframen helt */
+    /* ON PHONES / TABLETS (<= 768px): hide the blocked iframe entirely */
     @media (max-width: 768px) {
         .cv-modal-body iframe {
             display: none;

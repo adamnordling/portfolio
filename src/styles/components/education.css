@@ -34,7 +34,7 @@
         border-bottom: 1px solid rgba(0, 0, 0, 0.08);
     }
 
-    /* Hover gäller BARA på dator med mus – aldrig på mobil/touch! */
+    /* Hover applies ONLY on computers with a mouse, never on phones or touch screens */
     @media (hover: hover) and (pointer: fine) {
         .edu-group:hover {
             transform: translateX(4px);
@@ -46,7 +46,7 @@
         }
     }
 
-    /* På mobil och dator: Bara blå OCH förskjuten när den faktiskt är öppen (.is-expanded) */
+    /* On phones and computers: only blue AND shifted while actually open (.is-expanded) */
     .edu-group.is-expanded {
         transform: translateX(4px);
         border-bottom-color: var(--accent);

@@ -13,7 +13,7 @@ export function initClipboard(): void {
     ];
 
     function handleCopy(): void {
-        // Skapas i minnet direkt vid klick
+        // Built in memory only at the moment of the click
         const email = String.fromCharCode(...EMAIL_BYTES);
 
         // Only confirm a copy that actually happened

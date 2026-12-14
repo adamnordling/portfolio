@@ -34,7 +34,7 @@ It is written in plain TypeScript, with no framework and nothing to download at 
 
 ## Run it
 
-Requires Node.js 24 (see `.node-version`).
+Requires Node.js 22.13+ or 24+ (`.node-version` pins the 24 release used for development).
 
 ```bash
 git clone https://github.com/adamnordling/portfolio.git

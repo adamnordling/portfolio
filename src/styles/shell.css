@@ -84,8 +84,8 @@
         width: 1px;
         flex-shrink: 0;
         align-self: stretch;
-        margin: 24px 0; /* Ger linjen luft i toppen och botten */
-        /* Mörk bakgrund: mjuk toning med subtil vit kärna */
+        margin: 24px 0; /* Gives the line room at the top and bottom */
+        /* Dark theme: a soft fade with a subtle white core */
         background: linear-gradient(
             180deg,
             rgba(255, 255, 255, 0) 0%,
@@ -96,7 +96,7 @@
         box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
     }
 
-    /* Ljus bakgrund: mjuk toning med subtil mörkgrå kärna */
+    /* Light theme: a soft fade with a subtle dark grey core */
     body.light-theme .panel-divider {
         background: linear-gradient(
             180deg,
@@ -126,7 +126,7 @@
         border-width: 0;
     }
 
-    /* Matchar vänsterpanelens H2-rubriker exakt */
+    /* Matches the left panel H2 headings exactly */
     .breadcrumb-list {
         display: flex;
         align-items: baseline;

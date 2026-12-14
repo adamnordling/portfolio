@@ -11,7 +11,7 @@
         z-index: 130;
     }
 
-    /* 2 rena kolumner med tunna linjer */
+    /* 2 clean columns with thin lines */
     .skills-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -30,7 +30,7 @@
         border-top: 1px solid rgba(0, 0, 0, 0.08);
     }
 
-    /* Kategori-raden (t.ex. Programmeringsspråk) */
+    /* The category row (e.g. Programming Languages) */
     .skill-group {
         position: relative;
         display: flex;
@@ -47,7 +47,7 @@
         border-bottom: 1px solid rgba(0, 0, 0, 0.08);
     }
 
-    /* Hover gäller BARA på dator med mus */
+    /* Hover applies ONLY on computers with a mouse */
     @media (hover: hover) and (pointer: fine) {
         .skill-group:hover {
             transform: translateX(4px);
@@ -59,7 +59,7 @@
         }
     }
 
-    /* Bara aktiv när den faktiskt är utfälld */
+    /* Only active while actually expanded */
     .skill-group.is-expanded {
         transform: translateX(4px);
         border-bottom-color: var(--accent);
@@ -88,7 +88,7 @@
         transition: color 0.15s ease;
     }
 
-    /* Kort förhandsvisning (max 3 språk + ...) */
+    /* Short preview (max 3 languages + ...) */
     .skill-horizontal-preview {
         font-size: 0.78rem;
         color: var(--text-muted);
@@ -109,7 +109,7 @@
         overflow: hidden;
     }
 
-    /* Vertikal utfällning */
+    /* Vertical drawer */
     .skill-vertical-drawer {
         width: 100%;
         display: grid;
@@ -143,7 +143,7 @@
         opacity: 1;
     }
 
-    /* Enskilt språk */
+    /* A single language */
     .sub-skill-item {
         position: relative;
         font-family: var(--font-mono), monospace;
@@ -174,7 +174,7 @@
         background: rgba(0, 0, 0, 0.04);
     }
 
-    /* Stanna på 4px när språket är valt */
+    /* Stays at 4px while the language is selected */
     .sub-skill-item.is-selected {
         color: var(--accent);
         font-weight: 700;
@@ -206,7 +206,7 @@
             visibility 0.18s;
     }
 
-    /* Vit triangel-pekare nedåt */
+    /* White triangle pointer, pointing down */
     .white-talk-bubble::after {
         content: '';
         position: absolute;
@@ -217,7 +217,7 @@
         border-color: var(--accent) transparent transparent transparent;
     }
 
-    /* Öppen bubbla */
+    /* Open bubble */
     .sub-skill-item.has-bubble-open .white-talk-bubble {
         opacity: 1;
         visibility: visible;
@@ -269,7 +269,7 @@
         color: var(--accent);
     }
 
-    /* Responsivt */
+    /* Responsive */
     @media (max-width: 900px) {
         .white-talk-bubble {
             width: 270px;

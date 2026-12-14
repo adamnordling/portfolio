@@ -3,6 +3,9 @@ import { readStorage, writeStorage } from '../utils/storage';
 
 type FontType = 'default' | 'serif' | 'monospace';
 
+/** The browser bar colour per theme. The inline theme script in src/prerender/chrome.ts uses these too. */
+export const THEME_COLOR = { light: '#dfe1e6', dark: '#16181d' } as const;
+
 const FONTS: Record<FontType, string> = {
     default: 'var(--font-default)',
     serif: 'var(--font-serif)',
@@ -31,7 +34,7 @@ export function toggleTheme(): void {
     const theme = isLight ? 'light' : 'dark';
     writeStorage('site_theme', theme);
     qsa('meta[name="theme-color"]').forEach(meta => {
-        meta.setAttribute('content', isLight ? '#dfe1e6' : '#16181d');
+        meta.setAttribute('content', isLight ? THEME_COLOR.light : THEME_COLOR.dark);
     });
     window.dispatchEvent(new CustomEvent('site:themechange', { detail: { theme } }));
 }

@@ -2,6 +2,8 @@
  * Markup every page shares. The two scripts run before first paint, and public/_headers
  * allows them by hash: changing either one means updating that hash.
  */
+import { THEME_COLOR } from '../ts/core/theme.ts';
+
 export const LANG_SCRIPT = `<script>
             (function () {
                 const p = new URLSearchParams(window.location.search).get('lang');
@@ -29,7 +31,7 @@ export const THEME_SCRIPT = `<script>
                     if (v) document.documentElement.style.setProperty('--font-stack', 'var(' + v + ')');
                 } catch {}
                 // The browser's own bar follows the site's theme, not the system's
-                const c = document.body.classList.contains('light-theme') ? '#dfe1e6' : '#16181d';
+                const c = document.body.classList.contains('light-theme') ? '${THEME_COLOR.light}' : '${THEME_COLOR.dark}';
                 document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', c));
             })();
         </script>`;

@@ -20,16 +20,6 @@
   ! Cache-Control
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
-/assets/og-image.png
-  ! Cache-Control
-  Cache-Control: public, max-age=0, must-revalidate
-  Server-Timing: cfEdge;desc="Cloudflare Edge"
-
-/assets/favicons/*
-  ! Cache-Control
-  Cache-Control: public, max-age=0, must-revalidate
-  Server-Timing: cfEdge;desc="Cloudflare Edge"
-
 /assets/*.pdf
   ! Cache-Control
   Content-Type: application/pdf

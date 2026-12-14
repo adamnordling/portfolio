@@ -112,6 +112,11 @@ export function createPopup<T>({ load, keyAttribute, render, onToggle }: PopupOp
                 // Unless something else was clicked or closed while waiting
                 if (pendingItem !== item) return;
                 pendingItem = null;
+                // A failed load opened nothing, so hovering must preview again
+                if (!data) {
+                    pinned = false;
+                    return;
+                }
                 show(item);
             });
         }

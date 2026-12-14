@@ -48,8 +48,6 @@ export function initCanvasBackground(): void {
 
     let wrapperLeft = 0;
     let wrapperRight = 0;
-    let wrapperTop = 0;
-    let wrapperBottom = 0;
 
     /** The line between the two panels, where their scrollbars are. Null when there is none. */
     let dividerX: number | null = null;
@@ -342,8 +340,6 @@ export function initCanvasBackground(): void {
         const rect = contentContainer.getBoundingClientRect();
         wrapperLeft = rect.left;
         wrapperRight = rect.right;
-        wrapperTop = rect.top;
-        wrapperBottom = rect.bottom;
 
         const divider = window.innerWidth > 1250 ? qs('.panel-divider')?.getBoundingClientRect() : undefined;
         dividerX = divider ? divider.left + divider.width / 2 : null;
@@ -376,8 +372,6 @@ export function initCanvasBackground(): void {
             height = canvas.height = window.innerHeight;
             wrapperLeft = 0;
             wrapperRight = width;
-            wrapperTop = 0;
-            wrapperBottom = height;
             rebuildDotGridCache();
             draw();
             return;

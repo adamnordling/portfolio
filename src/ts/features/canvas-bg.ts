@@ -60,7 +60,7 @@ export function initCanvasBackground(): void {
     const DARK_BASE_ALPHA = 0.12;
     const DARK_GLOW_ALPHA = 0.9;
     const LIGHT_BASE_ALPHA = 0.12;
-    const LIGHT_GLOW_ALPHA = 0.55;
+    const LIGHT_GLOW_ALPHA = 0.95;
     const DOT_SPACING = 28;
     const FADE_MARGIN = 100;
 
@@ -581,7 +581,8 @@ export function initCanvasBackground(): void {
 
             ctx.beginPath();
             ctx.arc(dot.x, dot.y, radius, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(59, 130, 246, ${alpha.toString()})`;
+            // A deeper blue on light: the bright one washes out against grey
+            ctx.fillStyle = `rgba(${isLight ? '29, 78, 216' : '59, 130, 246'}, ${alpha.toString()})`;
             ctx.fill();
         }
     }

@@ -32,11 +32,34 @@ export const THEME_SCRIPT = `<script>
         </script>`;
 
 export const HEADER = `<header class="site-header" role="banner" aria-label="Site header" data-sv-aria-label="Sidhuvud">
-            <div class="header-cluster-left">
+            <div class="header-controls">
                 <button
-                    class="theme-toggle"
+                    class="header-btn lang-toggle"
+                    type="button"
+                    aria-label="SV, switch to Swedish"
+                    data-sv-aria-label="EN, byt till engelska"
+                    title="Svenska (L)"
+                    data-sv-title="English (L)"
+                >
+                    <span lang="en">SV</span>
+                    <span lang="sv">EN</span>
+                </button>
+                <button
+                    class="header-btn font-toggle"
+                    type="button"
+                    aria-label="Aa, change font"
+                    data-sv-aria-label="Aa, byt typsnitt"
+                    title="Font (F)"
+                    data-sv-title="Typsnitt (F)"
+                >
+                    Aa
+                </button>
+                <button
+                    class="header-btn theme-toggle"
                     aria-label="Toggle Light/Dark Theme"
                     data-sv-aria-label="Byt mellan ljust och mörkt tema"
+                    title="Theme (T)"
+                    data-sv-title="Tema (T)"
                     type="button"
                 >
                     <svg
@@ -71,79 +94,6 @@ export const HEADER = `<header class="site-header" role="banner" aria-label="Sit
                         <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
                     </svg>
                 </button>
-
-                <div class="lang-dropdown" id="lang-dropdown-wrapper">
-                    <button
-                        class="lang-trigger"
-                        id="lang-trigger-btn"
-                        type="button"
-                        aria-label="Select Language"
-                        data-sv-aria-label="Välj språk"
-                        aria-expanded="false"
-                    >
-                        <span lang="en">EN</span>
-                        <span lang="sv">SV</span>
-                        <svg
-                            class="chevron"
-                            width="12"
-                            height="12"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                        >
-                            <path d="m6 9 6 6 6-6" />
-                        </svg>
-                    </button>
-                    <div class="lang-menu" id="lang-dropdown-menu">
-                        <button class="lang-btn active" data-lang="en" type="button">
-                            <strong>English</strong> <small>EN</small>
-                        </button>
-                        <button class="lang-btn" data-lang="sv" type="button">
-                            <strong>Svenska</strong> <small>SV</small>
-                        </button>
-                    </div>
-                </div>
-
-                <div
-                    class="font-switcher"
-                    role="group"
-                    aria-label="Font configuration"
-                    data-sv-aria-label="Val av typsnitt"
-                >
-                    <button
-                        class="font-btn active"
-                        data-font="default"
-                        data-tooltip-en="System Sans-Serif font"
-                        data-tooltip-sv="Systemtypsnitt Sans-Serif"
-                        aria-label="Default System Font"
-                        data-sv-aria-label="Systemtypsnitt"
-                        type="button"
-                    >
-                        A
-                    </button>
-                    <button
-                        class="font-btn"
-                        data-font="serif"
-                        data-tooltip-en="Charter Serif font"
-                        data-tooltip-sv="Seriftypsnitt (Charter)"
-                        aria-label="Serif Font"
-                        data-sv-aria-label="Seriftypsnitt"
-                        type="button"
-                    >
-                        A
-                    </button>
-                    <button
-                        class="font-btn"
-                        data-font="monospace"
-                        data-tooltip-en="Monospace Code font"
-                        data-tooltip-sv="Monospace (Kodtypsnitt)"
-                        aria-label="Monospace Font"
-                        data-sv-aria-label="Monospace-typsnitt"
-                        type="button"
-                    >
-                        A
-                    </button>
-                </div>
             </div>
+            <a href="#top" class="header-brand">Adam Nordling</a>
         </header>`;

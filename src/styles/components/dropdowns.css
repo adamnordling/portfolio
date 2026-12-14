@@ -1,6 +1,5 @@
 @layer components {
-    .filter-dropdown,
-    .lang-dropdown {
+    .filter-dropdown {
         position: relative;
         display: inline-block;
     }
@@ -27,14 +26,7 @@
         border-color: var(--accent);
     }
 
-    .lang-dropdown .lang-trigger {
-        width: auto;
-        padding: 0 10px;
-        gap: 6px;
-    }
-
-    .filter-menu,
-    .lang-menu {
+    .filter-menu {
         position: absolute;
         top: calc(100% + 6px);
         right: 0;
@@ -59,15 +51,8 @@
             visibility 0.18s;
     }
 
-    .lang-menu {
-        left: 0;
-        right: auto;
-        min-width: 140px;
-    }
-
     /* Open State: works reliably on mobile click AND desktop hover */
-    .filter-dropdown.menu-open .filter-menu,
-    .lang-dropdown.menu-open .lang-menu {
+    .filter-dropdown.menu-open .filter-menu {
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
@@ -75,27 +60,23 @@
     }
 
     @media (hover: hover) and (pointer: fine) {
-        .filter-dropdown:hover .filter-menu,
-        .lang-dropdown:hover .lang-menu {
+        .filter-dropdown:hover .filter-menu {
             opacity: 1;
             visibility: visible;
             pointer-events: auto;
             transform: translateY(0);
         }
 
-        .filter-dropdown:hover .chevron,
-        .lang-dropdown:hover .chevron {
+        .filter-dropdown:hover .chevron {
             transform: rotate(180deg);
         }
     }
 
-    .filter-dropdown.menu-open .chevron,
-    .lang-dropdown.menu-open .chevron {
+    .filter-dropdown.menu-open .chevron {
         transform: rotate(180deg);
     }
 
-    .filter-btn,
-    .lang-btn {
+    .filter-btn {
         background: transparent;
         border: none;
         color: var(--text-secondary);
@@ -113,33 +94,17 @@
             color 0.15s ease;
     }
 
-    .lang-btn strong {
-        font-size: 0.85rem;
-        font-weight: 500;
-        color: var(--text-primary);
-    }
-
-    .lang-btn small {
-        font-family: var(--font-mono), monospace;
-        color: var(--text-muted);
-        font-size: 0.75rem;
-    }
-
     .filter-btn:hover,
-    .lang-btn:hover,
-    .filter-btn:focus-visible,
-    .lang-btn:focus-visible {
+    .filter-btn:focus-visible {
         background: rgba(255, 255, 255, 0.08);
         color: var(--text-primary);
     }
 
-    body.light-theme .filter-btn:hover,
-    body.light-theme .lang-btn:hover {
+    body.light-theme .filter-btn:hover {
         background: rgba(0, 0, 0, 0.05);
     }
 
-    .filter-btn.active,
-    .lang-btn.active {
+    .filter-btn.active {
         color: var(--accent);
         font-weight: 600;
     }
@@ -152,8 +117,7 @@
     }
 
     /* Generous invisible hover bridge: covers the gap so hover NEVER breaks */
-    .filter-menu::before,
-    .lang-menu::before {
+    .filter-menu::before {
         content: '';
         position: absolute;
         top: -14px;
@@ -165,9 +129,7 @@
     /* Keep open during mouse transit */
     @media (hover: hover) and (pointer: fine) {
         .filter-dropdown:hover .filter-menu,
-        .lang-dropdown:hover .lang-menu,
-        .filter-menu:hover,
-        .lang-menu:hover {
+        .filter-menu:hover {
             opacity: 1;
             visibility: visible;
             pointer-events: auto;

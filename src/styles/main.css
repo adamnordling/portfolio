@@ -8,7 +8,6 @@
 @import './components/skills.css';
 @import './components/dropdowns.css';
 @import './components/cards.css';
-@import './components/tooltips.css';
 @import './components/activity.css';
 @import './components/header.css';
 @import './components/telemetry.css';
@@ -95,7 +94,7 @@
             height: auto;
             min-height: 100vh;
             margin: 0 auto;
-            padding: 88px 28px 80px 28px;
+            padding: 92px 28px 80px 28px;
         }
 
         .main-container {
@@ -152,7 +151,7 @@
         .portfolio-wrapper {
             max-width: 860px;
             margin: 0 auto;
-            padding: 88px 28px 80px 28px;
+            padding: 92px 28px 80px 28px;
         }
     }
 
@@ -171,7 +170,7 @@
     /* 6. MOBILER UNDER 768px (Generella justeringar) */
     @media (max-width: 768px) {
         .portfolio-wrapper {
-            padding: 88px 18px 60px 18px;
+            padding: 92px 18px 60px 18px;
         }
 
         .intro-quote.bio-card {
@@ -217,18 +216,7 @@
     /* 8. MINDRE MOBILER (<= 480px) */
     @media (max-width: 480px) {
         .portfolio-wrapper {
-            padding: 88px 14px 50px 14px;
-        }
-
-        .theme-toggle,
-        .lang-trigger {
-            height: 34px;
-            padding: 0 10px;
-            font-size: 0.8rem;
-        }
-
-        .theme-toggle {
-            width: 34px;
+            padding: 92px 14px 50px 14px;
         }
 
         .name-title {

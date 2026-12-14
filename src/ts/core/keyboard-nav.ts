@@ -1,5 +1,4 @@
 import { qs, qsa, on } from '../utils/dom';
-import { setLanguage } from './i18n';
 
 let lastFocusedElement: HTMLElement | null = null;
 
@@ -18,9 +17,7 @@ export function isProfileMenuOpen(): boolean {
 function getTopHeaderElements(): HTMLElement[] {
     const header = qs('.site-header');
     if (!header) return [];
-    return Array.from(
-        header.querySelectorAll<HTMLElement>('button:not([disabled]), [tabindex]:not([tabindex="-1"])')
-    ).filter(el => !el.closest('.lang-menu'));
+    return qsa('button:not([disabled]), [tabindex]:not([tabindex="-1"])', header);
 }
 
 // Helper: Focusable elements in Main Portfolio Wrapper (including the Metacard)
@@ -99,15 +96,7 @@ export function initKeyboardNav(): (e: KeyboardEvent, activeEl: HTMLElement | nu
                 }
             }
 
-            // 2. Enter on Language Button: Toggles language directly
-            if ((e.key === 'Enter' || e.key === ' ') && activeEl && activeEl.classList.contains('lang-trigger')) {
-                e.preventDefault();
-                const currentLang = document.documentElement.lang;
-                setLanguage(currentLang === 'sv' ? 'en' : 'sv');
-                return;
-            }
-
-            // 3. Category Selection with Enter
+            // 2. Category Selection with Enter
             if ((e.key === 'Enter' || e.key === ' ') && activeEl && activeEl.classList.contains('filter-btn')) {
                 e.preventDefault();
                 activeEl.click();
@@ -118,7 +107,7 @@ export function initKeyboardNav(): (e: KeyboardEvent, activeEl: HTMLElement | nu
                 return;
             }
 
-            // 4. Category Navigation (Tab / Arrows)
+            // 3. Category Navigation (Tab / Arrows)
             if (
                 activeEl &&
                 activeEl.classList.contains('filter-btn') &&
@@ -167,7 +156,7 @@ export function initKeyboardNav(): (e: KeyboardEvent, activeEl: HTMLElement | nu
                 }
             }
 
-            // 5. Backward navigation from first visible project card into Category filter
+            // 4. Backward navigation from first visible project card into Category filter
             if (
                 activeEl &&
                 (e.key === 'ArrowUp' || (e.key === 'Tab' && e.shiftKey)) &&
@@ -184,7 +173,7 @@ export function initKeyboardNav(): (e: KeyboardEvent, activeEl: HTMLElement | nu
                 }
             }
 
-            // 6. Global Desktop Tab & Arrow Sequence
+            // 5. Global Desktop Tab & Arrow Sequence
             if (window.innerWidth > 1250 && (e.key === 'Tab' || e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
                 const isForward = e.key === 'Tab' ? !e.shiftKey : e.key === 'ArrowDown';
                 const skipLink = qs('.skip-link');

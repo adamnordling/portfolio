@@ -1,4 +1,4 @@
-import { qs, qsa, on } from '../utils/dom';
+import { qs, on } from '../utils/dom';
 import { readStorage, writeStorage } from '../utils/storage';
 
 export type FontType = 'default' | 'serif' | 'monospace';
@@ -33,32 +33,25 @@ export function toggleTheme(): void {
     window.dispatchEvent(new CustomEvent('site:themechange', { detail: { theme } }));
 }
 
-function isFontType(value: string | null | undefined): value is FontType {
+function isFontType(value: string | null): value is FontType {
     return value === 'default' || value === 'serif' || value === 'monospace';
 }
 
+let currentFont: FontType = 'default';
+
 function applyFont(font: FontType): void {
-    qsa('.font-btn').forEach(button => {
-        button.classList.toggle('active', button.getAttribute('data-font') === font);
-    });
+    currentFont = font;
     document.documentElement.style.setProperty('--font-stack', FONTS[font]);
     writeStorage('site_font', font);
 }
 
-/** Moves on from the active button, so mouse and keyboard stay in sync. */
 export function cycleFont(): void {
     const order = Object.keys(FONTS).filter(isFontType);
-    const active = order.findIndex(font => qs(`.font-btn.active[data-font="${font}"]`));
-    applyFont(order[(active + 1) % order.length] ?? 'default');
+    applyFont(order[(order.indexOf(currentFont) + 1) % order.length] ?? 'default');
 }
 
 function initFonts(): void {
-    qsa('.font-btn').forEach(button => {
-        on(button, 'click', () => {
-            const font = button.getAttribute('data-font');
-            if (isFontType(font)) applyFont(font);
-        });
-    });
+    on(qs('.font-toggle'), 'click', cycleFont);
 
     const saved = readStorage('site_font');
     applyFont(isFontType(saved) ? saved : 'default');

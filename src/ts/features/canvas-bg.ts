@@ -404,8 +404,13 @@ export function initCanvasBackground(): void {
     window.addEventListener('touchstart', runDeferredExclusionUpdate, { once: true, passive: true });
     window.addEventListener('scroll', runDeferredExclusionUpdate, { once: true, passive: true });
 
+    /** Only the two panel layout clears dots around text, so elsewhere scrolling and edits change nothing. */
+    function followsContent(): boolean {
+        return hasMeasuredExclusions && window.innerWidth > 1250;
+    }
+
     function handleSmoothScroll(): void {
-        if (!hasMeasuredExclusions) return;
+        if (!followsContent()) return;
         if (scrollRafId === null) {
             scrollRafId = requestAnimationFrame(() => {
                 scrollRafId = null;
@@ -426,7 +431,7 @@ export function initCanvasBackground(): void {
     // Re-measure when content moves: drawers, popups, filtering, language, font, loaded activity
     let measureTimeout: ReturnType<typeof setTimeout> | null = null;
     function scheduleMeasure(): void {
-        if (!hasMeasuredExclusions) return;
+        if (!followsContent()) return;
         if (measureTimeout) clearTimeout(measureTimeout);
         measureTimeout = setTimeout(() => {
             cacheDocumentExclusions();
@@ -454,7 +459,7 @@ export function initCanvasBackground(): void {
         scrollBox,
         'scroll',
         () => {
-            if (!hasMeasuredExclusions || scrollRafId !== null) return;
+            if (!followsContent() || scrollRafId !== null) return;
             scrollRafId = requestAnimationFrame(() => {
                 scrollRafId = null;
                 cacheDocumentExclusions();

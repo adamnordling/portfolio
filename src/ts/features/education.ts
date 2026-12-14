@@ -1,9 +1,10 @@
 import { EDUCATION_COURSES, type CourseData } from '../../data/education-data';
+import type { Language } from '../core/i18n';
 import { qs } from '../utils/dom';
 import { initAccordion } from './accordion';
-import { createPopup, type Lang } from './popup';
+import { createPopup } from './popup';
 
-function renderCourse(data: CourseData, lang: Lang): string {
+function renderCourse(data: CourseData, lang: Language): string {
     const newTab = lang === 'sv' ? 'öppnas i ny flik' : 'opens in new tab';
     const links = (data.links ?? [])
         .map(

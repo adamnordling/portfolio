@@ -55,7 +55,7 @@ npm run dev
 
 ```text
 src/
-├── data/        Courses, skills and their outline
+├── data/        Projects, courses and skills
 ├── prerender/   Build-time HTML
 ├── styles/      CSS cascade layers and components
 └── ts/          core, features, services, utils
@@ -63,3 +63,7 @@ public/          Static assets and _headers
 ```
 
 The CI workflow (validate, build, Lighthouse) is started manually from the **Actions** tab.
+
+## License
+
+The code is [MIT licensed](LICENSE). My photo, CV and written content are not: © Adam Nordling, all rights reserved.

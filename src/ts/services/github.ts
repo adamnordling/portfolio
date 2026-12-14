@@ -1,4 +1,4 @@
-import { translateAttributes } from '../core/i18n';
+import { currentLanguage, translateAttributes } from '../core/i18n';
 import { qs } from '../utils/dom';
 import { escapeHTML, sanitizeGithubUrl } from '../utils/security';
 
@@ -262,7 +262,7 @@ function renderActivity({ commits, dates, totalCommits, totalRepos }: Activity):
     if (html === renderedHtml) return;
     renderedHtml = html;
     activityFeed.innerHTML = html;
-    translateAttributes(document.documentElement.lang === 'sv' ? 'sv' : 'en', activityFeed);
+    translateAttributes(currentLanguage(), activityFeed);
 }
 
 /** Shows the saved activity at once, then updates it only if GitHub has something new. */

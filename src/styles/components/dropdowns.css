@@ -2,6 +2,8 @@
     .filter-dropdown {
         position: relative;
         display: inline-block;
+        /* Above the cards */
+        z-index: 1200;
     }
 
     .filter-trigger {

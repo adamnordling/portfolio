@@ -1,12 +1,11 @@
+import { currentLanguage, type Language } from '../core/i18n';
 import { qs } from '../utils/dom';
-
-export type Lang = 'en' | 'sv';
 
 interface PopupOptions<T> {
     data: Record<string, T | undefined>;
     /** Attribute on the item that holds its key in `data`. */
     keyAttribute: string;
-    render: (entry: T, lang: Lang) => string;
+    render: (entry: T, lang: Language) => string;
     onToggle?: (item: HTMLElement, open: boolean) => void;
 }
 
@@ -32,7 +31,7 @@ export function createPopup<T>({ data, keyAttribute, render, onToggle }: PopupOp
         const entry = data[item.getAttribute(keyAttribute) ?? ''];
         if (!entry) return;
 
-        bubble.innerHTML = render(entry, document.documentElement.lang === 'sv' ? 'sv' : 'en');
+        bubble.innerHTML = render(entry, currentLanguage());
         item.appendChild(bubble);
         setOpen(item, true);
         activeItem = item;

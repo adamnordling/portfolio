@@ -5,6 +5,10 @@ export type Language = 'en' | 'sv';
 
 const TRANSLATED_ATTRIBUTES = ['aria-label', 'title', 'alt', 'placeholder'] as const;
 
+export function currentLanguage(): Language {
+    return document.documentElement.lang === 'sv' ? 'sv' : 'en';
+}
+
 /** Swaps attributes that have a `data-sv-*` twin. Text content is switched by CSS instead. */
 export function translateAttributes(lang: Language, root: ParentNode = document): void {
     for (const attribute of TRANSLATED_ATTRIBUTES) {
@@ -22,11 +26,10 @@ export function initI18n(): void {
     on(qs('.lang-toggle'), 'click', (e: MouseEvent) => {
         // Open popups stay open and are re-rendered in the new language
         e.stopPropagation();
-        setLanguage(document.documentElement.lang === 'sv' ? 'en' : 'sv');
+        toggleLanguage();
     });
 
-    const targetLang = document.documentElement.lang === 'sv' ? 'sv' : 'en';
-    setLanguage(targetLang);
+    setLanguage(currentLanguage());
 
     initDropdownInteractions();
 }
@@ -38,6 +41,10 @@ export function setLanguage(lang: Language): void {
     translateAttributes(lang);
 
     window.dispatchEvent(new CustomEvent('site:languagechange', { detail: { lang } }));
+}
+
+export function toggleLanguage(): void {
+    setLanguage(currentLanguage() === 'sv' ? 'en' : 'sv');
 }
 
 function initDropdownInteractions(): void {

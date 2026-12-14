@@ -347,14 +347,9 @@
         color: #1d4ed8;
     }
 
-    /* Inside education.css and skills.css */
+    /* Scrolling a bubble to its end must not scroll the page behind it */
     .course-item .white-talk-bubble,
     .sub-skill-item .white-talk-bubble {
-        overscroll-behavior: contain;
-    }
-
-    /* Inside modal.css */
-    .cv-modal-window {
         overscroll-behavior: contain;
     }
 

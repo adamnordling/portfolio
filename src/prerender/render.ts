@@ -5,6 +5,7 @@
 import { escapeHTML } from '../ts/utils/security.ts';
 import { HEADER, LANG_SCRIPT, THEME_SCRIPT } from './chrome.ts';
 import { DEGREES, SKILL_COLUMNS, type Degree, type Label, type SkillGroup } from '../data/outline.ts';
+import { PROJECTS, type Project } from '../data/projects-data.ts';
 
 /** Both languages are in the page; CSS hides the inactive one. */
 function text(label: Label): string {
@@ -77,6 +78,45 @@ function renderSkillGroup({ name, preview, skills }: SkillGroup): string {
     </div>`;
 }
 
+const NEW_TAB = `<span class="sr-only">${text({ en: ' (opens in new tab)', sv: ' (öppnas i ny flik)' })}</span>`;
+
+function renderProject(project: Project): string {
+    const { category, name, title, badge, url, tooltip, linkLabel, image, alt, description, links } = project;
+    const href = (value: string): string => `href="${escapeHTML(value)}" target="_blank" rel="noopener noreferrer"`;
+    const translated = (attribute: string, value: { en: string; sv: string }): string =>
+        `${attribute}="${escapeHTML(value.en)}" data-sv-${attribute}="${escapeHTML(value.sv)}"`;
+    const cardName = { en: `Project: ${name.en}`, sv: `Projekt: ${name.sv}` };
+    const descriptions = (['en', 'sv'] as const)
+        .map(lang => {
+            const { full, medium, short } = description[lang];
+            return `<span lang="${lang}"><span class="desc-full">${full}</span><span class="desc-medium">${medium}</span><span class="desc-short">${short}</span></span>`;
+        })
+        .join('');
+    const buttons = links
+        .map(
+            (link, index) =>
+                `<a ${href(link.href)} class="${index === 0 ? 'btn-primary' : 'btn-secondary'}">${text(link.label)}${NEW_TAB}</a>`
+        )
+        .join('\n');
+
+    return `<article class="app-card" data-category="${category}" tabindex="0" ${translated('aria-label', cardName)}>
+        <div class="app-img-container">
+            <div class="app-status-badge is-live">
+                <span class="status-dot"></span>
+                <span>${text(badge)}</span>
+            </div>
+            <a ${href(url)} class="app-img-link" ${tooltip ? translated('title', tooltip) : ''} ${translated('aria-label', linkLabel)}>
+                <img src="${image}" ${translated('alt', alt)} width="400" height="160" loading="lazy" decoding="async" />
+            </a>
+        </div>
+        <div class="app-content">
+            <h3>${text(title)}</h3>
+            <p>${descriptions}</p>
+            <div class="app-links">${buttons}</div>
+        </div>
+    </article>`;
+}
+
 const LEGAL_LINKS = [
     { hash: '', en: 'Privacy', sv: 'Integritet' },
     { hash: '#cookies', en: 'Cookies', sv: 'Kakor' },
@@ -97,6 +137,7 @@ const SECTIONS: Record<string, () => string> = {
         SKILL_COLUMNS.map(column => `<div class="skills-column">${column.map(renderSkillGroup).join('\n')}</div>`).join(
             '\n'
         ),
+    projects: () => PROJECTS.map(renderProject).join('\n'),
     'legal-links': legalLinks
 };
 

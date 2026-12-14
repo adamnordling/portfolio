@@ -38,6 +38,9 @@ export function initProjectFilter(): void {
 
             card.style.display = matchesCategory && matchesQuery ? 'flex' : 'none';
         });
+
+        const emptyMessage = qs('.no-projects');
+        if (emptyMessage) emptyMessage.hidden = cards.some(card => card.style.display !== 'none');
     };
 
     // 2. Search input filtering

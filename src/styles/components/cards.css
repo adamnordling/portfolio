@@ -3,6 +3,16 @@
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
         gap: 20px;
+        /* Holds its height when a category or search leaves nothing */
+        min-height: 180px;
+    }
+
+    .no-projects {
+        padding: 24px 0;
+        text-align: center;
+        font-family: var(--font-mono), monospace;
+        font-size: 0.85rem;
+        color: var(--text-muted);
     }
 
     .app-card {
@@ -229,20 +239,9 @@
         }
     }
 
-    /* Garanterar att dropdownen alltid svävar över allt annat */
-    .filter-dropdown {
-        position: relative;
-        z-index: 1200;
-    }
-
     .right-header {
         position: relative;
         z-index: 1200;
-    }
-
-    /* Förhindrar att projektområdet krymper till 0px när en tom kategori väljs */
-    .apps-grid {
-        min-height: 180px;
     }
 
     @media (max-width: 900px) {
@@ -294,11 +293,6 @@
     .header-cli-repo-link .cli-arrow {
         font-size: 0.76rem;
         color: var(--accent);
-    }
-
-    /* 1. Höj CLI README till 12px (passerar mobiltestet på >= 12px) */
-    .header-cli-repo-link {
-        font-size: 0.75rem; /* 12px - uppfyller WCAG och Beavercheck */
     }
 
     /* Search and category filter */

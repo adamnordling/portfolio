@@ -1,9 +1,10 @@
 import { SKILLS_DATA, type SkillData } from '../../data/skills-data';
+import type { Language } from '../core/i18n';
 import { qs, on } from '../utils/dom';
 import { initAccordion } from './accordion';
-import { createPopup, type Lang } from './popup';
+import { createPopup } from './popup';
 
-function renderSkill(data: SkillData, lang: Lang): string {
+function renderSkill(data: SkillData, lang: Language): string {
     return `
         <div class="bubble-header">
             <span class="bubble-title">${data.title[lang]}</span>

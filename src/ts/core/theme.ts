@@ -1,7 +1,7 @@
 import { qs, on } from '../utils/dom';
 import { readStorage, writeStorage } from '../utils/storage';
 
-export type FontType = 'default' | 'serif' | 'monospace';
+type FontType = 'default' | 'serif' | 'monospace';
 
 const FONTS: Record<FontType, string> = {
     default: 'var(--font-default)',

@@ -90,6 +90,7 @@ export function initCanvasBackground(): void {
         '.sub-skill-item > .item-trigger',
         '.app-content h3',
         '.app-content p',
+        '.no-projects',
         '.activity-title',
         '.activity-desc',
         '.activity-time',

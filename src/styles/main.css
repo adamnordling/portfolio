@@ -1,6 +1,7 @@
 @import './layers.css';
 @import './variables.css';
 @import './reset.css';
+@import './shell.css';
 
 @import './components/profile.css';
 @import './components/bio.css';

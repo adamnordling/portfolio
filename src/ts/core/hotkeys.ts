@@ -1,6 +1,6 @@
 import { qsa, on } from '../utils/dom';
 import { readStorage, writeStorage } from '../utils/storage';
-import { setLanguage } from './i18n';
+import { toggleLanguage } from './i18n';
 import { cycleFont, toggleTheme } from './theme';
 
 const STORAGE_KEY = 'site_hotkeys';
@@ -16,7 +16,7 @@ export function areHotkeysEnabled(): boolean {
 export function handlePageHotkey(key: string): void {
     if (!areHotkeysEnabled()) return;
     if (key === 't') toggleTheme();
-    if (key === 'l') setLanguage(document.documentElement.lang === 'sv' ? 'en' : 'sv');
+    if (key === 'l') toggleLanguage();
     if (key === 'f') cycleFont();
 }
 

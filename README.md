@@ -5,7 +5,6 @@
 **Education, skills and projects on one page.**<br>
 No framework, no analytics, no tracking.
 
-[![CI](https://img.shields.io/github/actions/workflow/status/adamnordling/portfolio/pipeline.yml?style=flat-square&label=CI&logo=github)](https://github.com/adamnordling/portfolio/actions/workflows/pipeline.yml)
 [![Lighthouse](https://img.shields.io/badge/Lighthouse-100%2F100-success?style=flat-square&logo=lighthouse&logoColor=white)](https://adamnordling.se/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![License](https://img.shields.io/badge/License-MIT-emerald?style=flat-square)](LICENSE)
@@ -61,8 +60,6 @@ src/
 └── ts/          core, features, services, utils
 public/          Static assets and _headers
 ```
-
-The CI workflow (validate, build, Lighthouse) is started manually from the **Actions** tab.
 
 ## License
 

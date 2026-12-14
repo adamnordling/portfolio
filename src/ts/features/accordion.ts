@@ -9,6 +9,10 @@ interface AccordionOptions {
     popup: Popup;
 }
 
+/** Long enough to cross other items on the way into a bubble without opening theirs. */
+const HOVER_OPEN_MS = 300;
+const HOVER_CLOSE_MS = 250;
+
 /**
  * A list of collapsible groups, one open at a time, whose items open a popup.
  * Closes on Escape, outside clicks, and when scrolled off a single column layout.
@@ -30,7 +34,10 @@ export function initAccordion({ section, groupSelector, headerSelector, itemSele
             popup.close();
             return;
         }
-        if (target.closest('.white-talk-bubble')) return;
+        if (target.closest('.white-talk-bubble')) {
+            popup.pin();
+            return;
+        }
 
         const header = target.closest<HTMLElement>(headerSelector);
         const group = header?.closest<HTMLElement>(groupSelector);
@@ -50,6 +57,37 @@ export function initAccordion({ section, groupSelector, headerSelector, itemSele
             e.stopPropagation();
             popup.toggle(item);
         }
+    });
+
+    let hovered: Element | null = null;
+    let openTimer: ReturnType<typeof setTimeout> | undefined;
+    let closeTimer: ReturnType<typeof setTimeout> | undefined;
+
+    const leaveItems = (): void => {
+        clearTimeout(openTimer);
+        clearTimeout(closeTimer);
+        hovered = null;
+        closeTimer = setTimeout(popup.endPreview, HOVER_CLOSE_MS);
+    };
+
+    // Mouse only: a tap is a click. The bubble sits inside its item, so hovering it counts as the item
+    on(section, 'pointerover', (e: PointerEvent) => {
+        if (e.pointerType !== 'mouse') return;
+        const item = (e.target as HTMLElement).closest<HTMLElement>(itemSelector);
+        if (!item) {
+            leaveItems();
+            return;
+        }
+        clearTimeout(closeTimer);
+        if (item === hovered) return;
+        hovered = item;
+        clearTimeout(openTimer);
+        openTimer = setTimeout(() => {
+            popup.preview(item);
+        }, HOVER_OPEN_MS);
+    });
+    on(section, 'pointerleave', (e: PointerEvent) => {
+        if (e.pointerType === 'mouse') leaveItems();
     });
 
     on(document, 'click', (e: MouseEvent) => {
@@ -82,13 +120,13 @@ export function initAccordion({ section, groupSelector, headerSelector, itemSele
     onScrolledOut(section, collapse);
 }
 
-/** Single column layouts only: on desktop the panels scroll independently. */
+/** Runs when the element leaves view, whether the page or a desktop panel scrolls. */
 export function onScrolledOut(element: HTMLElement, callback: (entry: IntersectionObserverEntry) => void): void {
     if (typeof IntersectionObserver === 'undefined') return;
 
     new IntersectionObserver(entries => {
         entries.forEach(entry => {
-            if (window.innerWidth <= 1250 && !entry.isIntersecting) callback(entry);
+            if (!entry.isIntersecting) callback(entry);
         });
     }).observe(element);
 }

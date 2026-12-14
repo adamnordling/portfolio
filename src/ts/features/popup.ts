@@ -11,7 +11,13 @@ interface PopupOptions<T> {
 }
 
 export interface Popup {
+    /** A click: opens and keeps it open, or closes the one already kept. */
     toggle: (item: HTMLElement) => void;
+    /** Hover: shows it until the pointer leaves, unless another is kept open. */
+    preview: (item: HTMLElement) => void;
+    endPreview: () => void;
+    /** Keeps a previewed bubble open. */
+    pin: () => void;
     close: () => void;
 }
 
@@ -22,6 +28,8 @@ export function createPopup<T>({ load, keyAttribute, render, onToggle }: PopupOp
     let activeItem: HTMLElement | null = null;
     /** Clicked, but its text has not arrived yet. */
     let pendingItem: HTMLElement | null = null;
+    /** Opened by a click, so moving the pointer away leaves it. */
+    let pinned = false;
     let data: Record<string, T | undefined> | null = null;
     let request: Promise<void> | null = null;
 
@@ -55,6 +63,7 @@ export function createPopup<T>({ load, keyAttribute, render, onToggle }: PopupOp
 
     const close = (): void => {
         pendingItem = null;
+        pinned = false;
         if (!activeItem) return;
         // Removing the focused close button would drop keyboard users back to the top of the page
         if (bubble.contains(document.activeElement)) qs('.item-trigger', activeItem)?.focus();
@@ -74,10 +83,26 @@ export function createPopup<T>({ load, keyAttribute, render, onToggle }: PopupOp
 
     return {
         close,
+        preview: (item: HTMLElement): void => {
+            if (pinned || pendingItem || item === activeItem) return;
+            close();
+            show(item);
+        },
+        endPreview: (): void => {
+            if (!pinned && !pendingItem) close();
+        },
+        pin: (): void => {
+            pinned = activeItem !== null;
+        },
         toggle: (item: HTMLElement): void => {
+            if (item === activeItem && !pinned) {
+                pinned = true;
+                return;
+            }
             const wasOpen = item === activeItem || item === pendingItem;
             close();
             if (wasOpen) return;
+            pinned = true;
             if (data) {
                 show(item);
                 return;

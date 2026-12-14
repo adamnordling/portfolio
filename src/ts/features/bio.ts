@@ -23,7 +23,7 @@ export function initBio(): void {
 
     // Collapse once it has been scrolled past, not when it is still below the screen
     onScrolledOut(bioCard, entry => {
-        if (entry.boundingClientRect.top < 0 && bioCard.classList.contains('is-expanded')) {
+        if (entry.boundingClientRect.top < window.innerHeight / 2 && bioCard.classList.contains('is-expanded')) {
             setExpanded(bioCard, false);
         }
     });

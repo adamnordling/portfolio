@@ -40,9 +40,9 @@ export function initProjectText(): void {
             if (!card.classList.contains('fits') && !window.getSelection()?.toString()) toggle();
         });
 
-        // Single column: close once scrolled past, like the bio
+        // Close once scrolled past, like the bio
         onScrolledOut(card, entry => {
-            if (entry.boundingClientRect.top < 0) setExpanded(false);
+            if (entry.boundingClientRect.top < window.innerHeight / 2) setExpanded(false);
         });
 
         on(document, 'click', (e: MouseEvent) => {

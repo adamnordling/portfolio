@@ -3,12 +3,14 @@ import { handlePageHotkey } from './core/hotkeys';
 import { initI18n } from './core/i18n';
 import { initTheme } from './core/theme';
 import { initCanvasBackground } from './features/canvas-bg';
+import { initTooltips } from './features/tooltip';
 import { qs } from './utils/dom';
 
 initTheme();
 initI18n();
 initCanvasBackground();
 initScrollFades();
+initTooltips();
 
 document.addEventListener('keydown', (e: KeyboardEvent) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.target instanceof HTMLInputElement) return;

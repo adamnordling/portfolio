@@ -45,8 +45,28 @@
         text-wrap: pretty;
     }
 
+    /* Only reading text can be selected: dragging over controls and labels highlights nothing */
+    body {
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    h1,
+    h3,
+    p,
+    li,
+    input,
+    textarea,
+    .bio-teaser,
+    .activity-title,
+    .activity-desc,
+    .white-talk-bubble {
+        user-select: text;
+        -webkit-user-select: text;
+    }
+
     ::selection {
-        background-color: rgba(59, 130, 246, 0.32);
+        background-color: color-mix(in srgb, var(--accent) 28%, transparent);
         color: var(--text-primary);
     }
 

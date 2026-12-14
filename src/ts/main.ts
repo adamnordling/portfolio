@@ -12,6 +12,7 @@ import { initPanels } from './features/panels';
 import { initProfileMenu } from './features/profile-menu';
 import { initSkills } from './features/skills';
 import { initCardTilt } from './features/tilt';
+import { initTooltips } from './features/tooltip';
 import { loadGitHubActivity } from './services/github';
 import { whenIdle } from './utils/dom';
 
@@ -37,6 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
         initCardTilt();
         initClipboard();
         initShortcuts();
+        initTooltips();
     });
 
     initLazyGitHubActivity();

@@ -17,7 +17,10 @@ export const EDUCATION_COURSES = {
             en: 'Systems Modeling and Simulation',
             sv: 'Systemmodellering och simulering'
         },
-        summary: { en: 'Modelling systems and simulating how they behave.', sv: 'Att modellera system och simulera hur de beter sig.' },
+        summary: {
+            en: 'Modelling systems and simulating how they behave.',
+            sv: 'Att modellera system och simulera hur de beter sig.'
+        },
         points: {
             en: [
                 'Simulated queue bottlenecks and interacting agents',
@@ -39,7 +42,10 @@ export const EDUCATION_COURSES = {
             en: 'Code Transformation and Interpretation',
             sv: 'Kodtransformation och interpretatorer'
         },
-        summary: { en: 'How a compiler works, by building one from scratch.', sv: 'Hur en kompilator fungerar, genom att bygga en från grunden.' },
+        summary: {
+            en: 'How a compiler works, by building one from scratch.',
+            sv: 'Hur en kompilator fungerar, genom att bygga en från grunden.'
+        },
         points: {
             en: [
                 'Built a 4-stage compiler in Java',
@@ -61,7 +67,10 @@ export const EDUCATION_COURSES = {
             en: 'Project in Model-based Development',
             sv: 'Projekt i modellbaserad utveckling'
         },
-        summary: { en: 'Generating software from models instead of writing it all by hand.', sv: 'Att generera programvara från modeller i stället för att skriva allt för hand.' },
+        summary: {
+            en: 'Generating software from models instead of writing it all by hand.',
+            sv: 'Att generera programvara från modeller i stället för att skriva allt för hand.'
+        },
         points: {
             en: [
                 'Built a complete model transformation pipeline that runs in Docker',
@@ -83,7 +92,10 @@ export const EDUCATION_COURSES = {
             en: 'Formal Methods',
             sv: 'Formella metoder'
         },
-        summary: { en: 'Proving mathematically that a program does what it should.', sv: 'Att matematiskt bevisa att ett program gör det det ska.' },
+        summary: {
+            en: 'Proving mathematically that a program does what it should.',
+            sv: 'Att matematiskt bevisa att ett program gör det det ska.'
+        },
         points: {
             en: [
                 'Proved recursive algorithms correct in Dafny with Hoare logic',
@@ -105,7 +117,10 @@ export const EDUCATION_COURSES = {
             en: 'Selected Topics in Computer Science',
             sv: 'Valda ämnen inom datavetenskap'
         },
-        summary: { en: 'A research seminar on where software engineering is heading.', sv: 'Ett forskningsseminarium om vart mjukvaruutvecklingen är på väg.' },
+        summary: {
+            en: 'A research seminar on where software engineering is heading.',
+            sv: 'Ett forskningsseminarium om vart mjukvaruutvecklingen är på väg.'
+        },
         points: {
             en: [
                 'Studied self-adaptive systems, feedback loops and runtime verification',
@@ -127,7 +142,10 @@ export const EDUCATION_COURSES = {
             en: 'Machine Learning',
             sv: 'Maskininlärning'
         },
-        summary: { en: 'The core methods of machine learning, from data to evaluation.', sv: 'Grunderna i maskininlärning, från data till utvärdering.' },
+        summary: {
+            en: 'The core methods of machine learning, from data to evaluation.',
+            sv: 'Grunderna i maskininlärning, från data till utvärdering.'
+        },
         points: {
             en: [
                 'Built 7 complete pipelines in Python',
@@ -149,7 +167,10 @@ export const EDUCATION_COURSES = {
             en: 'Parallel Computing',
             sv: 'Parallella beräkningar'
         },
-        summary: { en: 'Making programs fast by running work in parallel on CPUs and GPUs.', sv: 'Att göra program snabba genom att köra arbete parallellt på CPU och GPU.' },
+        summary: {
+            en: 'Making programs fast by running work in parallel on CPUs and GPUs.',
+            sv: 'Att göra program snabba genom att köra arbete parallellt på CPU och GPU.'
+        },
         points: {
             en: [
                 'Optimised parallel sorting and Pearson correlation in C++ with OpenMP',
@@ -171,7 +192,10 @@ export const EDUCATION_COURSES = {
             en: 'Project in Data Intensive Systems',
             sv: 'Projekt i dataintensiva system'
         },
-        summary: { en: 'A team project: a machine learning system from raw data to deployment.', sv: 'Ett teamprojekt: ett ML-system från rådata till driftsättning.' },
+        summary: {
+            en: 'A team project: a machine learning system from raw data to deployment.',
+            sv: 'Ett teamprojekt: ett ML-system från rådata till driftsättning.'
+        },
         points: {
             en: [
                 'Cleaned and explored large datasets',
@@ -215,7 +239,10 @@ export const EDUCATION_COURSES = {
             en: 'Lean Startup',
             sv: 'Lean Startup'
         },
-        summary: { en: 'Testing a business idea on real users before building too much.', sv: 'Att testa en affärsidé på riktiga användare innan man bygger för mycket.' },
+        summary: {
+            en: 'Testing a business idea on real users before building too much.',
+            sv: 'Att testa en affärsidé på riktiga användare innan man bygger för mycket.'
+        },
         points: {
             en: [
                 'Mapped assumptions with Lean Canvas and design thinking',
@@ -237,7 +264,10 @@ export const EDUCATION_COURSES = {
             en: 'Information Visualization',
             sv: 'Informationsvisualisering'
         },
-        summary: { en: 'Turning complex data into charts people understand.', sv: 'Att göra komplex data till diagram som går att förstå.' },
+        summary: {
+            en: 'Turning complex data into charts people understand.',
+            sv: 'Att göra komplex data till diagram som går att förstå.'
+        },
         points: {
             en: [
                 'Built a dashboard analysing traffic accidents in Barcelona 2017',
@@ -259,7 +289,10 @@ export const EDUCATION_COURSES = {
             en: 'Data Mining',
             sv: 'Data Mining'
         },
-        summary: { en: 'Finding patterns in data by writing the algorithms myself.', sv: 'Att hitta mönster i data genom att skriva algoritmerna själv.' },
+        summary: {
+            en: 'Finding patterns in data by writing the algorithms myself.',
+            sv: 'Att hitta mönster i data genom att skriva algoritmerna själv.'
+        },
         points: {
             en: [
                 'Built a modular data mining framework in Python',
@@ -281,7 +314,10 @@ export const EDUCATION_COURSES = {
             en: 'Project in Visualization and Data Analysis',
             sv: 'Projekt i visualisering och dataanalys'
         },
-        summary: { en: 'A full visual analytics application on large datasets.', sv: 'En komplett applikation för visuell analys av stora datamängder.' },
+        summary: {
+            en: 'A full visual analytics application on large datasets.',
+            sv: 'En komplett applikation för visuell analys av stora datamängder.'
+        },
         points: {
             en: [
                 'Connected statistics and machine learning to an interactive web dashboard',
@@ -303,7 +339,10 @@ export const EDUCATION_COURSES = {
             en: 'Advanced Information Visualization and Applications',
             sv: 'Avancerad informationsvisualisering och tillämpningar'
         },
-        summary: { en: 'Visualising hierarchies, high-dimensional data, time and text.', sv: 'Att visualisera hierarkier, högdimensionell data, tid och text.' },
+        summary: {
+            en: 'Visualising hierarchies, high-dimensional data, time and text.',
+            sv: 'Att visualisera hierarkier, högdimensionell data, tid och text.'
+        },
         points: {
             en: [
                 'Built 3 interactive applications combining clustering and projections',
@@ -347,7 +386,10 @@ export const EDUCATION_COURSES = {
             en: "Master's Thesis in Computer Science",
             sv: 'Examensarbete på masternivå i datavetenskap'
         },
-        summary: { en: 'Which trajectories are worth augmenting to train better models?', sv: 'Vilka trajektorier är värda att augmentera för att träna bättre modeller?' },
+        summary: {
+            en: 'Which trajectories are worth augmenting to train better models?',
+            sv: 'Vilka trajektorier är värda att augmentera för att träna bättre modeller?'
+        },
         points: {
             en: [
                 'Compared 5 strategies for selecting trajectories',
@@ -419,7 +461,10 @@ export const EDUCATION_COURSES = {
             en: 'Computer Security',
             sv: 'Datorsäkerhet'
         },
-        summary: { en: 'The basics of keeping computers and information safe.', sv: 'Grunderna i att skydda datorer och information.' },
+        summary: {
+            en: 'The basics of keeping computers and information safe.',
+            sv: 'Grunderna i att skydda datorer och information.'
+        },
         points: {
             en: [
                 'Wrote encryption scripts in Python',
@@ -441,7 +486,10 @@ export const EDUCATION_COURSES = {
             en: 'Technical Information and Communication',
             sv: 'Teknisk information och kommunikation'
         },
-        summary: { en: 'Writing and presenting technical work clearly.', sv: 'Att skriva och presentera tekniskt arbete tydligt.' },
+        summary: {
+            en: 'Writing and presenting technical work clearly.',
+            sv: 'Att skriva och presentera tekniskt arbete tydligt.'
+        },
         points: {
             en: [
                 'Wrote a full technical report in LaTeX',
@@ -463,7 +511,10 @@ export const EDUCATION_COURSES = {
             en: 'Database Technology',
             sv: 'Databasteknik'
         },
-        summary: { en: 'Designing relational databases and querying them.', sv: 'Att designa relationsdatabaser och ställa frågor mot dem.' },
+        summary: {
+            en: 'Designing relational databases and querying them.',
+            sv: 'Att designa relationsdatabaser och ställa frågor mot dem.'
+        },
         points: {
             en: [
                 'Built a MySQL database and a Python application on top of it',
@@ -507,7 +558,10 @@ export const EDUCATION_COURSES = {
             en: 'Discrete Mathematics',
             sv: 'Diskret matematik'
         },
-        summary: { en: 'The maths of counting, structures and graphs.', sv: 'Matematiken för att räkna, strukturera och arbeta med grafer.' },
+        summary: {
+            en: 'The maths of counting, structures and graphs.',
+            sv: 'Matematiken för att räkna, strukturera och arbeta med grafer.'
+        },
         points: {
             en: [
                 'Wrote a report on recurrence relations and cellular automata',
@@ -529,7 +583,10 @@ export const EDUCATION_COURSES = {
             en: 'Project Course in Computer Science',
             sv: 'Projektkurs i datavetenskap'
         },
-        summary: { en: 'Building a real application in a team of 10 with Scrum.', sv: 'Att bygga en riktig applikation i ett team på tio med Scrum.' },
+        summary: {
+            en: 'Building a real application in a team of 10 with Scrum.',
+            sv: 'Att bygga en riktig applikation i ett team på tio med Scrum.'
+        },
         points: {
             en: [
                 'Built “Team Carbon”, a hotel booking desktop app',
@@ -551,7 +608,10 @@ export const EDUCATION_COURSES = {
             en: 'Computer Technology I',
             sv: 'Datorteknik I'
         },
-        summary: { en: 'Programming microcontrollers close to the hardware.', sv: 'Att programmera mikrokontrollers nära hårdvaran.' },
+        summary: {
+            en: 'Programming microcontrollers close to the hardware.',
+            sv: 'Att programmera mikrokontrollers nära hårdvaran.'
+        },
         points: {
             en: [
                 'Completed 6 hardware labs on AVR chips (ATmega2560/16)',
@@ -573,7 +633,10 @@ export const EDUCATION_COURSES = {
             en: 'Object Oriented Analysis and Design using UML',
             sv: 'Objektorienterad analys och design med UML'
         },
-        summary: { en: 'Designing software before and while coding it.', sv: 'Att designa mjukvara före och under kodningen.' },
+        summary: {
+            en: 'Designing software before and while coding it.',
+            sv: 'Att designa mjukvara före och under kodningen.'
+        },
         points: {
             en: [
                 'Designed and built 3 Java applications with UML models',
@@ -595,7 +658,10 @@ export const EDUCATION_COURSES = {
             en: 'Operating Systems',
             sv: 'Operativsystem'
         },
-        summary: { en: 'How an operating system shares the processor and memory.', sv: 'Hur ett operativsystem delar på processor och minne.' },
+        summary: {
+            en: 'How an operating system shares the processor and memory.',
+            sv: 'Hur ett operativsystem delar på processor och minne.'
+        },
         points: {
             en: [
                 'Simulated CPU scheduling and synchronisation in Java, in 2 group projects',
@@ -617,7 +683,10 @@ export const EDUCATION_COURSES = {
             en: 'Web Technology 1 (Elective Course)',
             sv: 'Webbteknik 1 (Valbar kurs)'
         },
-        summary: { en: 'How the web works, and how to make a good website.', sv: 'Hur webben fungerar och hur man gör en bra webbplats.' },
+        summary: {
+            en: 'How the web works, and how to make a good website.',
+            sv: 'Hur webben fungerar och hur man gör en bra webbplats.'
+        },
         points: {
             en: [
                 'Published a responsive website that follows the standards',
@@ -661,7 +730,10 @@ export const EDUCATION_COURSES = {
             en: 'Cryptography and Coding Theory',
             sv: 'Kryptografi och kodningsteori'
         },
-        summary: { en: 'The mathematics behind encryption and error correction.', sv: 'Matematiken bakom kryptering och felrättning.' },
+        summary: {
+            en: 'The mathematics behind encryption and error correction.',
+            sv: 'Matematiken bakom kryptering och felrättning.'
+        },
         points: {
             en: [
                 'Implemented and broke ciphers in Wolfram Mathematica',
@@ -683,7 +755,10 @@ export const EDUCATION_COURSES = {
             en: 'Internet Security',
             sv: 'Internetsäkerhet'
         },
-        summary: { en: 'Protecting networks, servers and messages from attacks.', sv: 'Att skydda nätverk, servrar och meddelanden mot angrepp.' },
+        summary: {
+            en: 'Protecting networks, servers and messages from attacks.',
+            sv: 'Att skydda nätverk, servrar och meddelanden mot angrepp.'
+        },
         points: {
             en: [
                 'Configured TLS and certificates, and encrypted email with PGP',
@@ -727,7 +802,10 @@ export const EDUCATION_COURSES = {
             en: 'Current Topics within Computer Science',
             sv: 'Aktuella ämnen inom datavetenskap'
         },
-        summary: { en: 'Self-study of current research in human-computer interaction.', sv: 'Självstudier av aktuell forskning inom människa-datorinteraktion.' },
+        summary: {
+            en: 'Self-study of current research in human-computer interaction.',
+            sv: 'Självstudier av aktuell forskning inom människa-datorinteraktion.'
+        },
         points: {
             en: [
                 'Wrote an accessible blog post explaining a research paper',
@@ -771,7 +849,10 @@ export const EDUCATION_COURSES = {
             en: 'Digital Forensics',
             sv: 'Digital forensik'
         },
-        summary: { en: 'Finding and preserving digital evidence after an incident.', sv: 'Att hitta och säkra digitala bevis efter en incident.' },
+        summary: {
+            en: 'Finding and preserving digital evidence after an incident.',
+            sv: 'Att hitta och säkra digitala bevis efter en incident.'
+        },
         points: {
             en: [
                 'Solved 3 investigation cases in DeterLab',
@@ -793,7 +874,10 @@ export const EDUCATION_COURSES = {
             en: 'Web Programming',
             sv: 'Webbprogrammering'
         },
-        summary: { en: 'Building full web applications, front and back.', sv: 'Att bygga hela webbapplikationer, både klient och server.' },
+        summary: {
+            en: 'Building full web applications, front and back.',
+            sv: 'Att bygga hela webbapplikationer, både klient och server.'
+        },
         points: {
             en: [
                 'Built 6 applications, including a Windows 10-style desktop in the browser with live chat',
@@ -815,7 +899,10 @@ export const EDUCATION_COURSES = {
             en: 'Web Technology 2',
             sv: 'Webbteknik 2'
         },
-        summary: { en: 'Making web pages interactive with JavaScript.', sv: 'Att göra webbsidor interaktiva med JavaScript.' },
+        summary: {
+            en: 'Making web pages interactive with JavaScript.',
+            sv: 'Att göra webbsidor interaktiva med JavaScript.'
+        },
         points: {
             en: [
                 'Built and published interactive web applications',
@@ -837,7 +924,10 @@ export const EDUCATION_COURSES = {
             en: 'Degree Project at Bachelor Level',
             sv: 'Självständigt arbete på kandidatexamen'
         },
-        summary: { en: 'What threatens the security of edge computing for IoT?', sv: 'Vad hotar säkerheten i edge computing för IoT?' },
+        summary: {
+            en: 'What threatens the security of edge computing for IoT?',
+            sv: 'Vad hotar säkerheten i edge computing för IoT?'
+        },
         points: {
             en: [
                 'Reviewed 1,667 papers and analysed 82 primary studies',
@@ -851,7 +941,10 @@ export const EDUCATION_COURSES = {
             ]
         },
         tags: ['IoT', 'Edge', 'SLR'],
-        exam: { en: 'IEEE-format thesis, presentation and opposition', sv: 'Uppsats i IEEE-format, försvar och opposition' },
+        exam: {
+            en: 'IEEE-format thesis, presentation and opposition',
+            sv: 'Uppsats i IEEE-format, försvar och opposition'
+        },
         links: [{ label: 'DiVA Portal ↗', url: 'https://diva-portal.org/smash/record.jsf?pid=diva2%3A1764518' }]
     }
 } satisfies Record<string, CourseData>;

@@ -6,6 +6,7 @@
         font-size: 0.94rem;
         color: var(--text-secondary);
         cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
         transition:
             border-color 0.25s ease,
             background 0.25s ease;

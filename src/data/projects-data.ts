@@ -42,8 +42,14 @@ export const PROJECTS: Project[] = [
         title: 'Everything',
         badge: { en: 'Live Web App', sv: 'Live applikation' },
         url: 'https://everything.adamnordling.se/',
-        tooltip: { en: 'Open Everything Developer & Utility Suite (opens in new tab)', sv: 'Öppna Everything (öppnas i ny flik)' },
-        linkLabel: { en: 'Open Everything Developer & Utility Suite (opens in new tab)', sv: 'Öppna Everything (öppnas i ny flik)' },
+        tooltip: {
+            en: 'Open Everything Developer & Utility Suite (opens in new tab)',
+            sv: 'Öppna Everything (öppnas i ny flik)'
+        },
+        linkLabel: {
+            en: 'Open Everything Developer & Utility Suite (opens in new tab)',
+            sv: 'Öppna Everything (öppnas i ny flik)'
+        },
         image: './assets/projects/everything',
         screenshotVersion: 1,
         alt: { en: 'Everything Developer Suite & Dashboard', sv: 'Översikt över Everything utvecklarsvit' },
@@ -52,10 +58,22 @@ export const PROJECTS: Project[] = [
             sv: '30+ vardags- och utvecklarverktyg som körs helt i webbläsaren. En klientbaserad plattform och dashboard som kombinerar systemtelemetri, hastighetstest, tidszonskonverterare, väder och kalender med Brain Lab, CS-flashcards, WebAssembly-bild/PDF-konverterare, strömmande SHA/CSP-hashstudio, OG-bildskapare, utvecklarhandbok och Windows-playbook.'
         },
         links: [
-            { href: 'https://everything.adamnordling.se/', label: { en: 'Live App ↗', sv: 'Öppna App ↗' },
-                hint: { en: 'Try all the tools in your browser, no account needed (opens in new tab)', sv: 'Testa verktygen direkt i webbläsaren, utan konto (öppnas i ny flik)' } },
-            { href: 'https://github.com/adamnordling/everything', label: { en: 'GitHub', sv: 'Källkod' },
-                hint: { en: 'Source code for Everything on GitHub (opens in new tab)', sv: 'Källkoden till Everything på GitHub (öppnas i ny flik)' } }
+            {
+                href: 'https://everything.adamnordling.se/',
+                label: { en: 'Live App ↗', sv: 'Öppna App ↗' },
+                hint: {
+                    en: 'Try all the tools in your browser, no account needed (opens in new tab)',
+                    sv: 'Testa verktygen direkt i webbläsaren, utan konto (öppnas i ny flik)'
+                }
+            },
+            {
+                href: 'https://github.com/adamnordling/everything',
+                label: { en: 'GitHub', sv: 'Källkod' },
+                hint: {
+                    en: 'Source code for Everything on GitHub (opens in new tab)',
+                    sv: 'Källkoden till Everything på GitHub (öppnas i ny flik)'
+                }
+            }
         ]
     },
     {
@@ -64,8 +82,14 @@ export const PROJECTS: Project[] = [
         title: { en: 'Trajectory ML Augmentation', sv: 'Trajektorieaugmentering (ML)' },
         badge: { en: 'M.Sc. Research · Open Science', sv: 'M.Sc. Forskning · Open Science' },
         url: 'https://github.com/adamnordling/master-thesis-trajectory-data-augmentation',
-        tooltip: { en: 'Trajectory ML Augmentation GitHub Repository (opens in new tab)', sv: 'Trajektorieaugmentering på GitHub (öppnas i ny flik)' },
-        linkLabel: { en: 'Trajectory ML Augmentation GitHub Repository (opens in new tab)', sv: 'Trajektorieaugmentering på GitHub (öppnas i ny flik)' },
+        tooltip: {
+            en: 'Trajectory ML Augmentation GitHub Repository (opens in new tab)',
+            sv: 'Trajektorieaugmentering på GitHub (öppnas i ny flik)'
+        },
+        linkLabel: {
+            en: 'Trajectory ML Augmentation GitHub Repository (opens in new tab)',
+            sv: 'Trajektorieaugmentering på GitHub (öppnas i ny flik)'
+        },
         image: './assets/projects/thesis-portfolio-cover',
         screenshotVersion: 1,
         hasThemes: true,
@@ -78,10 +102,22 @@ export const PROJECTS: Project[] = [
             sv: 'Att välja vilka trajektorier som ska augmenteras, i stället för att slumpa. Mitt masterexamensarbete, <em>"A Systematic Approach for Selecting Trajectories for Data Augmentation"</em>, undersöker när och hur geospatiala trajektorier bör augmenteras. Slumpmässig sampling ersätts med aktiva urvalsstrategier (Outlierness, Uncertainty, Diversity), understött av Optuna-optimering, 72-dimensionell kinematisk feature extraction och topologisk UMAP-analys.'
         },
         links: [
-            { href: 'https://github.com/adamnordling/master-thesis-trajectory-data-augmentation', label: { en: 'GitHub Repository', sv: 'GitHub-källkod' },
-                hint: { en: 'Code and experiments behind the thesis (opens in new tab)', sv: 'Koden och experimenten bakom arbetet (öppnas i ny flik)' } },
-            { href: 'https://arxiv.org/abs/2606.10938', label: 'arXiv Paper ↗',
-                hint: { en: 'Read the paper on arXiv (opens in new tab)', sv: 'Läs artikeln på arXiv (öppnas i ny flik)' } }
+            {
+                href: 'https://github.com/adamnordling/master-thesis-trajectory-data-augmentation',
+                label: { en: 'GitHub Repository', sv: 'GitHub-källkod' },
+                hint: {
+                    en: 'Code and experiments behind the thesis (opens in new tab)',
+                    sv: 'Koden och experimenten bakom arbetet (öppnas i ny flik)'
+                }
+            },
+            {
+                href: 'https://arxiv.org/abs/2606.10938',
+                label: 'arXiv Paper ↗',
+                hint: {
+                    en: 'Read the paper on arXiv (opens in new tab)',
+                    sv: 'Läs artikeln på arXiv (öppnas i ny flik)'
+                }
+            }
         ]
     },
     {
@@ -94,7 +130,10 @@ export const PROJECTS: Project[] = [
             en: 'Open Nutrition, the free nutrition tracker (opens in new tab)',
             sv: 'Öppna Nutrition, den fria näringsspåraren (öppnas i ny flik)'
         },
-        linkLabel: { en: 'Open Nutrition live web application (opens in new tab)', sv: 'Öppna webbappen Open Nutrition (öppnas i ny flik)' },
+        linkLabel: {
+            en: 'Open Nutrition live web application (opens in new tab)',
+            sv: 'Öppna webbappen Open Nutrition (öppnas i ny flik)'
+        },
         image: './assets/projects/opennutrition',
         screenshotVersion: 1,
         alt: {
@@ -106,10 +145,22 @@ export const PROJECTS: Project[] = [
             sv: 'En gratis näringsspårare med öppen källkod som visar hela bilden. Den kartlägger alla näringsämnen och antinäringsämnen bortom vanliga kalorier, med verkligt biologiskt upptag, livsmedelsprofiler och praktiska tillagningstips.'
         },
         links: [
-            { href: 'https://opennutrition.adamnordling.se/', label: { en: 'Live App ↗', sv: 'Öppna App ↗' },
-                hint: { en: 'Track a day of food, free and without an account (opens in new tab)', sv: 'Logga en dags mat, gratis och utan konto (öppnas i ny flik)' } },
-            { href: 'https://github.com/adamnordling/open_nutrition/', label: { en: 'GitHub', sv: 'Källkod' },
-                hint: { en: 'Source code for Open Nutrition on GitHub (opens in new tab)', sv: 'Källkoden till Open Nutrition på GitHub (öppnas i ny flik)' } }
+            {
+                href: 'https://opennutrition.adamnordling.se/',
+                label: { en: 'Live App ↗', sv: 'Öppna App ↗' },
+                hint: {
+                    en: 'Track a day of food, free and without an account (opens in new tab)',
+                    sv: 'Logga en dags mat, gratis och utan konto (öppnas i ny flik)'
+                }
+            },
+            {
+                href: 'https://github.com/adamnordling/open_nutrition/',
+                label: { en: 'GitHub', sv: 'Källkod' },
+                hint: {
+                    en: 'Source code for Open Nutrition on GitHub (opens in new tab)',
+                    sv: 'Källkoden till Open Nutrition på GitHub (öppnas i ny flik)'
+                }
+            }
         ]
     }
 ];

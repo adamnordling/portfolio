@@ -19,7 +19,8 @@ export function initProjectText(): void {
         const clamp = qs('.desc-clamp', card);
         const paragraph = qs('p', card);
         const button = qs('.desc-hint', card);
-        if (!clamp || !paragraph || !button) return;
+        const text = qs('.app-text', card);
+        if (!clamp || !paragraph || !button || !text) return;
 
         const setExpanded = (expanded: boolean): void => {
             card.classList.toggle('is-expanded', expanded);
@@ -43,11 +44,10 @@ export function initProjectText(): void {
             revealTitle(card);
         };
 
-        on(button, 'click', toggle);
-
-        // The text itself works too, like the bio. Selecting it must not fold it
-        on(clamp, 'click', () => {
-            if (!card.classList.contains('fits') && !window.getSelection()?.toString()) toggle();
+        // Anywhere from the title to "Read more" works. Selecting text must not fold it
+        on(text, 'click', (e: MouseEvent) => {
+            if (card.classList.contains('fits')) return;
+            if (button.contains(e.target as Node) || !window.getSelection()?.toString()) toggle();
         });
 
         // Close once scrolled out of view, in either direction, like the bio

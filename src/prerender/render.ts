@@ -85,10 +85,7 @@ const SCREENSHOT_WIDTHS = [400, 800, 1200];
 const SCREENSHOT_SIZES = '(max-width: 520px) calc(100vw - 30px), (max-width: 956px) calc(50vw - 30px), 400px';
 
 /** One image, or a light and a dark one of which CSS shows the one matching the theme. */
-function renderImages(
-    { image, screenshotVersion, hasThemes }: Project,
-    attributes: string
-): string {
+function renderImages({ image, screenshotVersion, hasThemes }: Project, attributes: string): string {
     const img = (source: string): string =>
         `<img ${source} ${attributes} width="400" height="213" loading="lazy" decoding="async" />`;
     if (screenshotVersion === undefined) return img(`src="${image}"`);
@@ -101,7 +98,8 @@ function renderImages(
 
     // A lazy image that is not displayed is not downloaded, so only the shown theme costs anything
     return hasThemes
-        ? screenshot(`${image}-light`, 'is-screenshot for-light') + screenshot(`${image}-dark`, 'is-screenshot for-dark')
+        ? screenshot(`${image}-light`, 'is-screenshot for-light') +
+              screenshot(`${image}-dark`, 'is-screenshot for-dark')
         : screenshot(image, 'is-screenshot');
 }
 
@@ -132,20 +130,40 @@ function renderProject(project: Project, index: number): string {
             </a>
         </div>
         <div class="app-content">
-            <h3>${text(title)}</h3>
-            <div class="desc-clamp" id="project-desc-${index.toString()}">
-                <p><span lang="en">${description.en}</span><span lang="sv">${description.sv}</span></p>
+            <div class="app-text">
+                <h3>${text(title)}</h3>
+                <div class="desc-clamp" id="project-desc-${index.toString()}">
+                    <p><span lang="en">${description.en}</span><span lang="sv">${description.sv}</span></p>
+                </div>
+                <button type="button" class="bio-hint desc-hint" aria-expanded="false" aria-controls="project-desc-${index.toString()}">${READ_MORE}</button>
             </div>
-            <button type="button" class="bio-hint desc-hint" aria-expanded="false" aria-controls="project-desc-${index.toString()}">${READ_MORE}</button>
             <div class="app-links">${buttons}</div>
         </div>
     </article>`;
 }
 
 const LEGAL_LINKS = [
-    { hash: '', en: 'Privacy', sv: 'Integritet', hintEn: 'What data is handled, and your rights', hintSv: 'Vilka uppgifter som hanteras och dina rättigheter' },
-    { hash: '#cookies', en: 'Cookies', sv: 'Kakor', hintEn: 'What this site saves in your browser', hintSv: 'Vad sajten sparar i din webbläsare' },
-    { hash: '#terms', en: 'Terms', sv: 'Villkor', hintEn: 'Terms of use and copyright', hintSv: 'Användarvillkor och upphovsrätt' }
+    {
+        hash: '',
+        en: 'Privacy',
+        sv: 'Integritet',
+        hintEn: 'What data is handled, and your rights',
+        hintSv: 'Vilka uppgifter som hanteras och dina rättigheter'
+    },
+    {
+        hash: '#cookies',
+        en: 'Cookies',
+        sv: 'Kakor',
+        hintEn: 'What this site saves in your browser',
+        hintSv: 'Vad sajten sparar i din webbläsare'
+    },
+    {
+        hash: '#terms',
+        en: 'Terms',
+        sv: 'Villkor',
+        hintEn: 'Terms of use and copyright',
+        hintSv: 'Användarvillkor och upphovsrätt'
+    }
 ];
 
 /** Shared by the desktop and the phone footer. */

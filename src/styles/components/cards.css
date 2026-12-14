@@ -146,7 +146,14 @@
         mask-image: linear-gradient(to bottom, black 40%, transparent);
     }
 
-    .app-card:not(.fits) .desc-clamp {
+    .app-text {
+        display: flex;
+        flex-direction: column;
+        /* Otherwise phones flash a blue box over the whole area on every tap */
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .app-card:not(.fits) .app-text {
         cursor: pointer;
     }
 
@@ -167,7 +174,7 @@
     }
 
     .desc-hint:hover,
-    .app-card:not(.fits) .desc-clamp:hover + .desc-hint {
+    .app-card:not(.fits) .app-text:hover .desc-hint {
         text-decoration: underline;
         text-underline-offset: 4px;
     }

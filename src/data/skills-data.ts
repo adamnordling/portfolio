@@ -10,7 +10,10 @@ export interface SkillData {
 export const SKILLS_DATA = {
     python: {
         title: { en: 'Python', sv: 'Python' },
-        summary: { en: 'My main language for data and machine learning.', sv: 'Mitt huvudspråk för data och maskininlärning.' },
+        summary: {
+            en: 'My main language for data and machine learning.',
+            sv: 'Mitt huvudspråk för data och maskininlärning.'
+        },
         points: {
             en: [
                 'Built data augmentation loops with Optuna and analysed them with UMAP',
@@ -27,7 +30,10 @@ export const SKILLS_DATA = {
     },
     java: {
         title: { en: 'Java', sv: 'Java' },
-        summary: { en: 'Object-oriented programming, from desktop apps to compilers.', sv: 'Objektorienterad programmering, från skrivbordsprogram till kompilatorer.' },
+        summary: {
+            en: 'Object-oriented programming, from desktop apps to compilers.',
+            sv: 'Objektorienterad programmering, från skrivbordsprogram till kompilatorer.'
+        },
         points: {
             en: [
                 'Built database apps with JavaFX and JDBC',
@@ -44,7 +50,10 @@ export const SKILLS_DATA = {
     },
     'ts-js': {
         title: { en: 'JavaScript & TypeScript', sv: 'JavaScript & TypeScript' },
-        summary: { en: 'Web apps without frameworks, with strict typing.', sv: 'Webbappar utan ramverk, med strikt typning.' },
+        summary: {
+            en: 'Web apps without frameworks, with strict typing.',
+            sv: 'Webbappar utan ramverk, med strikt typning.'
+        },
         points: {
             en: [
                 'Built a desktop environment in the browser with windows and drag and drop',
@@ -61,7 +70,10 @@ export const SKILLS_DATA = {
     },
     cpp: {
         title: { en: 'C++', sv: 'C++' },
-        summary: { en: 'Fast, multi-threaded code where I manage the memory.', sv: 'Snabb, flertrådad kod där jag hanterar minnet själv.' },
+        summary: {
+            en: 'Fast, multi-threaded code where I manage the memory.',
+            sv: 'Snabb, flertrådad kod där jag hanterar minnet själv.'
+        },
         points: {
             en: [
                 'Wrote parallel algorithms with C++11 threads and OpenMP',
@@ -78,7 +90,10 @@ export const SKILLS_DATA = {
     },
     c: {
         title: { en: 'C', sv: 'C' },
-        summary: { en: 'Programming close to the hardware and the network.', sv: 'Programmering nära hårdvaran och nätverket.' },
+        summary: {
+            en: 'Programming close to the hardware and the network.',
+            sv: 'Programmering nära hårdvaran och nätverket.'
+        },
         points: {
             en: [
                 'Programmed AVR microcontrollers: registers, timers, interrupts and LCD',
@@ -95,7 +110,10 @@ export const SKILLS_DATA = {
     },
     cuda: {
         title: { en: 'CUDA', sv: 'CUDA' },
-        summary: { en: 'Running thousands of calculations at once on NVIDIA GPUs.', sv: 'Att köra tusentals beräkningar samtidigt på NVIDIA-GPU:er.' },
+        summary: {
+            en: 'Running thousands of calculations at once on NVIDIA GPUs.',
+            sv: 'Att köra tusentals beräkningar samtidigt på NVIDIA-GPU:er.'
+        },
         points: {
             en: [
                 'Wrote GPU kernels for parallel reductions',
@@ -112,7 +130,10 @@ export const SKILLS_DATA = {
     },
     sql: {
         title: { en: 'SQL', sv: 'SQL' },
-        summary: { en: 'Designing relational databases and writing complex queries.', sv: 'Att designa relationsdatabaser och skriva avancerade frågor.' },
+        summary: {
+            en: 'Designing relational databases and writing complex queries.',
+            sv: 'Att designa relationsdatabaser och skriva avancerade frågor.'
+        },
         points: {
             en: [
                 'Designed and normalised schemas using relational algebra',
@@ -146,7 +167,10 @@ export const SKILLS_DATA = {
     },
     'deep-learning': {
         title: { en: 'Deep learning', sv: 'Djupinlärning' },
-        summary: { en: 'Designing, training and evaluating neural networks.', sv: 'Att designa, träna och utvärdera neurala nätverk.' },
+        summary: {
+            en: 'Designing, training and evaluating neural networks.',
+            sv: 'Att designa, träna och utvärdera neurala nätverk.'
+        },
         points: {
             en: [
                 'Built CNNs for image recognition',
@@ -163,7 +187,10 @@ export const SKILLS_DATA = {
     },
     optuna: {
         title: { en: 'Hyperparameter tuning', sv: 'Hyperparameteroptimering' },
-        summary: { en: 'Letting the computer search for the best model settings.', sv: 'Att låta datorn söka efter de bästa modellinställningarna.' },
+        summary: {
+            en: 'Letting the computer search for the best model settings.',
+            sv: 'Att låta datorn söka efter de bästa modellinställningarna.'
+        },
         points: {
             en: [
                 'Built automated Bayesian optimisation loops',
@@ -197,7 +224,10 @@ export const SKILLS_DATA = {
     },
     'data-mining': {
         title: { en: 'Data mining', sv: 'Data mining' },
-        summary: { en: 'Writing the classic algorithms myself in Python.', sv: 'Att skriva de klassiska algoritmerna själv i Python.' },
+        summary: {
+            en: 'Writing the classic algorithms myself in Python.',
+            sv: 'Att skriva de klassiska algoritmerna själv i Python.'
+        },
         points: {
             en: [
                 'Clustering with DBSCAN and K-Means',
@@ -229,7 +259,10 @@ export const SKILLS_DATA = {
     },
     'node-express': {
         title: { en: 'Node.js & Express', sv: 'Node.js & Express' },
-        summary: { en: 'Building the server side of web applications.', sv: 'Att bygga serversidan av webbapplikationer.' },
+        summary: {
+            en: 'Building the server side of web applications.',
+            sv: 'Att bygga serversidan av webbapplikationer.'
+        },
         points: {
             en: [
                 'Structured backends with MVC and REST APIs',
@@ -280,7 +313,10 @@ export const SKILLS_DATA = {
     },
     flask: {
         title: { en: 'Flask', sv: 'Flask' },
-        summary: { en: 'Small Python services that serve machine learning models.', sv: 'Små Python-tjänster som levererar maskininlärningsmodeller.' },
+        summary: {
+            en: 'Small Python services that serve machine learning models.',
+            sv: 'Små Python-tjänster som levererar maskininlärningsmodeller.'
+        },
         points: {
             en: [
                 'Built REST microservices',
@@ -297,7 +333,10 @@ export const SKILLS_DATA = {
     },
     scraping: {
         title: { en: 'Web scraping', sv: 'Web scraping' },
-        summary: { en: 'Collecting data from websites automatically.', sv: 'Att samla in data från webbplatser automatiskt.' },
+        summary: {
+            en: 'Collecting data from websites automatically.',
+            sv: 'Att samla in data från webbplatser automatiskt.'
+        },
         points: {
             en: [
                 'Built crawlers and scrapers in Node.js',
@@ -314,7 +353,10 @@ export const SKILLS_DATA = {
     },
     compilers: {
         title: { en: 'Compilers', sv: 'Kompilatorer' },
-        summary: { en: 'Turning source code into something that runs.', sv: 'Att göra källkod till något som går att köra.' },
+        summary: {
+            en: 'Turning source code into something that runs.',
+            sv: 'Att göra källkod till något som går att köra.'
+        },
         points: {
             en: [
                 'Built a complete compiler pipeline with ANTLR',
@@ -331,7 +373,10 @@ export const SKILLS_DATA = {
     },
     bytecode: {
         title: { en: 'Bytecode & virtual machines', sv: 'Bytekod & virtuella maskiner' },
-        summary: { en: 'What happens underneath a language like Java.', sv: 'Vad som händer under ytan i ett språk som Java.' },
+        summary: {
+            en: 'What happens underneath a language like Java.',
+            sv: 'Vad som händer under ytan i ett språk som Java.'
+        },
         points: {
             en: [
                 'Generated runnable Java bytecode with ASM',
@@ -382,7 +427,10 @@ export const SKILLS_DATA = {
     },
     wireshark: {
         title: { en: 'Packet analysis', sv: 'Paketanalys' },
-        summary: { en: 'Reading network traffic to see what really happens.', sv: 'Att läsa nätverkstrafik för att se vad som faktiskt händer.' },
+        summary: {
+            en: 'Reading network traffic to see what really happens.',
+            sv: 'Att läsa nätverkstrafik för att se vad som faktiskt händer.'
+        },
         points: {
             en: [
                 'Analysed TCP handshakes, TLS, DNS and DHCP',
@@ -399,7 +447,10 @@ export const SKILLS_DATA = {
     },
     'web-security': {
         title: { en: 'Web security', sv: 'Webbsäkerhet' },
-        summary: { en: 'Finding and fixing vulnerabilities in web applications.', sv: 'Att hitta och åtgärda sårbarheter i webbappar.' },
+        summary: {
+            en: 'Finding and fixing vulnerabilities in web applications.',
+            sv: 'Att hitta och åtgärda sårbarheter i webbappar.'
+        },
         points: {
             en: [
                 'Penetration tested applications in isolated environments',
@@ -416,7 +467,10 @@ export const SKILLS_DATA = {
     },
     cryptography: {
         title: { en: 'Cryptography', sv: 'Kryptografi' },
-        summary: { en: 'Both the maths and the practical use of encryption.', sv: 'Både matematiken och den praktiska användningen av kryptering.' },
+        summary: {
+            en: 'Both the maths and the practical use of encryption.',
+            sv: 'Både matematiken och den praktiska användningen av kryptering.'
+        },
         points: {
             en: [
                 'Studied AES, DES, RSA, ElGamal and Diffie-Hellman',
@@ -433,7 +487,10 @@ export const SKILLS_DATA = {
     },
     firewalls: {
         title: { en: 'Firewalls', sv: 'Brandväggar' },
-        summary: { en: 'Controlling what gets in and out of a network.', sv: 'Att styra vad som får komma in i och ut ur ett nätverk.' },
+        summary: {
+            en: 'Controlling what gets in and out of a network.',
+            sv: 'Att styra vad som får komma in i och ut ur ett nätverk.'
+        },
         points: {
             en: [
                 'Configured stateful filtering with iptables and nftables',
@@ -467,7 +524,10 @@ export const SKILLS_DATA = {
     },
     docker: {
         title: { en: 'Docker', sv: 'Docker' },
-        summary: { en: 'Packaging applications so they run the same everywhere.', sv: 'Att paketera applikationer så att de kör likadant överallt.' },
+        summary: {
+            en: 'Packaging applications so they run the same everywhere.',
+            sv: 'Att paketera applikationer så att de kör likadant överallt.'
+        },
         points: {
             en: [
                 'Containerised fullstack apps, MariaDB/MySQL and Apache2',
@@ -484,7 +544,10 @@ export const SKILLS_DATA = {
     },
     cicd: {
         title: { en: 'CI/CD', sv: 'CI/CD' },
-        summary: { en: 'Automating the checks and releases of code.', sv: 'Att automatisera kontroller och leveranser av kod.' },
+        summary: {
+            en: 'Automating the checks and releases of code.',
+            sv: 'Att automatisera kontroller och leveranser av kod.'
+        },
         points: {
             en: [
                 'Built pipelines in GitLab and GitHub Actions',
@@ -518,7 +581,10 @@ export const SKILLS_DATA = {
     },
     scrum: {
         title: { en: 'Scrum & agile', sv: 'Scrum & agilt' },
-        summary: { en: 'Leading a development team as Scrum Master.', sv: 'Att leda ett utvecklingsteam som Scrum Master.' },
+        summary: {
+            en: 'Leading a development team as Scrum Master.',
+            sv: 'Att leda ett utvecklingsteam som Scrum Master.'
+        },
         points: {
             en: [
                 'Ran sprint planning and daily stand-ups',
@@ -552,7 +618,10 @@ export const SKILLS_DATA = {
     },
     pyarrow: {
         title: { en: 'PyArrow & Feather', sv: 'PyArrow & Feather' },
-        summary: { en: 'Reading and writing very large datasets quickly.', sv: 'Att läsa och skriva mycket stora datamängder snabbt.' },
+        summary: {
+            en: 'Reading and writing very large datasets quickly.',
+            sv: 'Att läsa och skriva mycket stora datamängder snabbt.'
+        },
         points: {
             en: [
                 'Removed disk bottlenecks in machine learning pipelines',
@@ -586,7 +655,10 @@ export const SKILLS_DATA = {
     },
     'digital-forensics': {
         title: { en: 'Digital forensics', sv: 'Digital forensik' },
-        summary: { en: 'Securing digital evidence in a way that holds up.', sv: 'Att säkra digitala bevis så att de håller.' },
+        summary: {
+            en: 'Securing digital evidence in a way that holds up.',
+            sv: 'Att säkra digitala bevis så att de håller.'
+        },
         points: {
             en: [
                 'Investigated cases in DeterLab virtual environments',
@@ -603,7 +675,10 @@ export const SKILLS_DATA = {
     },
     linux: {
         title: { en: 'Linux & Unix', sv: 'Linux & Unix' },
-        summary: { en: 'My daily environment, on both desktop and server.', sv: 'Min vardagsmiljö, både på datorn och på servrar.' },
+        summary: {
+            en: 'My daily environment, on both desktop and server.',
+            sv: 'Min vardagsmiljö, både på datorn och på servrar.'
+        },
         points: {
             en: [
                 'Use Ubuntu, Arch/CachyOS and FreeBSD',
@@ -620,7 +695,10 @@ export const SKILLS_DATA = {
     },
     sockets: {
         title: { en: 'Network sockets', sv: 'Nätverkssockets' },
-        summary: { en: 'Implementing internet protocols straight from their specifications.', sv: 'Att implementera internetprotokoll direkt från specifikationen.' },
+        summary: {
+            en: 'Implementing internet protocols straight from their specifications.',
+            sv: 'Att implementera internetprotokoll direkt från specifikationen.'
+        },
         points: {
             en: [
                 'Built a multi-threaded HTTP/1.1 web server over TCP',

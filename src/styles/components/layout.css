@@ -1,3 +1,5 @@
+/* The rule misreads variables built from other variables, which the panel sizes and fade rely on */
+/* eslint-disable css/no-invalid-properties */
 @layer components {
     /* ==========================================================================
        8. RESPONSIVE BREAKPOINTS (Desktop vs Mobile)
@@ -191,3 +193,4 @@
         }
     }
 }
+/* eslint-enable css/no-invalid-properties */

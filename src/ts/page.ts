@@ -1,6 +1,7 @@
 /** Entry point for the standalone pages (privacy, 404): the site's header, background and hotkeys. */
-import { setLanguage, initI18n } from './core/i18n';
-import { cycleFont, initTheme, toggleTheme } from './core/theme';
+import { handlePageHotkey } from './core/hotkeys';
+import { initI18n } from './core/i18n';
+import { initTheme } from './core/theme';
 import { initCanvasBackground } from './features/canvas-bg';
 import { qs } from './utils/dom';
 
@@ -12,10 +13,7 @@ initScrollFades();
 document.addEventListener('keydown', (e: KeyboardEvent) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.target instanceof HTMLInputElement) return;
 
-    const key = e.key.toLowerCase();
-    if (key === 't') toggleTheme();
-    if (key === 'l') setLanguage(document.documentElement.lang === 'sv' ? 'en' : 'sv');
-    if (key === 'f') cycleFont();
+    handlePageHotkey(e.key.toLowerCase());
 });
 
 /** Tells the CSS which edges of the scroll box still have text beyond them. */

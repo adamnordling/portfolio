@@ -2,8 +2,8 @@
     .section-skills {
         position: relative;
         z-index: 50;
-        overflow: visible !important;
-        contain: none !important;
+        overflow: visible;
+        contain: none;
     }
 
     /* 2 rena kolumner med tunna linjer */
@@ -56,7 +56,7 @@
 
     /* Bara aktiv när den faktiskt är utfälld */
     .skill-group.is-expanded {
-        transform: translateX(4px) !important;
+        transform: translateX(4px);
         border-bottom-color: var(--accent);
         z-index: 80;
     }
@@ -171,11 +171,15 @@
 
     /* Stanna på 4px när språket är valt */
     .sub-skill-item.is-selected {
-        color: var(--accent) !important;
+        color: var(--accent);
         font-weight: 700;
-        background: rgba(59, 130, 246, 0.1) !important;
-        transform: translateX(4px) !important;
+        background: rgba(59, 130, 246, 0.1);
+        transform: translateX(4px);
         z-index: 100;
+    }
+
+    body.light-theme .sub-skill-item.is-selected {
+        background: rgba(59, 130, 246, 0.1);
     }
 
     /* ==========================================================================
@@ -186,14 +190,14 @@
         bottom: calc(100% + 12px);
         left: 45px;
         width: 290px;
-        background-color: #ffffff !important; /* 100% ogenomskinlig */
+        background-color: #ffffff; /* 100% ogenomskinlig */
         color: #0f172a;
         border-radius: 8px;
         padding: 14px 16px;
         box-shadow:
             0 20px 45px rgba(0, 0, 0, 0.4),
             0 4px 12px rgba(0, 0, 0, 0.15);
-        z-index: 99999 !important;
+        z-index: 99999;
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
@@ -204,13 +208,6 @@
             visibility 0.18s;
         border: 1px solid #cbd5e1;
         isolation: isolate; /* Skapar ett eget isolerat lager */
-    }
-
-    /* Höger kolumn (t.ex. GitLab CI/CD):
-       Fälls inåt från höger med fast marginal så den ALDRIG kan gå utanför vänsterkanten! */
-    .skills-column:last-child .white-talk-bubble {
-        left: auto;
-        right: 15px;
     }
 
     /* Vit triangel-pekare nedåt */
@@ -224,18 +221,25 @@
         border-color: #ffffff transparent transparent transparent;
     }
 
-    /* Triangel-pekare för höger kolumn */
-    .skills-column:last-child .white-talk-bubble::after {
-        left: auto;
-        right: 28px;
-    }
-
     /* Öppen bubbla */
     .sub-skill-item.has-bubble-open .white-talk-bubble {
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
         transform: translateY(0) scale(1);
+    }
+
+    /* Flip inward on the right column so bubbles never leave the screen */
+    @media (min-width: 901px) {
+        .skills-column:last-child .white-talk-bubble {
+            left: auto;
+            right: 15px;
+        }
+
+        .skills-column:last-child .white-talk-bubble::after {
+            left: auto;
+            right: 28px;
+        }
     }
 
     .bubble-header {
@@ -283,16 +287,16 @@
 
     .skills-column.has-active-bubble,
     .skills-column:has(.has-bubble-open) {
-        z-index: 500 !important;
+        z-index: 500;
     }
 
     .skill-group.has-active-bubble,
     .skill-group:has(.has-bubble-open) {
-        z-index: 600 !important;
+        z-index: 600;
     }
 
     .sub-skill-item.has-bubble-open {
-        z-index: 700 !important;
+        z-index: 700;
     }
 
     .skill-group-header:focus-visible {
@@ -316,13 +320,11 @@
     @media (max-width: 900px) {
         .white-talk-bubble {
             width: 270px;
-            left: 10px !important;
-            right: auto !important;
+            left: 10px;
         }
 
         .white-talk-bubble::after {
-            left: 20px !important;
-            right: auto !important;
+            left: 20px;
         }
     }
 
@@ -341,8 +343,7 @@
 
         .white-talk-bubble {
             width: 88vw;
-            left: 0 !important;
-            right: auto !important;
+            left: 0;
         }
     }
 }

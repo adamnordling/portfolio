@@ -4,7 +4,7 @@
  */
 import { escapeHTML } from '../ts/utils/security.ts';
 import { HEADER, LANG_SCRIPT, THEME_SCRIPT } from './chrome.ts';
-import { DEGREES, SKILL_COLUMNS, type Degree, type Label, type SkillGroup } from './outline.ts';
+import { DEGREES, SKILL_COLUMNS, type Degree, type Label, type SkillGroup } from '../data/outline.ts';
 
 /** Both languages are in the page; CSS hides the inactive one. */
 function text(label: Label): string {
@@ -127,7 +127,7 @@ const DESKTOP_PILLS: Pill[] = [
         metric: 'cls',
         className: 'telemetry-pill live-vitals-pill m-pill',
         content:
-            '<span class="vitals-metric">CLS: <span class="telemetry-live-val telemetry-live-cls">0.000</span></span>'
+            '<span class="vitals-metric">CLS: <span class="telemetry-live-val telemetry-live-cls">--</span></span>'
     },
     ...STACK.map(item => ({
         metric: item.metric,
@@ -153,7 +153,7 @@ const MOBILE_PILLS: Pill[] = [
     {
         metric: 'cls',
         className: 'm-pill',
-        content: '<span class="m-pill-label">CLS: <span class="telemetry-live-cls">0.000</span></span>'
+        content: '<span class="m-pill-label">CLS: <span class="telemetry-live-cls">--</span></span>'
     },
     ...STACK.map(item => ({
         metric: item.metric,
@@ -178,8 +178,7 @@ const COMPLIANCE_LINKS = [
     {
         hash: '',
         label: { en: 'Privacy Policy', sv: 'Integritetspolicy' },
-        icon: icon(ICON.shield),
-        extra: ' privacy-pill'
+        icon: icon(ICON.shield)
     },
     { hash: '#terms', label: { en: 'Terms of Service', sv: 'Användarvillkor' } },
     { hash: '#cookies', label: { en: 'Cookie Policy', sv: 'Kakpolicy' } },
@@ -211,7 +210,7 @@ function pills(list: Pill[]): (attributes: string) => string {
 function complianceLinks(attributes: string): string {
     return COMPLIANCE_LINKS.map(
         link =>
-            `<a href="./privacy.html${link.hash}" class="telemetry-pill${link.extra ?? ''}"${link.attributes ?? ''}${attributes}>${link.icon ?? ''}${wrapped(link.label)}</a>`
+            `<a href="./privacy.html${link.hash}" class="telemetry-pill"${link.attributes ?? ''}${attributes}>${link.icon ?? ''}${wrapped(link.label)}</a>`
     ).join('\n');
 }
 

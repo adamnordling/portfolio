@@ -1,0 +1,188 @@
+@layer components {
+    /* ==========================================================================
+       2. RECENT ACTIVITY WIDGET
+       ========================================================================== */
+    .section-activity {
+        content-visibility: auto;
+        contain-intrinsic-size: 0 400px;
+    }
+
+    .activity-stats-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 6px;
+        margin-bottom: 12px;
+    }
+
+    .stat-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 10px;
+        border-radius: 6px;
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        font-family: var(--font-mono), monospace;
+        font-size: 0.75rem;
+        color: var(--text-secondary);
+        flex: 1;
+        justify-content: center;
+        cursor: default;
+        user-select: none;
+    }
+
+    .stat-num {
+        font-weight: 700;
+        color: var(--text-primary);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .stat-pill small {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        letter-spacing: 0.05em;
+    }
+
+    .stat-pill.highlight-today {
+        border-color: rgba(16, 185, 129, 0.35);
+        background: rgba(16, 185, 129, 0.04);
+    }
+
+    .stat-pill.highlight-today .stat-num {
+        color: #10b981;
+    }
+
+    .stat-pulse-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: #10b981;
+        box-shadow: 0 0 6px rgba(16, 185, 129, 0.8);
+    }
+
+    .stat-icon {
+        color: var(--text-muted);
+        flex-shrink: 0;
+    }
+
+    .activity-feed {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 4px;
+        padding-right: 4px;
+    }
+
+    .activity-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 10px 12px;
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        font-size: 0.84rem;
+        text-decoration: none;
+        color: inherit;
+        cursor: pointer;
+        box-sizing: border-box;
+        width: 100%;
+        transition:
+            border-color 0.2s ease,
+            transform 0.2s ease,
+            box-shadow 0.2s ease;
+    }
+
+    .activity-item:hover {
+        border-color: var(--accent);
+        transform: translateX(2px);
+    }
+
+    .activity-item:hover .activity-title {
+        color: var(--accent);
+    }
+
+    .activity-icon {
+        flex-shrink: 0;
+        color: var(--text-muted);
+        margin-top: 2px;
+    }
+
+    .activity-body {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+    }
+
+    .activity-title {
+        color: var(--text-primary);
+        font-weight: 500;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        user-select: text;
+    }
+
+    .activity-desc {
+        color: var(--text-secondary);
+        font-size: 0.8rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-family: var(--font-mono), monospace;
+        user-select: text;
+    }
+
+    .activity-time {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        font-family: var(--font-mono), monospace;
+    }
+
+    .activity-skeleton {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.82rem;
+        color: var(--text-muted);
+        font-family: var(--font-mono), monospace;
+        padding: 10px 0;
+    }
+
+    .activity-pulse {
+        position: relative;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: var(--accent);
+        flex-shrink: 0;
+    }
+
+    .activity-pulse::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background-color: var(--accent);
+        transform: translateZ(0);
+        will-change: transform, opacity;
+        animation: pulse-dot 2s infinite cubic-bezier(0.66, 0, 0, 1);
+    }
+
+    @keyframes pulse-dot {
+        0% {
+            transform: scale(1);
+            opacity: 0.7;
+        }
+        70% {
+            transform: scale(2.6);
+            opacity: 0;
+        }
+        100% {
+            transform: scale(1);
+            opacity: 0;
+        }
+    }
+}

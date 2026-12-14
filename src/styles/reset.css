@@ -250,7 +250,7 @@
 
     @media (max-width: 1250px) {
         .panel-divider {
-            display: none !important;
+            display: none;
         }
     }
 
@@ -300,13 +300,13 @@
 
     .breadcrumb-current-title,
     #view-title {
-        font-size: 1rem !important;
-        font-weight: 600 !important;
-        text-transform: uppercase !important;
-        letter-spacing: 0.05em !important;
-        color: var(--text-secondary) !important;
-        margin: 0 !important;
-        display: inline !important;
-        line-height: inherit !important;
+        font-size: 1rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-secondary);
+        margin: 0;
+        display: inline;
+        line-height: inherit;
     }
 }

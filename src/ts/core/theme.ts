@@ -1,6 +1,6 @@
 import { qs, qsa, on } from '../utils/dom';
+import { readStorage, writeStorage } from '../utils/storage';
 
-export type SiteTheme = 'light' | 'dark';
 export type FontType = 'default' | 'serif' | 'monospace';
 
 const FONTS: Record<FontType, string> = {
@@ -9,10 +9,9 @@ const FONTS: Record<FontType, string> = {
     monospace: 'var(--font-mono)'
 };
 
-// src/ts/core/theme.ts
 export function initTheme(): void {
     const themeToggle = qs('.theme-toggle');
-    const savedTheme = localStorage.getItem('site_theme') as SiteTheme | null;
+    const savedTheme = readStorage('site_theme');
 
     if (savedTheme === 'dark') {
         document.body.classList.remove('light-theme');
@@ -30,7 +29,7 @@ export function initTheme(): void {
 export function toggleTheme(): void {
     const isLight = document.body.classList.toggle('light-theme');
     const theme = isLight ? 'light' : 'dark';
-    localStorage.setItem('site_theme', theme);
+    writeStorage('site_theme', theme);
     window.dispatchEvent(new CustomEvent('site:themechange', { detail: { theme } }));
 }
 
@@ -43,7 +42,7 @@ function applyFont(font: FontType): void {
         button.classList.toggle('active', button.getAttribute('data-font') === font);
     });
     document.documentElement.style.setProperty('--font-stack', FONTS[font]);
-    localStorage.setItem('site_font', font);
+    writeStorage('site_font', font);
 }
 
 /** Moves on from the active button, so mouse and keyboard stay in sync. */
@@ -61,6 +60,6 @@ function initFonts(): void {
         });
     });
 
-    const saved = localStorage.getItem('site_font');
+    const saved = readStorage('site_font');
     applyFont(isFontType(saved) ? saved : 'default');
 }

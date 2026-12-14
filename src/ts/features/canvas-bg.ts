@@ -6,7 +6,6 @@ interface CachedRect {
     width: number;
     height: number;
     isRightPanel: boolean;
-    isSticky?: boolean;
     isCircle?: boolean;
 }
 
@@ -94,7 +93,6 @@ export function initCanvasBackground(): void {
         '.activity-title',
         '.activity-desc',
         '.activity-time',
-        '.white-talk-bubble p',
         '.m-inspector-desc'
     ];
 
@@ -124,12 +122,6 @@ export function initCanvasBackground(): void {
             if (!eduGroup || !eduGroup.classList.contains('is-expanded')) return false;
         }
 
-        const courseBubble = el.closest('.course-item .white-talk-bubble');
-        if (courseBubble) {
-            const courseItem = el.closest('.course-item');
-            if (!courseItem || !courseItem.classList.contains('has-bubble-open')) return false;
-        }
-
         const bioExpandable = el.closest('.bio-expandable');
         if (bioExpandable) {
             const bioCard = el.closest('.bio-card');
@@ -140,12 +132,6 @@ export function initCanvasBackground(): void {
         if (skillDrawer) {
             const skillGroup = el.closest('.skill-group');
             if (!skillGroup || !skillGroup.classList.contains('is-expanded')) return false;
-        }
-
-        const talkBubble = el.closest('.white-talk-bubble');
-        if (talkBubble) {
-            const subSkill = el.closest('.sub-skill-item');
-            if (!subSkill || !subSkill.classList.contains('has-bubble-open')) return false;
         }
 
         const inspector = el.closest('.m-inspector-card');
@@ -159,94 +145,53 @@ export function initCanvasBackground(): void {
 
     function cacheDocumentExclusions(): void {
         cachedExclusionRects = [];
+        // Single column layouts skip text clearance: measuring costs more than it shows
+        if (window.innerWidth <= 1250) {
+            updateViewportExclusionsMath();
+            return;
+        }
+
         const rightPanelEl = document.querySelector<HTMLElement>('.right-panel');
         const leftPanelEl = document.querySelector<HTMLElement>('.left-panel');
-        const isDesktop = window.innerWidth > 1250 && leftPanelEl !== null;
+        const isDesktop = leftPanelEl !== null;
 
-        const windowScrollY = window.scrollY;
-        const leftScrollY = isDesktop && leftPanelEl ? leftPanelEl.scrollTop : 0;
-        const rightScrollY = isDesktop && rightPanelEl ? rightPanelEl.scrollTop : 0;
-        const viewHeight = window.innerHeight;
-
-        const textEls = document.querySelectorAll<HTMLElement>(textSelectors.join(', '));
-        textEls.forEach(el => {
-            if (!isElementVisible(el)) return;
+        /** The scroll offset to add so a measured box survives later scrolling. */
+        const scrollContext = (el: Element): { inRightPanel: boolean; scrollY: number } => {
             const inRightPanel = isDesktop && !!el.closest('.right-panel');
-            const inLeftPanel = isDesktop && !!el.closest('.left-panel');
-            const isSticky = !!el.closest('.right-header');
-            const currentScrollY = isSticky
-                ? 0
-                : inRightPanel
-                  ? rightScrollY
-                  : inLeftPanel
-                    ? leftScrollY
-                    : windowScrollY;
+            if (inRightPanel) return { inRightPanel, scrollY: rightPanelEl?.scrollTop ?? 0 };
+            const inLeftPanel = !!leftPanelEl && !!el.closest('.left-panel');
+            return { inRightPanel, scrollY: inLeftPanel ? leftPanelEl.scrollTop : window.scrollY };
+        };
 
-            const initialBox = el.getBoundingClientRect();
-            if (initialBox.top > viewHeight + 300 || initialBox.bottom < -300) return;
+        /** Text scrolled out of the privacy page's box must not clear dots outside it. */
+        const isClipped = (el: Element, box: DOMRect): boolean => {
+            const clip = el.closest('.scroll-box')?.getBoundingClientRect();
+            return !!clip && (box.bottom < clip.top || box.top > clip.bottom);
+        };
 
-            try {
-                textRange.selectNodeContents(el);
-                const rects = textRange.getClientRects();
-                for (const r of rects) {
-                    if (r.width > 0 && r.height > 0) {
-                        cachedExclusionRects.push({
-                            pageLeft: r.left,
-                            pageTop: r.top + currentScrollY,
-                            width: r.width,
-                            height: r.height,
-                            isRightPanel: inRightPanel,
-                            isSticky,
-                            isCircle: false
-                        });
-                    }
-                }
-            } catch {
-                if (initialBox.width > 0 && initialBox.height > 0) {
-                    cachedExclusionRects.push({
-                        pageLeft: initialBox.left,
-                        pageTop: initialBox.top + currentScrollY,
-                        width: initialBox.width,
-                        height: initialBox.height,
-                        isRightPanel: inRightPanel,
-                        isSticky,
-                        isCircle: false
-                    });
-                }
-            }
+        const add = (box: DOMRect, el: Element, isCircle: boolean): void => {
+            if (box.width <= 0 || box.height <= 0 || isClipped(el, box)) return;
+            const { inRightPanel, scrollY } = scrollContext(el);
+            cachedExclusionRects.push({
+                pageLeft: box.left,
+                pageTop: box.top + scrollY,
+                width: box.width,
+                height: box.height,
+                isRightPanel: inRightPanel,
+                isCircle
+            });
+        };
+
+        document.querySelectorAll<HTMLElement>(textSelectors.join(', ')).forEach(el => {
+            if (!isElementVisible(el)) return;
+            textRange.selectNodeContents(el);
+            for (const r of textRange.getClientRects()) add(r, el, false);
         });
 
-        const visualEls = document.querySelectorAll<HTMLElement | SVGElement>(visualSelectors.join(', '));
-        visualEls.forEach(el => {
-            if (!isElementVisible(el as HTMLElement)) return;
-            const inRightPanel = isDesktop && !!el.closest('.right-panel');
-            const inLeftPanel = isDesktop && !!el.closest('.left-panel');
-            const isSticky = !!el.closest('.right-header');
-            const currentScrollY = isSticky
-                ? 0
-                : inRightPanel
-                  ? rightScrollY
-                  : inLeftPanel
-                    ? leftScrollY
-                    : windowScrollY;
-
-            const r = el.getBoundingClientRect();
-            if (r.top > viewHeight + 300 || r.bottom < -300) return;
-
-            if (r.width > 0 && r.height > 0) {
-                // Circle detection for the circular profile avatar
-                const isCircle = el.classList.contains('profile-img') || !!el.closest('.profile-card-inner');
-
-                cachedExclusionRects.push({
-                    pageLeft: r.left,
-                    pageTop: r.top + currentScrollY,
-                    width: r.width,
-                    height: r.height,
-                    isRightPanel: inRightPanel,
-                    isSticky,
-                    isCircle
-                });
-            }
+        document.querySelectorAll(visualSelectors.join(', ')).forEach(el => {
+            // SVG elements have no offset size, so the box check in `add` covers them
+            if (el instanceof HTMLElement && !isElementVisible(el)) return;
+            add(el.getBoundingClientRect(), el, !!el.closest('.profile-card-inner'));
         });
 
         updateViewportExclusionsMath();
@@ -263,13 +208,7 @@ export function initCanvasBackground(): void {
 
         activeViewportExclusions = [];
         for (const item of cachedExclusionRects) {
-            const scrollOffset = item.isSticky
-                ? 0
-                : isDesktop
-                  ? item.isRightPanel
-                      ? rightScrollY
-                      : leftScrollY
-                  : windowScrollY;
+            const scrollOffset = isDesktop ? (item.isRightPanel ? rightScrollY : leftScrollY) : windowScrollY;
 
             const top = item.pageTop - scrollOffset;
             const bottom = top + item.height;
@@ -446,13 +385,6 @@ export function initCanvasBackground(): void {
 
     function runDeferredExclusionUpdate(): void {
         if (hasMeasuredExclusions) return;
-        // On small mobile screens, skip the expensive DOM text-range tree traversal
-        if (window.innerWidth <= 1250) {
-            hasMeasuredExclusions = true;
-            rebuildDotGridCache();
-            draw();
-            return;
-        }
         hasMeasuredExclusions = true;
         cacheDocumentExclusions();
         draw();
@@ -491,6 +423,41 @@ export function initCanvasBackground(): void {
 
     const rightPanel = document.querySelector<HTMLElement>('.right-panel');
     if (rightPanel) on(rightPanel, 'scroll', handleSmoothScroll, { passive: true });
+
+    // Re-measure when content moves: drawers, popups, filtering, language, font, loaded activity
+    let measureTimeout: ReturnType<typeof setTimeout> | null = null;
+    function scheduleMeasure(): void {
+        if (!hasMeasuredExclusions) return;
+        if (measureTimeout) clearTimeout(measureTimeout);
+        measureTimeout = setTimeout(() => {
+            cacheDocumentExclusions();
+            draw();
+        }, 150);
+    }
+
+    new MutationObserver(scheduleMeasure).observe(contentContainer, {
+        subtree: true,
+        childList: true,
+        attributeFilter: ['class', 'style', 'hidden']
+    });
+    new MutationObserver(scheduleMeasure).observe(document.documentElement, { attributeFilter: ['lang', 'style'] });
+    contentContainer.addEventListener('transitionend', scheduleMeasure);
+
+    // The privacy page scrolls inside its own box
+    const scrollBox = qs('.scroll-box');
+    on(
+        scrollBox,
+        'scroll',
+        () => {
+            if (!hasMeasuredExclusions || scrollRafId !== null) return;
+            scrollRafId = requestAnimationFrame(() => {
+                scrollRafId = null;
+                cacheDocumentExclusions();
+                draw();
+            });
+        },
+        { passive: true }
+    );
 
     window.addEventListener('site:themechange', () => {
         draw();

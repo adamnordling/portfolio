@@ -1,0 +1,88 @@
+import { qs, qsa, on } from '../utils/dom';
+import type { Popup } from './popup';
+
+interface AccordionOptions {
+    section: HTMLElement;
+    groupSelector: string;
+    headerSelector: string;
+    itemSelector: string;
+    popup: Popup;
+}
+
+/**
+ * A list of collapsible groups, one open at a time, whose items open a popup.
+ * Closes on Escape, outside clicks, and when scrolled off a single column layout.
+ */
+export function initAccordion({ section, groupSelector, headerSelector, itemSelector, popup }: AccordionOptions): void {
+    const collapse = (): void => {
+        popup.close();
+        qsa(groupSelector, section).forEach(group => {
+            group.classList.remove('is-expanded');
+            qs(headerSelector, group)?.setAttribute('aria-expanded', 'false');
+        });
+    };
+
+    on(section, 'click', (e: MouseEvent) => {
+        const target = e.target as HTMLElement;
+
+        if (target.closest('.bubble-close-btn')) {
+            e.stopPropagation();
+            popup.close();
+            return;
+        }
+        if (target.closest('.white-talk-bubble')) return;
+
+        const header = target.closest<HTMLElement>(headerSelector);
+        const group = header?.closest<HTMLElement>(groupSelector);
+        if (header && group) {
+            e.stopPropagation();
+            const wasExpanded = group.classList.contains('is-expanded');
+            collapse();
+            if (!wasExpanded) {
+                group.classList.add('is-expanded');
+                header.setAttribute('aria-expanded', 'true');
+            }
+            return;
+        }
+
+        const item = target.closest<HTMLElement>(itemSelector);
+        if (item) {
+            e.stopPropagation();
+            popup.toggle(item);
+        }
+    });
+
+    on(document, 'click', (e: MouseEvent) => {
+        const target = e.target as HTMLElement;
+        if (!section.contains(target)) {
+            collapse();
+        } else if (!target.closest(`${itemSelector}, ${headerSelector}`)) {
+            popup.close();
+        }
+    });
+
+    on(document, 'keydown', (e: KeyboardEvent) => {
+        if (e.key === 'Escape') collapse();
+    });
+
+    window.addEventListener(
+        'scroll',
+        () => {
+            if (window.innerWidth <= 1250) popup.close();
+        },
+        { passive: true }
+    );
+
+    onScrolledOut(section, collapse);
+}
+
+/** Single column layouts only: on desktop the panels scroll independently. */
+export function onScrolledOut(element: HTMLElement, callback: (entry: IntersectionObserverEntry) => void): void {
+    if (typeof IntersectionObserver === 'undefined') return;
+
+    new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (window.innerWidth <= 1250 && !entry.isIntersecting) callback(entry);
+        });
+    }).observe(element);
+}

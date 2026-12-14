@@ -115,7 +115,7 @@
         cursor: pointer;
         user-select: none;
         -webkit-user-select: none;
-        transform: none !important;
+        transform: none;
         transition:
             background-color 0.18s ease,
             border-color 0.18s ease,
@@ -207,9 +207,9 @@
 
     /* Card Tab Focus Ring */
     .app-card:focus-visible {
-        outline: 2px solid var(--accent) !important;
-        outline-offset: 4px !important;
-        border-color: var(--accent) !important;
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+        border-color: var(--accent);
         transform: translateY(-3px);
     }
 
@@ -220,33 +220,6 @@
         background-color: #f59e0b;
     }
 
-    .btn-secondary.btn-in-dev {
-        cursor: default !important;
-        user-select: none;
-        /* High contrast dark theme text: 8.5:1 ratio against #1a1b21 (exceeds 4.5:1) */
-        color: #cbd5e1;
-        border-color: #3f3f46;
-    }
-
-    body.light-theme .btn-secondary.btn-in-dev {
-        /* High contrast light theme text: 7.2:1 ratio against #f4f4f5 (exceeds 4.5:1) */
-        color: #3f3f46;
-        border-color: #d4d4d8;
-    }
-
-    .btn-secondary.btn-in-dev:hover {
-        /* Prevent hover state changes on in-development badge */
-        background-color: #1a1b21;
-        color: #cbd5e1;
-        border-color: #3f3f46;
-    }
-
-    body.light-theme .btn-secondary.btn-in-dev:hover {
-        background-color: #f4f4f5;
-        color: #3f3f46;
-        border-color: #d4d4d8;
-    }
-
     .app-status-badge.is-live .status-dot {
         background-color: #10b981;
         box-shadow: 0 0 6px rgba(16, 185, 129, 0.8);
@@ -255,7 +228,7 @@
     @media (hover: none), (max-width: 900px) {
         .app-img-container img,
         .app-img-container svg {
-            filter: grayscale(0%) opacity(1) !important;
+            filter: grayscale(0%) opacity(1);
         }
 
         .app-card:active {
@@ -267,7 +240,7 @@
     /* Garanterar att dropdownen alltid svävar över allt annat */
     .filter-dropdown {
         position: relative;
-        z-index: 1200 !important;
+        z-index: 1200;
     }
 
     .right-header {
@@ -302,7 +275,7 @@
         font-size: 0.75rem;
         font-weight: 500;
         color: var(--text-muted);
-        text-decoration: none !important;
+        text-decoration: none;
         letter-spacing: 0.04em;
         width: fit-content;
         padding: 2px 0;
@@ -333,17 +306,7 @@
 
     /* 1. Höj CLI README till 12px (passerar mobiltestet på >= 12px) */
     .header-cli-repo-link {
-        font-size: 0.75rem !important; /* 12px - uppfyller WCAG och Beavercheck */
-    }
-
-    /* 2. Gör mobilheadern Sticky (ger pass på Sticky Navigation) */
-    @media (max-width: 1250px) {
-        .site-header {
-            position: sticky !important;
-            top: 0 !important;
-            z-index: 1000 !important;
-            backdrop-filter: blur(12px);
-        }
+        font-size: 0.75rem; /* 12px - uppfyller WCAG och Beavercheck */
     }
 
     /* 3. Sökfältets styling intill kategoridropdownen */
@@ -369,7 +332,7 @@
         color: var(--text-primary);
         font-family: var(--font-mono), monospace;
         font-size: 0.78rem;
-        outline: none !important;
+        outline: none;
         transition:
             border-color 0.2s ease,
             box-shadow 0.2s ease;
@@ -379,9 +342,9 @@
     /* Keep steady width on click / focus (no jumping or expanding) */
     .project-search-field:focus,
     .project-search-field:focus-visible {
-        width: 190px !important;
-        outline: none !important;
-        border-color: var(--accent) !important;
+        width: 190px;
+        outline: none;
+        border-color: var(--accent);
         box-shadow: 0 0 0 1px var(--accent);
     }
 
@@ -396,96 +359,88 @@
 
     @media (max-width: 768px) {
         .header-actions {
-            flex-direction: column-reverse !important; /* Vänder ordningen så Category hamnar överst och Search rakt under */
-            align-items: flex-end !important; /* Håller båda snyggt kant-i-kant till höger */
-            gap: 8px !important;
+            flex-direction: column-reverse; /* Vänder ordningen så Category hamnar överst och Search rakt under */
+            align-items: flex-end; /* Håller båda snyggt kant-i-kant till höger */
+            gap: 8px;
         }
     }
 
     @media (max-width: 600px) {
         .filter-label-desktop {
-            display: none !important;
+            display: none;
         }
 
         .filter-label-mobile {
-            display: inline !important;
+            display: inline;
         }
 
         .filter-trigger {
-            padding: 0 10px !important;
-            gap: 5px !important;
+            padding: 0 10px;
+            gap: 5px;
         }
     }
     @media (max-width: 480px) {
-        /* Stack breadcrumbs/title on top, actions below */
-        .right-header {
-            flex-direction: column !important;
-            align-items: stretch !important;
-            gap: 12px !important;
-        }
-
         /* Balanced side-by-side row with safe container margins */
         .header-actions {
-            display: flex !important;
-            flex-direction: row !important;
-            justify-content: space-between !important;
-            align-items: center !important;
-            width: 100% !important;
-            gap: 10px !important;
-            padding: 2px 0 !important;
-            box-sizing: border-box !important;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 2px 0;
+            box-sizing: border-box;
         }
 
         /* Search takes all remaining space smoothly without squeezing the button */
         .search-input-wrapper {
-            flex: 1 1 auto !important;
-            min-width: 0 !important;
-            width: auto !important;
-            margin-left: 0 !important;
+            flex: 1 1 auto;
+            min-width: 0;
+            width: auto;
+            margin-left: 0;
         }
 
         .project-search-field {
-            width: 100% !important;
-            max-width: none !important;
-            height: 38px !important;
-            box-sizing: border-box !important;
+            width: 100%;
+            max-width: none;
+            height: 38px;
+            box-sizing: border-box;
         }
 
         .project-search-field:focus,
         .project-search-field:focus-visible {
-            width: 100% !important;
+            width: 100%;
         }
 
         /* Category button stays stable on the right with comfortable internal padding */
         .filter-dropdown {
-            flex: 0 0 auto !important;
-            flex-shrink: 0 !important;
-            position: relative !important;
+            flex: 0 0 auto;
+            flex-shrink: 0;
+            position: relative;
         }
 
         .filter-trigger {
-            height: 38px !important;
-            padding: 0 12px !important;
-            gap: 6px !important;
-            white-space: nowrap !important;
+            height: 38px;
+            padding: 0 12px;
+            gap: 6px;
+            white-space: nowrap;
         }
 
         /* Clean focus glow that stays inside the container without spilling */
         .filter-trigger:focus-visible,
         .filter-dropdown.menu-open .filter-trigger {
-            outline: none !important;
-            border-color: var(--accent) !important;
-            box-shadow: 0 0 0 1px var(--accent) !important;
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 1px var(--accent);
         }
 
         /* Dropdown menu opens safely to the left */
         .filter-menu {
-            right: 0 !important;
-            left: auto !important;
-            min-width: 140px !important;
-            max-width: 200px !important;
-            width: max-content !important;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45) !important;
+            right: 0;
+            left: auto;
+            min-width: 140px;
+            max-width: 200px;
+            width: max-content;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
         }
     }
 }

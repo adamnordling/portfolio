@@ -1,4 +1,5 @@
 import { qs, qsa, on } from '../utils/dom';
+import { writeStorage } from '../utils/storage';
 
 export type Language = 'en' | 'sv';
 
@@ -41,7 +42,7 @@ export function initI18n(): void {
 
 export function setLanguage(lang: Language): void {
     document.documentElement.lang = lang;
-    localStorage.setItem('site_lang', lang);
+    writeStorage('site_lang', lang);
 
     const langButtons = qsa('.lang-btn');
     langButtons.forEach(btn => {

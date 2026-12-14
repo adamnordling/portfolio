@@ -93,7 +93,7 @@ async function requestOptional<T>(path: string): Promise<T | undefined> {
 }
 
 async function fetchCommits({ owner, name }: GitHubRepoItem): Promise<CommitItem[]> {
-    const res = await request(`/repos/${owner.login}/${name}/commits?per_page=100`);
+    const res = await request(`/repos/${owner.login}/${name}/commits?author=${GITHUB_USERNAME}&per_page=100`);
     if (res.status === 409) return []; // Empty repository
     if (!res.ok) throw new Error(`GitHub commits request failed (${res.status.toString()})`);
 

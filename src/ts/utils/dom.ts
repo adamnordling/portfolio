@@ -34,46 +34,10 @@ export function on(
     element.addEventListener(event, handler, options);
 }
 
-export function initPerformanceMonitoring(): void {
-    if (typeof PerformanceObserver === 'undefined') return;
-
-    try {
-        // 1. Observe Largest Contentful Paint (LCP)
-        const lcpObserver = new PerformanceObserver(entryList => {
-            const entries = entryList.getEntries();
-            const lastEntry = entries.at(-1);
-            if (lastEntry) {
-                const lcpMs = Math.round(lastEntry.startTime);
-                console.warn(`⚡ [Core Web Vitals] LCP: ${lcpMs.toString()}ms`);
-
-                // Updates BOTH the top dock and the mobile footer
-                document.querySelectorAll<HTMLElement>('#telemetry-lcp, .telemetry-live-lcp').forEach(el => {
-                    el.textContent = `${lcpMs.toString()}ms`;
-                });
-            }
-        });
-        lcpObserver.observe({ type: 'largest-contentful-paint', buffered: true });
-
-        // 2. Observe Cumulative Layout Shift (CLS)
-        let clsScore = 0;
-        const clsObserver = new PerformanceObserver(entryList => {
-            const entries = entryList.getEntries() as Array<
-                PerformanceEntry & { value: number; hadRecentInput: boolean }
-            >;
-            for (const entry of entries) {
-                if (!entry.hadRecentInput) {
-                    clsScore += entry.value;
-                }
-            }
-            console.warn(`⚡ [Core Web Vitals] CLS: ${clsScore.toFixed(3)}`);
-
-            // Updates BOTH the top dock and the mobile footer
-            document.querySelectorAll<HTMLElement>('#telemetry-cls, .telemetry-live-cls').forEach(el => {
-                el.textContent = clsScore.toFixed(3);
-            });
-        });
-        clsObserver.observe({ type: 'layout-shift', buffered: true });
-    } catch {
-        // Fallback gracefully
-    }
+/** Closes the language, filter and portrait menus. */
+export function closeMenus(): void {
+    qsa('.menu-open, .profile-menu-open').forEach(el => {
+        el.classList.remove('menu-open', 'profile-menu-open');
+        qs('[aria-expanded]', el)?.setAttribute('aria-expanded', 'false');
+    });
 }

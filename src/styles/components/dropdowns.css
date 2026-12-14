@@ -28,9 +28,9 @@
     }
 
     .lang-dropdown .lang-trigger {
-        width: auto !important;
-        padding: 0 10px !important;
-        gap: 6px !important;
+        width: auto;
+        padding: 0 10px;
+        gap: 6px;
     }
 
     .filter-menu,
@@ -68,10 +68,10 @@
     /* Open State: works reliably on mobile click AND desktop hover */
     .filter-dropdown.menu-open .filter-menu,
     .lang-dropdown.menu-open .lang-menu {
-        opacity: 1 !important;
-        visibility: visible !important;
-        pointer-events: auto !important;
-        transform: translateY(0) !important;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
     }
 
     @media (hover: hover) and (pointer: fine) {
@@ -168,10 +168,10 @@
         .lang-dropdown:hover .lang-menu,
         .filter-menu:hover,
         .lang-menu:hover {
-            opacity: 1 !important;
-            visibility: visible !important;
-            pointer-events: auto !important;
-            transform: translateY(0) !important;
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateY(0);
         }
     }
 }

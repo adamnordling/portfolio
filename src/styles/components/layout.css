@@ -1,0 +1,70 @@
+@layer components {
+    /* ==========================================================================
+       8. RESPONSIVE BREAKPOINTS (Desktop vs Mobile)
+       ========================================================================== */
+    @media (min-width: 1251px) {
+        .portfolio-wrapper {
+            height: calc(95vh - 24px);
+            margin: 5vh auto 24px auto;
+        }
+
+        .left-panel,
+        .right-panel {
+            padding-bottom: 28px;
+            mask-image: linear-gradient(to bottom, black calc(100% - 24px), transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 24px), transparent 100%);
+            transition:
+                mask-image 0.2s ease,
+                -webkit-mask-image 0.2s ease;
+        }
+
+        .left-panel.is-scrolled-top,
+        .right-panel.is-scrolled-top {
+            mask-image: linear-gradient(
+                to bottom,
+                transparent 0%,
+                black 24px,
+                black calc(100% - 24px),
+                transparent 100%
+            );
+            -webkit-mask-image: linear-gradient(
+                to bottom,
+                transparent 0%,
+                black 24px,
+                black calc(100% - 24px),
+                transparent 100%
+            );
+        }
+    }
+
+    @media (max-width: 1250px) {
+        .section-edu {
+            content-visibility: auto;
+            contain-intrinsic-size: 0 450px;
+        }
+
+        .section-edu:has(.has-bubble-open),
+        .section-edu.has-active-bubble {
+            content-visibility: visible;
+            contain: none;
+            z-index: 1000;
+        }
+
+        .section-skills {
+            content-visibility: auto;
+            contain-intrinsic-size: 0 500px;
+        }
+
+        .section-skills:has(.has-bubble-open),
+        .section-skills.has-active-bubble {
+            content-visibility: visible;
+            contain: none;
+            z-index: 1000;
+        }
+
+        .right-panel {
+            content-visibility: auto;
+            contain-intrinsic-size: 0 800px;
+        }
+    }
+}

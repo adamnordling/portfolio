@@ -5,8 +5,12 @@
 export const LANG_SCRIPT = `<script>
             (function () {
                 const p = new URLSearchParams(window.location.search).get('lang');
-                const s = p === 'sv' || p === 'en' ? p : localStorage.getItem('site_lang');
-                if (p === 'sv' || p === 'en') localStorage.setItem('site_lang', p);
+                let s = p === 'sv' || p === 'en' ? p : null;
+                // Storage throws when site data is blocked
+                try {
+                    if (s) localStorage.setItem('site_lang', s);
+                    else s = localStorage.getItem('site_lang');
+                } catch {}
                 const b =
                     navigator.languages && navigator.languages.length
                         ? navigator.languages
@@ -18,10 +22,12 @@ export const LANG_SCRIPT = `<script>
 
 export const THEME_SCRIPT = `<script>
             (function () {
-                if (localStorage.getItem('site_theme') === 'dark') document.body.classList.remove('light-theme');
-                const f = localStorage.getItem('site_font');
-                const v = f === 'serif' ? '--font-serif' : f === 'monospace' ? '--font-mono' : '';
-                if (v) document.documentElement.style.setProperty('--font-stack', 'var(' + v + ')');
+                try {
+                    if (localStorage.getItem('site_theme') === 'dark') document.body.classList.remove('light-theme');
+                    const f = localStorage.getItem('site_font');
+                    const v = f === 'serif' ? '--font-serif' : f === 'monospace' ? '--font-mono' : '';
+                    if (v) document.documentElement.style.setProperty('--font-stack', 'var(' + v + ')');
+                } catch {}
             })();
         </script>`;
 

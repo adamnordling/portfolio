@@ -50,6 +50,4 @@ export function initSkills(): void {
         const sibling = e.key === 'ArrowDown' ? item.nextElementSibling : item.previousElementSibling;
         sibling?.querySelector<HTMLElement>('.item-trigger')?.focus();
     });
-
-    on(qs('.left-panel'), 'scroll', popup.close, { passive: true });
 }

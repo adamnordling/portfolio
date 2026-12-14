@@ -128,6 +128,7 @@ export function initAccordion({ section, groupSelector, headerSelector, itemSele
     panel?.addEventListener(
         'scroll',
         () => {
+            popup.close();
             collapseAtBottom(panel);
         },
         { passive: true }

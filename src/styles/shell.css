@@ -3,8 +3,6 @@
     .portfolio-wrapper {
         width: 100%;
         max-width: 1350px;
-        height: calc(88vh - 44px);
-        margin: 5vh auto;
         padding: 0 40px;
     }
 
@@ -55,7 +53,7 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        position: static; /* Scrolls naturally out of view with the cards */
+        position: static;
         padding-bottom: 20px;
     }
 
@@ -81,13 +79,7 @@
         pointer-events: none;
     }
 
-    /* ==========================================================================
-       VERTICAL COCKPIT DIVIDER (Nu tydlig och skarp)
-       ========================================================================== */
-    /* ==========================================================================
-           SMOOTH ARCHITECTURAL PANEL DIVIDER
-           Fades out softly at top and bottom with subtle inset margins
-           ========================================================================== */
+    /* Fades out softly at the top and bottom */
     .panel-divider {
         width: 1px;
         flex-shrink: 0;

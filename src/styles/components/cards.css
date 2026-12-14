@@ -304,11 +304,6 @@
         }
     }
 
-    .right-header {
-        position: relative;
-        z-index: 1200;
-    }
-
     @media (max-width: 900px) {
         /* Gör bilderna oskadliga för tummen på mobil – länkarna sköts av knapparna under */
         .app-img-link {

@@ -51,9 +51,8 @@ export function initCanvasBackground(): void {
     let wrapperTop = 0;
     let wrapperBottom = 0;
 
-    let leftPanelRight = 0;
-    let rightPanelLeft = 0;
-    let hasCenterGutter = false;
+    /** The line between the two panels, where their scrollbars are. Null when there is none. */
+    let dividerX: number | null = null;
 
     let cachedExclusionRects: CachedRect[] = [];
     let activeViewportExclusions: ActiveExclusion[] = [];
@@ -72,6 +71,9 @@ export function initCanvasBackground(): void {
     const LIGHT_GLOW_ALPHA = 0.95;
     const DOT_SPACING = 28;
     const FADE_MARGIN = 100;
+    // Dots keep away from the middle line, so the scrollbars beside it stand alone
+    const LINE_CLEARANCE = 18;
+    const LINE_FADE = 24;
 
     // Dots vanish under text and images, and dim close by, so they still show between lines
     const TEXT_CLEARANCE = 6;
@@ -82,13 +84,7 @@ export function initCanvasBackground(): void {
     const LIST_PADDING = 3;
 
     const textSelectors = [
-        '.name-title',
         '.subtitle',
-        '#view-title',
-        '.section-edu h2',
-        '.section-skills h2',
-        '.right-header h2',
-        '.section-activity h2',
         'h1',
         'h2',
         'h3',
@@ -271,17 +267,14 @@ export function initCanvasBackground(): void {
         for (let x = DOT_SPACING / 2; x < width; x += DOT_SPACING) {
             const isLeftFlank = x < wrapperLeft;
             const isRightFlank = x > wrapperRight;
-            const isInCenterGutter = hasCenterGutter && x > leftPanelRight && x < rightPanelLeft;
+            const lineFade =
+                dividerX === null ? 1 : Math.min(1, Math.max(0, (Math.abs(x - dividerX) - LINE_CLEARANCE) / LINE_FADE));
 
             for (let y = DOT_SPACING / 2; y < height; y += DOT_SPACING) {
                 let dotFade: number;
 
                 if (!isMobile) {
-                    if (isInCenterGutter && y >= wrapperTop && y <= wrapperBottom) {
-                        const gutterWidth = rightPanelLeft - leftPanelRight;
-                        const normalized = (x - leftPanelRight) / gutterWidth;
-                        dotFade = Math.sin(normalized * Math.PI) * 0.85;
-                    } else if (isLeftFlank) {
+                    if (isLeftFlank) {
                         dotFade = Math.min(1, Math.max(0, (wrapperLeft - x) / FADE_MARGIN));
                     } else if (isRightFlank) {
                         dotFade = Math.min(1, Math.max(0, (x - wrapperRight) / FADE_MARGIN));
@@ -289,6 +282,7 @@ export function initCanvasBackground(): void {
                         // Dots directly above/below wrapper and panels remain visible
                         dotFade = 0.65;
                     }
+                    dotFade *= lineFade;
                 } else {
                     dotFade = 0.65;
                 }
@@ -351,19 +345,8 @@ export function initCanvasBackground(): void {
         wrapperTop = rect.top;
         wrapperBottom = rect.bottom;
 
-        const leftPanel = document.querySelector<HTMLElement>('.left-panel');
-        const rightPanel = document.querySelector<HTMLElement>('.right-panel');
-
-        if (leftPanel && rightPanel && window.innerWidth > 1250) {
-            const lpRect = leftPanel.getBoundingClientRect();
-            const rpRect = rightPanel.getBoundingClientRect();
-            // Both reach into the gap to hold their scrollbars, which the dots ignore
-            leftPanelRight = lpRect.right + parseFloat(getComputedStyle(leftPanel).marginRight);
-            rightPanelLeft = rpRect.left - parseFloat(getComputedStyle(rightPanel).marginLeft);
-            hasCenterGutter = rightPanelLeft - leftPanelRight > 30;
-        } else {
-            hasCenterGutter = false;
-        }
+        const divider = window.innerWidth > 1250 ? qs('.panel-divider')?.getBoundingClientRect() : undefined;
+        dividerX = divider ? divider.left + divider.width / 2 : null;
 
         if (hasMeasuredExclusions) {
             cacheDocumentExclusions();
@@ -387,11 +370,10 @@ export function initCanvasBackground(): void {
 
     function initCanvasDimensions(): void {
         if (!canvas) return;
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-
         // On mobile (<= 1250px), bypass getBoundingClientRect() to avoid forced layout during bootup
         if (window.innerWidth <= 1250) {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
             wrapperLeft = 0;
             wrapperRight = width;
             wrapperTop = 0;
@@ -401,16 +383,7 @@ export function initCanvasBackground(): void {
             return;
         }
 
-        if (contentContainer) {
-            const rect = contentContainer.getBoundingClientRect();
-            wrapperLeft = rect.left;
-            wrapperRight = rect.right;
-            wrapperTop = rect.top;
-            wrapperBottom = rect.bottom;
-        }
-
-        rebuildDotGridCache();
-        draw();
+        updateBounds();
     }
 
     initCanvasDimensions();
@@ -468,10 +441,11 @@ export function initCanvasBackground(): void {
     }
 
     new MutationObserver(records => {
-        // The fade writes a style on every panel scroll, which moves nothing that needs measuring again
-        const isFade = ({ attributeName, target }: MutationRecord): boolean =>
-            attributeName === 'style' && (target as Element).matches('.left-panel, #projects-view');
-        if (!records.every(isFade)) scheduleMeasure();
+        // The panels' own style and class only drive the fade and scrollbar, which move nothing
+        const isPanelState = ({ attributeName, target }: MutationRecord): boolean =>
+            (attributeName === 'style' || attributeName === 'class') &&
+            (target as Element).matches('.left-panel, #projects-view');
+        if (!records.every(isPanelState)) scheduleMeasure();
     }).observe(contentContainer, {
         subtree: true,
         childList: true,

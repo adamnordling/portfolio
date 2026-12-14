@@ -34,7 +34,7 @@ export function initI18n(): void {
     initDropdownInteractions();
 }
 
-export function setLanguage(lang: Language): void {
+function setLanguage(lang: Language): void {
     document.documentElement.lang = lang;
     writeStorage('site_lang', lang);
 

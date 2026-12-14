@@ -23,7 +23,7 @@ export function initProfileMenu(): void {
         toggleMenu(true);
     });
 
-    // A hidden extra: five quick clicks flip the portrait like a coin
+    // A hidden extra: three quick clicks flip the portrait like a coin
     const coin = card.parentElement;
     let clickStreak = 0;
     let lastClick = 0;

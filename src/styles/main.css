@@ -46,7 +46,7 @@
         }
     }
 
-    /* 2. BÄRBAR DATOR (1151px till 1450px)
+    /* 2. BÄRBAR DATOR (1251px till 1450px)
        Garanterar 80px+ dot-matrix på sidorna & naturliga proportioner */
     @media (min-width: 1251px) and (max-width: 1450px) {
         .portfolio-wrapper {
@@ -88,7 +88,7 @@
         }
     }
 
-    /* 3. SURFPLATTA & MOBIL LAYOUT (<= 1150px)
+    /* 3. SURFPLATTA & MOBIL LAYOUT (<= 1250px)
        Enkel kolumn, stäng av cockpit & sätt vertikal ordning */
     @media (max-width: 1250px) {
         .portfolio-wrapper {

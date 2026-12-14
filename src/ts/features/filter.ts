@@ -1,25 +1,5 @@
 import { qs, qsa, on } from '../utils/dom';
 
-interface CategoryLabel {
-    en: { desktop: string; mobile: string };
-    sv: { desktop: string; mobile: string };
-}
-
-const CATEGORY_MAP: Record<string, CategoryLabel> & { all: CategoryLabel } = {
-    all: {
-        en: { desktop: 'All Projects', mobile: 'All' },
-        sv: { desktop: 'Alla projekt', mobile: 'Alla' }
-    },
-    ai: {
-        en: { desktop: 'AI & Machine Learning', mobile: 'AI & ML' },
-        sv: { desktop: 'AI & Maskininlärning', mobile: 'AI & ML' }
-    },
-    web: {
-        en: { desktop: 'Web Development', mobile: 'Web' },
-        sv: { desktop: 'Webbutveckling', mobile: 'Webb' }
-    }
-};
-
 export function initProjectFilter(): void {
     const filterDropdown = qs('.filter-dropdown');
     const filterButtons = qsa('.filter-btn');
@@ -59,22 +39,10 @@ export function initProjectFilter(): void {
                 button.classList.add('active');
                 button.setAttribute('aria-pressed', 'true');
 
-                const filterValue = button.getAttribute('data-filter') ?? 'all';
-                const category = CATEGORY_MAP[filterValue] ?? CATEGORY_MAP.all;
+                // The trigger shows the same label as the chosen button, in both languages
                 const filterSelected = qs('.filter-selected');
-
-                if (filterSelected) {
-                    filterSelected.innerHTML = `
-                        <span lang="en">
-                            <span class="filter-label-desktop">${category.en.desktop}</span>
-                            <span class="filter-label-mobile">${category.en.mobile}</span>
-                        </span>
-                        <span lang="sv">
-                            <span class="filter-label-desktop">${category.sv.desktop}</span>
-                            <span class="filter-label-mobile">${category.sv.mobile}</span>
-                        </span>
-                    `;
-                }
+                const label = qs('span', button);
+                if (filterSelected && label) filterSelected.innerHTML = label.innerHTML;
 
                 // Chosen by keyboard: carry focus on to the first project, once it is showing
                 const update = (): void => {

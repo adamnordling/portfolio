@@ -33,8 +33,19 @@
             border-color 0.2s ease;
     }
 
+    /* Movement is for a real pointer: a tap leaves :hover stuck, so the card would bob on touch screens */
+    @media (hover: hover) {
+        .app-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .app-card:hover .app-img-container img,
+        .app-card:hover .app-img-container svg {
+            transform: scale(1.02);
+        }
+    }
+
     .app-card:hover {
-        transform: translateY(-3px);
         border-color: rgba(255, 255, 255, 0.2);
         background-color: #20222a;
         box-shadow:
@@ -94,7 +105,6 @@
     .app-card:hover .app-img-container img,
     .app-card:hover .app-img-container svg {
         filter: grayscale(0%) opacity(1);
-        transform: scale(1.02);
     }
 
     .app-content {
@@ -281,7 +291,6 @@
         }
 
         .app-card:active {
-            transform: scale(0.98);
             border-color: var(--accent);
         }
     }

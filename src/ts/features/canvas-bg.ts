@@ -122,12 +122,6 @@ export function initCanvasBackground(): void {
             if (!eduGroup || !eduGroup.classList.contains('is-expanded')) return false;
         }
 
-        const bioExpandable = el.closest('.bio-expandable');
-        if (bioExpandable) {
-            const bioCard = el.closest('.bio-card');
-            if (!bioCard || !bioCard.classList.contains('is-expanded')) return false;
-        }
-
         const skillDrawer = el.closest('.skill-vertical-drawer');
         if (skillDrawer) {
             const skillGroup = el.closest('.skill-group');
@@ -163,9 +157,9 @@ export function initCanvasBackground(): void {
             return { inRightPanel, scrollY: inLeftPanel ? leftPanelEl.scrollTop : window.scrollY };
         };
 
-        /** Text scrolled out of the privacy page's box must not clear dots outside it. */
+        /** Text cut off by the privacy page's box or the collapsed bio must not clear dots. */
         const isClipped = (el: Element, box: DOMRect): boolean => {
-            const clip = el.closest('.scroll-box')?.getBoundingClientRect();
+            const clip = el.closest('.scroll-box, .bio-expandable')?.getBoundingClientRect();
             return !!clip && (box.bottom < clip.top || box.top > clip.bottom);
         };
 

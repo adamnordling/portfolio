@@ -61,6 +61,14 @@
         outline: none;
     }
 
+    /* Form controls ignore the page font unless told to */
+    button,
+    input,
+    select,
+    textarea {
+        font-family: inherit;
+    }
+
     /* A button that should look like the element around it */
     .item-trigger {
         font: inherit;

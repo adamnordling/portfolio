@@ -34,27 +34,6 @@ export const THEME_SCRIPT = `<script>
 export const HEADER = `<header class="site-header" role="banner" aria-label="Site header" data-sv-aria-label="Sidhuvud">
             <div class="header-controls">
                 <button
-                    class="header-btn lang-toggle"
-                    type="button"
-                    aria-label="SV, switch to Swedish"
-                    data-sv-aria-label="EN, byt till engelska"
-                    title="Svenska (L)"
-                    data-sv-title="English (L)"
-                >
-                    <span lang="en">SV</span>
-                    <span lang="sv">EN</span>
-                </button>
-                <button
-                    class="header-btn font-toggle"
-                    type="button"
-                    aria-label="Aa, change font"
-                    data-sv-aria-label="Aa, byt typsnitt"
-                    title="Font (F)"
-                    data-sv-title="Typsnitt (F)"
-                >
-                    Aa
-                </button>
-                <button
                     class="header-btn theme-toggle"
                     aria-label="Toggle Light/Dark Theme"
                     data-sv-aria-label="Byt mellan ljust och mörkt tema"
@@ -93,6 +72,27 @@ export const HEADER = `<header class="site-header" role="banner" aria-label="Sit
                     >
                         <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
                     </svg>
+                </button>
+                <button
+                    class="header-btn lang-toggle"
+                    type="button"
+                    aria-label="SV, switch to Swedish"
+                    data-sv-aria-label="EN, byt till engelska"
+                    title="Svenska (L)"
+                    data-sv-title="English (L)"
+                >
+                    <span lang="en">SV</span>
+                    <span lang="sv">EN</span>
+                </button>
+                <button
+                    class="header-btn font-toggle"
+                    type="button"
+                    aria-label="Aa, change font"
+                    data-sv-aria-label="Aa, byt typsnitt"
+                    title="Font (F)"
+                    data-sv-title="Typsnitt (F)"
+                >
+                    Aa
                 </button>
             </div>
             <a href="#top" class="header-brand">Adam Nordling</a>

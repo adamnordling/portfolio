@@ -33,37 +33,24 @@
         -webkit-user-select: text;
     }
 
-    /* Knappen är alltid blå och tydlig */
     .bio-hint {
-        display: inline-flex;
+        display: flex;
         align-items: center;
         gap: 4px;
+        width: fit-content;
+        min-height: 32px;
+        margin-top: 4px;
         font-family: var(--font-mono), monospace;
-        font-size: 0.75rem;
+        font-size: 0.8rem;
+        font-weight: 600;
         color: var(--accent);
-        margin-left: 6px;
-        padding: 1px 7px;
-        border-radius: 4px;
-        background: rgba(59, 130, 246, 0.08);
-        border: 1px solid var(--accent);
-        transition: all 0.2s ease;
-        vertical-align: middle;
-        user-select: none;
         cursor: pointer;
-    }
-
-    body.light-theme .bio-hint {
-        background: rgba(29, 78, 216, 0.06);
-        color: var(--accent);
-        border-color: var(--accent);
+        user-select: none;
     }
 
     .intro-quote.bio-card:hover .bio-hint {
-        background: rgba(59, 130, 246, 0.18);
-    }
-
-    body.light-theme .intro-quote.bio-card:hover .bio-hint {
-        background: rgba(29, 78, 216, 0.12);
+        text-decoration: underline;
+        text-underline-offset: 4px;
     }
 
     .bio-chevron {
@@ -82,12 +69,19 @@
         overflow: hidden;
     }
 
+    /* The first hidden line fades out, to show there is more */
+    .intro-quote.bio-card:not(.is-expanded) .bio-expandable {
+        mask-image: linear-gradient(to bottom, black 45%, transparent);
+    }
+
     .intro-quote.bio-card.is-expanded .bio-expandable {
         grid-template-rows: 1fr;
     }
 
     .bio-expandable-content {
-        min-height: 0;
+        /* Keeps one line visible while the grid row is collapsed: paragraph margin plus line height */
+        min-height: calc(14px + 1.6em);
+        overflow: hidden;
     }
 
     .bio-expandable-content p {

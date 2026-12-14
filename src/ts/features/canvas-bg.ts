@@ -26,6 +26,8 @@ interface PrecomputedDot {
     x: number;
     y: number;
     flankFade: number;
+    /** 1 in the open, lower close to text, which also keeps the glow small there. */
+    textFade: number;
 }
 
 export function initCanvasBackground(): void {
@@ -71,8 +73,13 @@ export function initCanvasBackground(): void {
     const DOT_SPACING = 28;
     const FADE_MARGIN = 100;
 
-    const TEXT_CLEARANCE = 4;
-    const FADE_ZONE = 6;
+    // Dots vanish under text and images, and dim close by, so they still show between lines
+    const TEXT_CLEARANCE = 6;
+    const FADE_ZONE = 10;
+    const NEAR_TEXT_FADE = 0.3;
+    // Extra room where that is too tight: solid buttons need more than letters do
+    const BUTTON_PADDING = 8;
+    const LIST_PADDING = 3;
 
     const textSelectors = [
         '.name-title',
@@ -94,10 +101,12 @@ export function initCanvasBackground(): void {
         '.bio-expandable-content p',
         '.skill-group-name',
         '.skill-horizontal-preview',
-        '.sub-skill-item > .item-trigger',
-        '.app-content h3',
-        '.app-content p',
         '.no-projects',
+        '.breadcrumb-link',
+        '.page-meta',
+        '.page-section li',
+        '.page-card p',
+        '.error-code',
         '.activity-title',
         '.activity-desc',
         '.activity-time',
@@ -112,9 +121,9 @@ export function initCanvasBackground(): void {
         '.cv-action-wrapper',
         '.bio-hint',
         '.filter-trigger',
-        '.app-img-container img',
-        '.app-img-container svg',
-        '.app-status-badge',
+        '.search-input-wrapper',
+        '.header-btn',
+        '.sub-skill-item > .item-trigger',
         '.btn-primary',
         '.btn-secondary',
         '.stat-pill',
@@ -165,21 +174,29 @@ export function initCanvasBackground(): void {
             return { inRightPanel, scrollY: inLeftPanel ? leftPanelEl.scrollTop : window.scrollY };
         };
 
-        /** Text cut off by the privacy page's box, the bio or a project text must not clear dots. */
+        /** Text cut off by the privacy page's box, or the bio must not clear dots. */
         const isClipped = (el: Element, box: DOMRect): boolean => {
-            const clip = el.closest('.scroll-box, .bio-expandable, .desc-clamp')?.getBoundingClientRect();
+            const clip = el.closest('.scroll-box, .bio-expandable')?.getBoundingClientRect();
             return !!clip && (box.bottom < clip.top || box.top > clip.bottom);
         };
 
+        const paddingFor = (el: Element): number => {
+            if (el.closest('.header-btn')) return BUTTON_PADDING;
+            return el.closest('.section-edu, .section-skills') ? LIST_PADDING : 0;
+        };
+
         const add = (box: DOMRect, el: Element, isCircle: boolean): void => {
+            // Project cards are solid and hide their own dots. Clearing around their contents only emptied the gaps
+            if (el.closest('.app-card')) return;
             if (box.width <= 0 || box.height <= 0 || isClipped(el, box)) return;
             const { inRightPanel, scrollY } = scrollContext(el);
-            const isFixed = isDesktop && !inRightPanel && !!el.closest('.right-panel');
+            const isFixed = isDesktop && !inRightPanel && !el.closest('.left-panel');
+            const padding = paddingFor(el);
             cachedExclusionRects.push({
-                pageLeft: box.left,
-                pageTop: box.top + scrollY,
-                width: box.width,
-                height: box.height,
+                pageLeft: box.left - padding,
+                pageTop: box.top + scrollY - padding,
+                width: box.width + padding * 2,
+                height: box.height + padding * 2,
                 isRightPanel: inRightPanel,
                 isFixed,
                 isCircle
@@ -277,6 +294,7 @@ export function initCanvasBackground(): void {
                 }
 
                 if (dotFade <= 0) continue;
+                let textFade = 1;
 
                 if (activeViewportExclusions.length > 0) {
                     let minTextDistSq = 999999;
@@ -309,12 +327,13 @@ export function initCanvasBackground(): void {
 
                     if (minTextDistSq < maxZoneSq) {
                         const dist = Math.sqrt(minTextDistSq);
-                        dotFade *= (dist - TEXT_CLEARANCE) / FADE_ZONE;
+                        textFade = NEAR_TEXT_FADE + ((1 - NEAR_TEXT_FADE) * (dist - TEXT_CLEARANCE)) / FADE_ZONE;
+                        dotFade *= textFade;
                         if (dotFade <= 0.02) continue;
                     }
                 }
 
-                cachedGridDots.push({ x, y, flankFade: dotFade });
+                cachedGridDots.push({ x, y, flankFade: dotFade, textFade });
             }
         }
     }
@@ -575,7 +594,7 @@ export function initCanvasBackground(): void {
             if (distSq >= touchRadiusSq) continue;
 
             const influence = 1 - Math.sqrt(distSq) / touchRadius;
-            const radius = 1.3 + influence * 2.2;
+            const radius = 1.3 + influence * 2.2 * dot.textFade;
             const alpha = (defaultAlpha + influence * (glowAlphaMax - defaultAlpha)) * dot.flankFade;
 
             // Lift the resting dot out of the picture before drawing its glow

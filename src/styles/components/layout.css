@@ -58,7 +58,9 @@
             min-height: 0;
             overflow-y: auto;
             overscroll-behavior: contain;
-            padding-top: 20px;
+            /* The margin keeps scrolled cards clear of the header. Padding lets a card lift on hover */
+            margin-top: 14px;
+            padding-top: 6px;
         }
     }
 

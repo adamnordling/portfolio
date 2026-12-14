@@ -14,7 +14,7 @@
 
     /* Den blå linjen visas vid hover, tangentbordsfokus OCH när kortet är expanderat */
     .intro-quote.bio-card:hover,
-    .intro-quote.bio-card:focus-visible,
+    .intro-quote.bio-card:has(.bio-hint:focus-visible),
     .intro-quote.bio-card.is-expanded {
         border-left-color: var(--accent);
         background: rgba(255, 255, 255, 0.015);
@@ -49,6 +49,7 @@
         transition: all 0.2s ease;
         vertical-align: middle;
         user-select: none;
+        cursor: pointer;
     }
 
     body.light-theme .bio-hint {

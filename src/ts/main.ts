@@ -19,13 +19,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initModal();
     initProfileCardMenu();
 
-    document.addEventListener('click', (e: MouseEvent) => {
-        const target = (e.target as HTMLElement | null)?.closest<HTMLElement>('.telemetry-pill[data-href]');
-        if (target?.dataset.href) {
-            window.location.href = target.dataset.href;
-        }
-    });
-
     // 2. Schedule secondary background widgets in an idle slice to prevent long-task TBT
     const scheduleSecondary = (cb: () => void): void => {
         if ('requestIdleCallback' in window) {
@@ -75,40 +68,32 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function initProfileCardMenu(): void {
-    const cardTrigger = document.getElementById('profile-card-trigger');
+    const card = document.getElementById('profile-card');
+    const trigger = document.getElementById('profile-card-trigger');
     const copyBtn = document.getElementById('copy-img-link-btn');
-    const copyText = document.getElementById('copy-img-text');
-    if (!cardTrigger) return;
+    const idleText = document.getElementById('copy-img-idle');
+    const doneText = document.getElementById('copy-img-done');
+    if (!card || !trigger) return;
 
     const toggleMenu = (open?: boolean): void => {
-        const isOpen = open !== undefined ? open : !cardTrigger.classList.contains('profile-menu-open');
-        cardTrigger.classList.toggle('profile-menu-open', isOpen);
-        cardTrigger.setAttribute('aria-expanded', String(isOpen));
+        const isOpen = open !== undefined ? open : !card.classList.contains('profile-menu-open');
+        card.classList.toggle('profile-menu-open', isOpen);
+        trigger.setAttribute('aria-expanded', String(isOpen));
 
         if (isOpen) {
-            const firstItem = cardTrigger.querySelector<HTMLElement>('.profile-menu-item');
+            const firstItem = card.querySelector<HTMLElement>('.profile-menu-item');
             firstItem?.focus();
         }
     };
 
-    // 1. Enter / Space key on PC
-    cardTrigger.addEventListener('keydown', (e: KeyboardEvent) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            if (e.target === cardTrigger) {
-                e.preventDefault();
-                toggleMenu();
-            }
-        }
-    });
-
     // 2. Right-click on PC
-    cardTrigger.addEventListener('contextmenu', (e: MouseEvent) => {
+    card.addEventListener('contextmenu', (e: MouseEvent) => {
         e.preventDefault();
         toggleMenu(true);
     });
 
-    // 3. Left-click on PC & Touch tap on Mobile
-    cardTrigger.addEventListener('click', (e: MouseEvent) => {
+    // 3. Click, tap, Enter or Space (the trigger button fires click for both keys)
+    card.addEventListener('click', (e: MouseEvent) => {
         // If clicking an action item inside the menu, let the action run (do not close prematurely)
         if ((e.target as HTMLElement).closest('.profile-menu-item')) return;
         toggleMenu();
@@ -116,29 +101,31 @@ function initProfileCardMenu(): void {
 
     // 4. Click outside to dismiss
     document.addEventListener('click', (e: MouseEvent) => {
-        if (!cardTrigger.contains(e.target as Node)) {
+        if (!card.contains(e.target as Node)) {
             toggleMenu(false);
         }
     });
 
     // 5. Dismiss menu ONLY when Tab navigates away to another element on the page
-    cardTrigger.addEventListener('focusout', (e: FocusEvent) => {
+    card.addEventListener('focusout', (e: FocusEvent) => {
         // e.relatedTarget is only present when moving to another element on the page.
         // If you switch browser tabs or open in a new tab, relatedTarget is null, so it does NOT close or trap focus!
-        if (e.relatedTarget && !cardTrigger.contains(e.relatedTarget as Node)) {
+        if (e.relatedTarget && !card.contains(e.relatedTarget as Node)) {
             toggleMenu(false);
         }
     });
 
     // 6. Copy High-Res Link Action (profile-600.webp)
-    if (copyBtn && copyText) {
+    if (copyBtn && idleText && doneText) {
         copyBtn.addEventListener('click', e => {
             e.stopPropagation();
             const imgUrl = `${window.location.origin}/assets/profile-600.webp`;
             void navigator.clipboard.writeText(imgUrl).then(() => {
-                copyText.textContent = 'Copied!';
+                idleText.hidden = true;
+                doneText.hidden = false;
                 setTimeout(() => {
-                    copyText.textContent = 'Copy image link';
+                    idleText.hidden = false;
+                    doneText.hidden = true;
                 }, 1200);
             });
         });
@@ -223,6 +210,13 @@ function initMobileMarqueeTelemetry(): void {
                 sv: 'Utvecklat med strictNullChecks, noImplicitAny och noll typfusk för maximal kodstabilitet.'
             }
         },
+        privacy: {
+            title: { en: '0 Trackers', sv: '0 spårare' },
+            desc: {
+                en: 'No cookies, analytics or advertising trackers.',
+                sv: 'Inga kakor, ingen analys och inga annonsspårare.'
+            }
+        },
         layer: {
             title: { en: 'CSS @layer Architecture', sv: 'CSS @layer Arkitektur' },
             desc: {
@@ -256,6 +250,8 @@ function initMobileMarqueeTelemetry(): void {
         desktopPills.forEach(pill => {
             pill.addEventListener('click', e => {
                 e.stopPropagation();
+                // Keep focus out of the aria-hidden copy
+                if (pill.tabIndex < 0) pill.blur();
                 const metricKey = pill.getAttribute('data-metric');
                 const data = metricKey ? metricData[metricKey] : undefined;
                 if (!metricKey || !data) return;

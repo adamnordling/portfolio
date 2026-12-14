@@ -20,30 +20,11 @@ const CATEGORY_MAP: Record<string, CategoryLabel> & { all: CategoryLabel } = {
     }
 };
 
-export function updateSearchLocalization(lang?: string): void {
-    const searchInput = qs('#project-search-input') as HTMLInputElement | null;
-    if (!searchInput) return;
-
-    const currentLang = lang ?? (document.documentElement.lang || 'en');
-
-    const isSv = currentLang === 'sv';
-
-    searchInput.placeholder = isSv ? 'Sök projekt' : 'Search projects';
-    searchInput.setAttribute('aria-label', isSv ? 'Sök projekt på nyckelord' : 'Search projects by keyword');
-}
-
 export function initProjectFilter(): void {
     const filterDropdown = qs('.filter-dropdown');
     const filterButtons = qsa('.filter-btn');
     const searchInput = qs('#project-search-input') as HTMLInputElement | null;
     const cards = qsa('.app-card');
-
-    // 1. Initialize search placeholder & listen for language toggles
-    updateSearchLocalization();
-    window.addEventListener('site:languagechange', (e: Event) => {
-        const custom = e as CustomEvent<{ lang: 'en' | 'sv' }>;
-        updateSearchLocalization(custom.detail.lang);
-    });
 
     const applyFilters = (): void => {
         const query = searchInput?.value.toLowerCase().trim() ?? '';
@@ -71,8 +52,10 @@ export function initProjectFilter(): void {
             on(button, 'click', () => {
                 filterButtons.forEach(btn => {
                     btn.classList.remove('active');
+                    btn.setAttribute('aria-pressed', 'false');
                 });
                 button.classList.add('active');
+                button.setAttribute('aria-pressed', 'true');
 
                 const filterValue = button.getAttribute('data-filter') ?? 'all';
                 const category = CATEGORY_MAP[filterValue] ?? CATEGORY_MAP.all;

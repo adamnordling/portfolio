@@ -61,6 +61,18 @@
         outline: none;
     }
 
+    /* A button that should look like the element around it */
+    .item-trigger {
+        font: inherit;
+        letter-spacing: inherit;
+        color: inherit;
+        background: none;
+        border: none;
+        padding: 0;
+        text-align: left;
+        cursor: inherit;
+    }
+
     img,
     svg,
     canvas {

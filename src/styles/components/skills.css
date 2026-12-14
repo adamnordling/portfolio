@@ -154,7 +154,7 @@
             transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .sub-skill-item::before {
+    .sub-skill-item > .item-trigger::before {
         content: '› ';
         color: var(--text-muted);
     }
@@ -301,7 +301,11 @@
         border-radius: 4px;
     }
 
-    .sub-skill-item:focus-visible {
+    .sub-skill-item > .item-trigger:focus-visible {
+        outline: none;
+    }
+
+    .sub-skill-item:has(> .item-trigger:focus-visible) {
         outline: 2px solid var(--accent);
         outline-offset: 2px;
         background: rgba(59, 130, 246, 0.1);

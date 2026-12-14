@@ -13,6 +13,10 @@ function getFirstVisibleProjectCard(): HTMLElement | null {
     return visible ?? cards[0] ?? null;
 }
 
+function isProfileMenuOpen(): boolean {
+    return qs('#profile-card')?.classList.contains('profile-menu-open') ?? false;
+}
+
 // Helper: Focusable elements in Top Header
 function getTopHeaderElements(): HTMLElement[] {
     const header = qs('.site-header');
@@ -98,13 +102,14 @@ export function initShortcuts(): void {
         // 2. Escape: closes open menus
         if (e.key === 'Escape') {
             const cardTrigger = qs('#profile-card-trigger');
-            const shouldRefocusCard = cardTrigger !== null && cardTrigger.classList.contains('profile-menu-open');
+            const shouldRefocusCard = cardTrigger !== null && isProfileMenuOpen();
 
             document.querySelectorAll('.menu-open, .has-bubble-open, .profile-menu-open').forEach(el => {
                 el.classList.remove('menu-open', 'has-bubble-open', 'profile-menu-open');
             });
 
             if (shouldRefocusCard) {
+                cardTrigger.setAttribute('aria-expanded', 'false');
                 cardTrigger.focus();
             } else if (activeEl) {
                 activeEl.blur();
@@ -119,7 +124,7 @@ export function initShortcuts(): void {
                 cardTrigger &&
                 lastFocusedElement &&
                 lastFocusedElement.closest('.profile-img-menu') &&
-                !cardTrigger.classList.contains('profile-menu-open')
+                !isProfileMenuOpen()
             ) {
                 lastFocusedElement = cardTrigger;
             }
@@ -233,7 +238,8 @@ export function initShortcuts(): void {
 
                 if (isForward && activeEl.id === 'copy-img-link-btn') {
                     e.preventDefault();
-                    if (profileCard) profileCard.classList.remove('profile-menu-open');
+                    qs('#profile-card')?.classList.remove('profile-menu-open');
+                    profileCard?.setAttribute('aria-expanded', 'false');
                     if (firstContactBtn) firstContactBtn.focus();
                     return;
                 }

@@ -369,41 +369,5 @@
             </footer>
         </main>
 
-        <script>
-            // 1. Disable browser automatic scroll restoration
-            if ('scrollRestoration' in history) {
-                history.scrollRestoration = 'manual';
-            }
-
-            function lockToTop() {
-                var container = document.getElementById('policy-scroll-container');
-                if (container) {
-                    container.scrollTop = 0;
-                }
-                window.scrollTo(0, 0);
-                document.documentElement.scrollTop = 0;
-                document.body.scrollTop = 0;
-            }
-
-            // 2. Strip any anchor hash so the browser never auto-jumps to the bottom
-            if (window.location.hash) {
-                try {
-                    history.replaceState(null, '', window.location.pathname + window.location.search);
-                } catch (err) {}
-            }
-
-            // 3. Unconditionally lock to top across all lifecycle events
-            lockToTop();
-            window.addEventListener('DOMContentLoaded', lockToTop);
-            window.addEventListener('load', lockToTop);
-            window.addEventListener('pageshow', lockToTop);
-
-            // 4. Escape key returns to portfolio
-            window.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape') {
-                    window.location.href = '/';
-                }
-            });
-        </script>
     </body>
 </html>

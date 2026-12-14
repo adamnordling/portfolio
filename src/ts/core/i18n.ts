@@ -2,6 +2,21 @@ import { qs, qsa, on } from '../utils/dom';
 
 export type Language = 'en' | 'sv';
 
+const TRANSLATED_ATTRIBUTES = ['aria-label', 'title', 'alt', 'placeholder'] as const;
+
+/** Swaps attributes that have a `data-sv-*` twin. Text content is switched by CSS instead. */
+export function translateAttributes(lang: Language, root: ParentNode = document): void {
+    for (const attribute of TRANSLATED_ATTRIBUTES) {
+        for (const el of qsa(`[data-sv-${attribute}]`, root)) {
+            const englishKey = `data-en-${attribute}`;
+            if (!el.hasAttribute(englishKey)) el.setAttribute(englishKey, el.getAttribute(attribute) ?? '');
+
+            const value = el.getAttribute(lang === 'sv' ? `data-sv-${attribute}` : englishKey);
+            if (value !== null) el.setAttribute(attribute, value);
+        }
+    }
+}
+
 export function initI18n(): void {
     const langDropdown = qs('#lang-dropdown-wrapper');
     const langButtons = qsa('.lang-btn');
@@ -30,8 +45,11 @@ export function setLanguage(lang: Language): void {
 
     const langButtons = qsa('.lang-btn');
     langButtons.forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        const isActive = btn.getAttribute('data-lang') === lang;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
     });
+    translateAttributes(lang);
 
     window.dispatchEvent(new CustomEvent('site:languagechange', { detail: { lang } }));
 }

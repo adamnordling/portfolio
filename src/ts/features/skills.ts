@@ -12,28 +12,29 @@ function initBioCard(): void {
     const bioCard = qs('#bio-card');
     if (!bioCard) return;
 
-    // 1. Klick- och tangentbordsväxling
+    // Clicks on the hint button bubble up here, so keyboard and pointer share one path
     const toggleBio = (): void => {
         const selection = window.getSelection()?.toString() ?? '';
         if (selection.length > 0) return;
 
-        const isExpanded = bioCard.classList.toggle('is-expanded');
-        bioCard.setAttribute('aria-expanded', String(isExpanded));
-
-        const hintEn = qs('.bio-hint-text [lang="en"]', bioCard);
-        const hintSv = qs('.bio-hint-text [lang="sv"]', bioCard);
-
-        if (hintEn) hintEn.textContent = isExpanded ? 'READ LESS' : 'READ MORE';
-        if (hintSv) hintSv.textContent = isExpanded ? 'LÄS MINDRE' : 'LÄS MER';
+        setBioExpanded(bioCard, !bioCard.classList.contains('is-expanded'));
     };
 
     on(bioCard, 'click', toggleBio);
-    on(bioCard, 'keydown', (e: KeyboardEvent) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            toggleBio();
-        }
-    });
+}
+
+function setBioExpanded(bioCard: HTMLElement, expanded: boolean): void {
+    bioCard.classList.toggle('is-expanded', expanded);
+    qs('.bio-hint', bioCard)?.setAttribute('aria-expanded', String(expanded));
+
+    const hintEn = qs('.bio-hint-text [lang="en"]', bioCard);
+    const hintSv = qs('.bio-hint-text [lang="sv"]', bioCard);
+    if (hintEn) hintEn.textContent = expanded ? 'READ LESS' : 'READ MORE';
+    if (hintSv) hintSv.textContent = expanded ? 'LÄS MINDRE' : 'LÄS MER';
+}
+
+function setTriggerExpanded(item: HTMLElement, expanded: boolean): void {
+    qs('.item-trigger', item)?.setAttribute('aria-expanded', String(expanded));
 }
 
 // =============================================================================
@@ -55,7 +56,7 @@ function renderCourseBubble(item: HTMLElement, courseId: string): void {
             ? `<div class="course-links-row">${data.links
                   .map(
                       l =>
-                          `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="course-ext-btn" aria-label="${l.label.replace(' ↗', '')} (opens in new tab)"><span>${l.label}</span></a>`
+                          `<a href="${l.url}" target="_blank" rel="noopener noreferrer" class="course-ext-btn" aria-label="${l.label.replace(' ↗', '')} (${lang === 'sv' ? 'öppnas i ny flik' : 'opens in new tab'})"><span>${l.label}</span></a>`
                   )
                   .join('')}</div>`
             : '';
@@ -63,7 +64,7 @@ function renderCourseBubble(item: HTMLElement, courseId: string): void {
     sharedEduBubble.innerHTML = `
         <div class="bubble-header">
             <span class="course-bubble-code">${data.code}</span>
-            <button type="button" class="bubble-close-btn" aria-label="Close course popup">✕</button>
+            <button type="button" class="bubble-close-btn" aria-label="${lang === 'sv' ? 'Stäng kursrutan' : 'Close course popup'}">✕</button>
         </div>
         <div class="course-bubble-title">${data.title[lang]}</div>
         <p>${data.desc[lang]}</p>
@@ -73,6 +74,7 @@ function renderCourseBubble(item: HTMLElement, courseId: string): void {
 
     item.appendChild(sharedEduBubble);
     item.classList.add('has-bubble-open', 'is-selected');
+    setTriggerExpanded(item, true);
     activeCourseItem = item;
     activeCourseId = courseId;
 }
@@ -80,6 +82,7 @@ function renderCourseBubble(item: HTMLElement, courseId: string): void {
 export function closeAllCourseBubbles(): void {
     if (activeCourseItem) {
         activeCourseItem.classList.remove('has-bubble-open', 'is-selected');
+        setTriggerExpanded(activeCourseItem, false);
         if (sharedEduBubble.parentElement === activeCourseItem) {
             activeCourseItem.removeChild(sharedEduBubble);
         }
@@ -150,31 +153,6 @@ function initEducationAccordion(): void {
         }
     });
 
-    // Inside initEducationAccordion() in src/ts/features/skills.ts:
-    on(eduList, 'keydown', (e: KeyboardEvent) => {
-        if (e.key !== 'Enter' && e.key !== ' ') return;
-        const target = e.target as HTMLElement | null;
-        if (!target) return;
-
-        // FIX: Allow DiVA Portal, arXiv, and popup close buttons to activate naturally
-        if (target.closest('.course-ext-btn') || target.closest('.bubble-close-btn')) {
-            return;
-        }
-
-        const header = target.closest<HTMLElement>('.edu-group-header');
-        if (header) {
-            e.preventDefault();
-            header.click();
-            return;
-        }
-
-        const courseItem = target.closest<HTMLElement>('.course-item');
-        if (courseItem) {
-            e.preventDefault();
-            courseItem.click();
-        }
-    });
-
     on(document, 'click', (e: MouseEvent) => {
         const target = e.target as HTMLElement | null;
         if (!target) return;
@@ -204,13 +182,14 @@ function renderSkillBubble(item: HTMLElement, skillKey: string): void {
     sharedSkillBubble.innerHTML = `
         <div class="bubble-header">
             <span class="bubble-title">${data.title[lang]}</span>
-            <button type="button" class="bubble-close-btn" aria-label="Close skill popup">✕</button>
+            <button type="button" class="bubble-close-btn" aria-label="${lang === 'sv' ? 'Stäng kompetensrutan' : 'Close skill popup'}">✕</button>
         </div>
         <p>${data.desc[lang]}</p>
     `;
 
     item.appendChild(sharedSkillBubble);
     item.classList.add('has-bubble-open', 'is-selected');
+    setTriggerExpanded(item, true);
 
     const col = item.closest('.skills-column');
     const grp = item.closest('.skill-group');
@@ -227,6 +206,7 @@ function closeAllSkillBubbles(): void {
     });
     if (activeSkillItem) {
         activeSkillItem.classList.remove('has-bubble-open', 'is-selected');
+        setTriggerExpanded(activeSkillItem, false);
         if (sharedSkillBubble.parentElement === activeSkillItem) {
             activeSkillItem.removeChild(sharedSkillBubble);
         }
@@ -298,36 +278,13 @@ function initSkillsSystem(): void {
         });
 
         on(skillsGrid, 'keydown', (e: KeyboardEvent) => {
-            const target = e.target as HTMLElement | null;
-            if (!target) return;
+            if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+            const item = (e.target as HTMLElement | null)?.closest<HTMLElement>('.sub-skill-item');
+            if (!item) return;
 
-            if (e.key === 'Enter' || e.key === ' ') {
-                const header = target.closest<HTMLElement>('.skill-group-header');
-                if (header) {
-                    e.preventDefault();
-                    header.click();
-                    return;
-                }
-                const item = target.closest<HTMLElement>('.sub-skill-item');
-                if (item) {
-                    e.preventDefault();
-                    item.click();
-                    return;
-                }
-            }
-
-            const item = target.closest<HTMLElement>('.sub-skill-item');
-            if (item) {
-                if (e.key === 'ArrowDown') {
-                    e.preventDefault();
-                    const next = item.nextElementSibling as HTMLElement | null;
-                    if (next?.classList.contains('sub-skill-item')) next.focus();
-                } else if (e.key === 'ArrowUp') {
-                    e.preventDefault();
-                    const prev = item.previousElementSibling as HTMLElement | null;
-                    if (prev?.classList.contains('sub-skill-item')) prev.focus();
-                }
-            }
+            e.preventDefault();
+            const sibling = e.key === 'ArrowDown' ? item.nextElementSibling : item.previousElementSibling;
+            sibling?.querySelector<HTMLElement>('.item-trigger')?.focus();
         });
     }
 
@@ -393,14 +350,7 @@ function initSkillsSystem(): void {
                     // 1. Bio: kollapsa när den skrollats förbi uppåt
                     if (entry.target.id === 'bio-card' && !entry.isIntersecting && entry.boundingClientRect.top < 0) {
                         const bioCard = entry.target as HTMLElement;
-                        if (bioCard.classList.contains('is-expanded')) {
-                            bioCard.classList.remove('is-expanded');
-                            bioCard.setAttribute('aria-expanded', 'false');
-                            const hintEn = qs('.bio-hint-text [lang="en"]', bioCard);
-                            const hintSv = qs('.bio-hint-text [lang="sv"]', bioCard);
-                            if (hintEn) hintEn.textContent = 'READ MORE';
-                            if (hintSv) hintSv.textContent = 'LÄS MER';
-                        }
+                        if (bioCard.classList.contains('is-expanded')) setBioExpanded(bioCard, false);
                     }
 
                     // 2. Utbildning & Kompetenser: kollapsa när de lämnar skärmen

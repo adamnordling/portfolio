@@ -1,3 +1,4 @@
+import { translateAttributes } from '../core/i18n';
 import { qs } from '../utils/dom';
 import { escapeHTML, sanitizeGithubUrl } from '../utils/security';
 
@@ -78,7 +79,7 @@ function renderActivity(items: CommitItem[], stats: { today: number; totalCommit
 
     const statsBarHtml = `
         <div class="activity-stats-bar">
-            <div class="stat-pill ${stats.today > 0 ? 'highlight-today' : ''}" title="Commits pushed today">
+            <div class="stat-pill ${stats.today > 0 ? 'highlight-today' : ''}" title="Commits pushed today" data-sv-title="Commits pushade idag">
                 ${stats.today > 0 ? '<span class="stat-pulse-dot"></span>' : ''}
                 <span class="stat-num">${stats.today.toString()}</span>
                 <small>
@@ -87,7 +88,7 @@ function renderActivity(items: CommitItem[], stats: { today: number; totalCommit
                 </small>
             </div>
 
-            <div class="stat-pill" title="Total public commits">
+            <div class="stat-pill" title="Total public commits" data-sv-title="Publika commits totalt">
                 <svg class="stat-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
                 </svg>
@@ -98,7 +99,7 @@ function renderActivity(items: CommitItem[], stats: { today: number; totalCommit
                 </small>
             </div>
 
-            <div class="stat-pill" title="Total public repositories">
+            <div class="stat-pill" title="Total public repositories" data-sv-title="Publika repon totalt">
                 <svg class="stat-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
                     <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
@@ -160,6 +161,7 @@ function renderActivity(items: CommitItem[], stats: { today: number; totalCommit
         .join('');
 
     activityFeed.innerHTML = statsBarHtml + commitsHtml;
+    translateAttributes(document.documentElement.lang === 'sv' ? 'sv' : 'en', activityFeed);
 }
 
 export async function loadGitHubActivity(): Promise<void> {

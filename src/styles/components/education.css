@@ -172,7 +172,7 @@
             transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .course-item::before {
+    .course-item > .item-trigger::before {
         content: '› ';
         color: var(--text-muted);
     }
@@ -195,12 +195,21 @@
         z-index: 100;
     }
 
+    .course-item:has(> .item-trigger:focus-visible) {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+    }
+
+    .course-item > .item-trigger:focus-visible {
+        outline: none;
+    }
+
     .course-item.is-thesis {
         font-weight: 600;
         color: var(--text-primary);
     }
 
-    .course-item.is-thesis::before {
+    .course-item.is-thesis > .item-trigger::before {
         content: '★ ';
         color: var(--accent);
     }

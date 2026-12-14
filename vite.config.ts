@@ -1,5 +1,11 @@
 import { defineConfig, type Plugin } from 'vite';
 import { minify } from 'html-minifier-terser';
+import { renderSections } from './src/prerender/render';
+
+/** Fills the `<!-- build:name -->` markers in index.html, in dev and in the build. */
+function renderSectionsPlugin(): Plugin {
+    return { name: 'render-sections', transformIndexHtml: { order: 'pre', handler: renderSections } };
+}
 
 function inlineAndMinifyHtml(): Plugin {
     return {
@@ -38,7 +44,7 @@ export default defineConfig({
     base: './',
     root: './',
     publicDir: 'public',
-    plugins: [inlineAndMinifyHtml()],
+    plugins: [renderSectionsPlugin(), inlineAndMinifyHtml()],
     build: {
         outDir: 'dist',
         emptyOutDir: true,

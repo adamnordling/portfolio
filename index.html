@@ -125,11 +125,6 @@
                 "inLanguage": ["en", "sv"],
                 "publisher": {
                     "@id": "https://adamnordling.se/#organization"
-                },
-                "potentialAction": {
-                    "@type": "SearchAction",
-                    "target": "https://adamnordling.se/?q={search_term_string}",
-                    "query-input": "required name=search_term_string"
                 }
             }
         </script>
@@ -257,13 +252,19 @@
         </script>
     </head>
     <body class="light-theme" id="top">
-        <a href="#main-content" class="skip-link">Skip to main content</a>
+        <script>
+            if (localStorage.getItem('site_theme') === 'dark') document.body.classList.remove('light-theme');
+        </script>
+        <a href="#main-content" class="skip-link">
+            <span lang="en">Skip to main content</span>
+            <span lang="sv">Hoppa till huvudinnehållet</span>
+        </a>
         <!-- Interactive Dot Matrix Background -->
         <canvas id="bg-canvas" aria-hidden="true"></canvas>
         <!-- UNIFIED SITE HEADER (Top-Left on Desktop, Top Bar on Mobile) -->
-        <header class="site-header" role="banner" aria-label="Site header">
+        <header class="site-header" role="banner" aria-label="Site header" data-sv-aria-label="Sidhuvud">
             <div class="header-cluster-left">
-                <button class="theme-toggle" aria-label="Toggle Light/Dark Theme" type="button">
+                <button class="theme-toggle" aria-label="Toggle Light/Dark Theme" data-sv-aria-label="Byt mellan ljust och mörkt tema" type="button">
                     <svg
                         class="sun-icon"
                         xmlns="http://www.w3.org/2000/svg"
@@ -302,8 +303,7 @@
                         class="lang-trigger"
                         id="lang-trigger-btn"
                         type="button"
-                        aria-label="Select Language"
-                        aria-haspopup="true"
+                        aria-label="Select Language" data-sv-aria-label="Välj språk"
                         aria-expanded="false"
                     >
                         <span lang="en">EN</span>
@@ -320,23 +320,23 @@
                             <path d="m6 9 6 6 6-6" />
                         </svg>
                     </button>
-                    <div class="lang-menu" id="lang-dropdown-menu" role="menu">
-                        <button class="lang-btn active" data-lang="en" type="button" role="menuitem">
+                    <div class="lang-menu" id="lang-dropdown-menu">
+                        <button class="lang-btn active" data-lang="en" type="button">
                             <strong>English</strong> <small>EN</small>
                         </button>
-                        <button class="lang-btn" data-lang="sv" type="button" role="menuitem">
+                        <button class="lang-btn" data-lang="sv" type="button">
                             <strong>Svenska</strong> <small>SV</small>
                         </button>
                     </div>
                 </div>
 
-                <div class="font-switcher" role="group" aria-label="Font configuration">
+                <div class="font-switcher" role="group" aria-label="Font configuration" data-sv-aria-label="Val av typsnitt">
                     <button
                         class="font-btn active"
                         data-font="default"
                         data-tooltip-en="System Sans-Serif font"
                         data-tooltip-sv="Systemtypsnitt Sans-Serif"
-                        aria-label="Default System Font"
+                        aria-label="Default System Font" data-sv-aria-label="Systemtypsnitt"
                         type="button"
                     >
                         A
@@ -346,7 +346,7 @@
                         data-font="serif"
                         data-tooltip-en="Charter Serif font"
                         data-tooltip-sv="Seriftypsnitt (Charter)"
-                        aria-label="Serif Font"
+                        aria-label="Serif Font" data-sv-aria-label="Seriftypsnitt"
                         type="button"
                     >
                         A
@@ -356,7 +356,7 @@
                         data-font="monospace"
                         data-tooltip-en="Monospace Code font"
                         data-tooltip-sv="Monospace (Kodtypsnitt)"
-                        aria-label="Monospace Font"
+                        aria-label="Monospace Font" data-sv-aria-label="Monospace-typsnitt"
                         type="button"
                     >
                         A
@@ -368,19 +368,11 @@
         <div class="portfolio-wrapper">
             <main class="main-container" id="main-content" tabindex="-1">
                 <!-- LEFT PANEL: Minimal Column -->
-                <section class="left-panel" aria-label="Introduction & Profile">
+                <section class="left-panel" aria-label="Introduction & Profile" data-sv-aria-label="Introduktion och profil">
                     <!-- 1. Profile Header -->
                     <header class="profile-header">
                         <div class="profile-card-container">
-                            <div
-                                class="profile-card-inner"
-                                id="profile-card-trigger"
-                                tabindex="0"
-                                role="button"
-                                aria-haspopup="menu"
-                                aria-expanded="false"
-                                aria-label="Profile portrait options. Press Enter or right-click to view actions."
-                            >
+                            <div class="profile-card-inner" id="profile-card">
                                 <picture>
                                     <img
                                         src="./assets/profile-300.webp"
@@ -391,7 +383,7 @@
                                             ./assets/profile-600.webp 600w
                                         "
                                         sizes="(max-width: 480px) 150px, (max-width: 956px) 175px, 220px"
-                                        alt="Adam Nordling Profile Portrait"
+                                        alt="Adam Nordling Profile Portrait" data-sv-alt="Porträtt av Adam Nordling"
                                         class="profile-img"
                                         width="300"
                                         height="300"
@@ -401,20 +393,25 @@
                                     />
                                 </picture>
                                 <div class="spotlight" aria-hidden="true"></div>
+                                <button
+                                    type="button"
+                                    class="profile-trigger"
+                                    id="profile-card-trigger"
+                                    aria-expanded="false"
+                                    aria-label="Portrait options" data-sv-aria-label="Alternativ för porträttet"
+                                ></button>
 
                                 <div
                                     class="profile-img-menu"
                                     id="profile-img-menu"
-                                    role="menu"
-                                    aria-label="Portrait Actions"
+                                    role="group"
+                                    aria-label="Portrait actions" data-sv-aria-label="Åtgärder för porträttet"
                                 >
                                     <a
                                         href="./assets/profile-600.webp"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        role="menuitem"
                                         class="profile-menu-item"
-                                        aria-label="Open in new tab (opens in new tab)"
                                     >
                                         <svg
                                             width="13"
@@ -428,15 +425,14 @@
                                             <polyline points="15 3 21 3 21 9"></polyline>
                                             <line x1="10" y1="14" x2="21" y2="3"></line>
                                         </svg>
-                                        <span>Open in new tab</span>
-                                        <span class="sr-only"> (opens in new tab)</span>
+                                        <span lang="en">Open in new tab</span>
+                                        <span lang="sv">Öppna i ny flik</span>
+                                        <span class="sr-only"><span lang="en"> (opens in new tab)</span><span lang="sv"> (öppnas i ny flik)</span></span>
                                     </a>
                                     <a
                                         href="./assets/profile-600.webp"
                                         download="Adam_Nordling_Portrait.webp"
-                                        role="menuitem"
                                         class="profile-menu-item"
-                                        aria-label="Download high-resolution portrait"
                                     >
                                         <svg
                                             width="13"
@@ -450,14 +446,13 @@
                                             <polyline points="7 10 12 15 17 10"></polyline>
                                             <line x1="12" y1="15" x2="12" y2="3"></line>
                                         </svg>
-                                        <span>Download image</span>
+                                        <span lang="en">Download image</span>
+                                        <span lang="sv">Ladda ner bilden</span>
                                     </a>
                                     <button
                                         type="button"
-                                        role="menuitem"
                                         class="profile-menu-item"
                                         id="copy-img-link-btn"
-                                        aria-label="Copy image link to clipboard"
                                     >
                                         <svg
                                             width="13"
@@ -470,7 +465,14 @@
                                             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                                         </svg>
-                                        <span id="copy-img-text">Copy image link</span>
+                                        <span id="copy-img-idle">
+                                            <span lang="en">Copy image link</span>
+                                            <span lang="sv">Kopiera bildlänk</span>
+                                        </span>
+                                        <span id="copy-img-done" hidden>
+                                            <span lang="en">Copied!</span>
+                                            <span lang="sv">Kopierad!</span>
+                                        </span>
                                     </button>
                                 </div>
                             </div>
@@ -483,7 +485,6 @@
                                     target="_blank"
                                     rel="noopener noreferrer me"
                                     class="contact-btn-1"
-                                    aria-label="GitHub Profile (opens in new tab)"
                                 >
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
@@ -501,15 +502,13 @@
                                         ></path>
                                         <path d="M9 18c-4.51 2-5-2-7-2"></path>
                                     </svg>
-                                    <span class="sr-only">GitHub Profile (opens in new tab)</span>
+                                    <span class="sr-only">GitHub<span class="sr-only"><span lang="en"> (opens in new tab)</span><span lang="sv"> (öppnas i ny flik)</span></span></span>
                                 </a>
                                 <a
                                     href="https://linkedin.com/in/adamnordling"
                                     target="_blank"
                                     rel="noopener noreferrer me"
-                                    itemprop="sameAs"
                                     class="contact-btn-2"
-                                    aria-label="LinkedIn Profile (opens in new tab)"
                                 >
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
@@ -528,14 +527,14 @@
                                         <rect x="2" y="9" width="4" height="12"></rect>
                                         <circle cx="4" cy="4" r="2"></circle>
                                     </svg>
-                                    <span class="sr-only">LinkedIn Profile (opens in new tab)</span>
+                                    <span class="sr-only">LinkedIn<span class="sr-only"><span lang="en"> (opens in new tab)</span><span lang="sv"> (öppnas i ny flik)</span></span></span>
                                 </a>
                                 <div class="email-wrapper">
                                     <button
                                         type="button"
                                         class="contact-btn-3"
                                         id="email-copy-btn"
-                                        aria-label="Copy email address to clipboard"
+                                        aria-label="Copy email address to clipboard" data-sv-aria-label="Kopiera e-postadressen"
                                     >
                                         <svg
                                             xmlns="http://www.w3.org/2000/svg"
@@ -575,7 +574,6 @@
                                         type="button"
                                         class="cv-btn cv-btn-view"
                                         id="open-cv-modal"
-                                        aria-label="View CV preview"
                                     >
                                         <span lang="en">View</span>
                                         <span lang="sv">Visa</span>
@@ -585,7 +583,6 @@
                                         href="./assets/resume.pdf"
                                         download="Adam_Nordling_CV.pdf"
                                         class="cv-btn cv-btn-download"
-                                        aria-label="Download CV as PDF"
                                     >
                                         <span lang="en">Download</span>
                                         <span lang="sv">Ladda ner</span>
@@ -596,13 +593,7 @@
                     </header>
 
                     <!-- 2. Interactive Bio Quote -->
-                    <blockquote
-                        class="intro-quote bio-card"
-                        id="bio-card"
-                        tabindex="0"
-                        role="button"
-                        aria-expanded="false"
-                    >
+                    <blockquote class="intro-quote bio-card" id="bio-card">
                         <div class="bio-teaser">
                             <span lang="en">
                                 Newly graduated software technology master's student, with a broad technical foundation
@@ -612,7 +603,7 @@
                                 Nyexaminerad masterstudent inom programvaruteknik med en bred teknisk grund inom
                                 webbutveckling, mjukvaruarkitektur och maskininlärning.
                             </span>
-                            <span class="bio-hint">
+                            <button type="button" class="item-trigger bio-hint" aria-expanded="false">
                                 <span class="bio-hint-text">
                                     <span lang="en">READ MORE</span>
                                     <span lang="sv">LÄS MER</span>
@@ -628,7 +619,7 @@
                                 >
                                     <path d="m6 9 6 6 6-6" />
                                 </svg>
-                            </span>
+                            </button>
                         </div>
 
                         <div class="bio-expandable">
@@ -678,509 +669,7 @@
                             <span lang="sv">Utbildning</span>
                         </h2>
                         <div class="education-list">
-                            <!-- Master's Programme (16 Courses · 9 in Col 1, 7 in Col 2) -->
-                            <div class="edu-group">
-                                <button type="button" class="edu-group-header" aria-expanded="false">
-                                    <span class="edu-header-top">
-                                        <span class="edu-degree-title">
-                                            <span lang="en"
-                                                >M.Sc. Software Technology
-                                                <span class="edu-credits">(120 Credits)</span></span
-                                            >
-                                            <span lang="sv"
-                                                >Masterexamen i Programvaruteknik
-                                                <span class="edu-credits">(120 HP)</span></span
-                                            >
-                                        </span>
-                                        <span class="edu-date-badge">2023 – 2026</span>
-                                    </span>
-                                    <span class="edu-school-preview">
-                                        <span lang="en">Linnaeus University — </span>
-                                        <span lang="sv">Linnéuniversitetet — </span>
-                                        <span class="edu-course-count">
-                                            <span lang="en">16 courses</span>
-                                            <span lang="sv">16 kurser</span>
-                                        </span>
-                                    </span>
-                                </button>
-                                <div class="edu-vertical-drawer">
-                                    <div class="edu-courses-container">
-                                        <div class="edu-courses-grid">
-                                            <!-- Column 1 (9 Courses) -->
-                                            <div class="edu-course-col">
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="4DV650"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Systems Modeling (4DV650)</span
-                                                        ><span lang="sv">Systemmodellering (4DV650)</span></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="4DV507"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Code Transformation (4DV507)</span
-                                                        ><span lang="sv">Kodtransformation (4DV507)</span></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="4DV651"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Model-based Project (4DV651)</span
-                                                        ><span lang="sv">Modellbaserat projekt (4DV651)</span></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="4DV701"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Formal Methods (4DV701)</span
-                                                        ><span lang="sv">Formella metoder (4DV701)</span></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="4DV504"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Selected Topics in CS (4DV504)</span
-                                                        ><span lang="sv"
-                                                            >Valda ämnen i datavetenskap (4DV504)</span
-                                                        ></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="4DV660"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Machine Learning (4DV660)</span
-                                                        ><span lang="sv">Maskininlärning (4DV660)</span></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="4DV657"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Parallel Computing (4DV657)</span
-                                                        ><span lang="sv">Parallella beräkningar (4DV657)</span></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="4DV652"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Data Intensive Systems (4DV652)</span
-                                                        ><span lang="sv">Dataintensiva system (4DV652)</span></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="4DV661"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Deep Machine Learning (4DV661)</span
-                                                        ><span lang="sv">Djup maskininlärning (4DV661)</span></span
-                                                    >
-                                                </div>
-                                            </div>
-
-                                            <!-- Column 2 (7 Courses) -->
-                                            <div class="edu-course-col">
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="2DV614"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Lean Startup (2DV614)</span
-                                                        ><span lang="sv">Lean Startup (2DV614)</span></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="4DV805"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Information Visualization (4DV805)</span
-                                                        ><span lang="sv">Informationsvisualisering (4DV805)</span></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="4DV510"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Data Mining (4DV510)</span
-                                                        ><span lang="sv">Data Mining (4DV510)</span></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="4DV807"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Visualization Project (4DV807)</span
-                                                        ><span lang="sv">Visualiseringsprojekt (4DV807)</span></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="4DV806"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Advanced Visualization (4DV806)</span
-                                                        ><span lang="sv">Avancerad visualisering (4DV806)</span></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="4DV502"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Scientific Methods in CS (4DV502)</span
-                                                        ><span lang="sv">Vetenskapliga metoder (4DV502)</span></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item is-thesis"
-                                                    data-course-id="5DV50E"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Master's Thesis (5DV50E)</span
-                                                        ><span lang="sv">Masterexamensarbete (5DV50E)</span></span
-                                                    >
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Bachelor's Programme (22 Courses · 11x11 Grid) -->
-                            <div class="edu-group">
-                                <button type="button" class="edu-group-header" aria-expanded="false">
-                                    <span class="edu-header-top">
-                                        <span class="edu-degree-title">
-                                            <span lang="en"
-                                                >B.Sc. Network Security
-                                                <span class="edu-credits">(180 Credits)</span></span
-                                            >
-                                            <span lang="sv"
-                                                >Kandidatexamen i Nätverkssäkerhet
-                                                <span class="edu-credits">(180 HP)</span></span
-                                            >
-                                        </span>
-                                        <span class="edu-date-badge">2020 – 2023</span>
-                                    </span>
-                                    <span class="edu-school-preview">
-                                        <span lang="en">Linnaeus University — </span>
-                                        <span lang="sv">Linnéuniversitetet — </span>
-                                        <span class="edu-course-count">
-                                            <span lang="en">22 courses</span>
-                                            <span lang="sv">22 kurser</span>
-                                        </span>
-                                    </span>
-                                </button>
-                                <div class="edu-vertical-drawer">
-                                    <div class="edu-courses-container">
-                                        <div class="edu-courses-grid">
-                                            <!-- Column 1 (11 Courses) -->
-                                            <div class="edu-course-col">
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="1MA441"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Basic Mathematics (1MA441)</span
-                                                        ><span lang="sv">Grundläggande matematik (1MA441)</span></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="1DV501"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Intro to Programming (1DV501)</span
-                                                        ><span lang="sv"
-                                                            >Introduktionsprogrammering (1DV501)</span
-                                                        ></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="1DV700"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Computer Security (1DV700)</span
-                                                        ><span lang="sv">Datorsäkerhet (1DV700)</span></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="1DV510"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Technical Communication (1DV510)</span
-                                                        ><span lang="sv">Teknisk kommunikation (1DV510)</span></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="1DV503"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Database Technology (1DV503)</span
-                                                        ><span lang="sv">Databasteknik (1DV503)</span></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="1DV502"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Object-Oriented Prog (1DV502)</span
-                                                        ><span lang="sv">Objektorienterad prog (1DV502)</span></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="1MA462"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Discrete Mathematics (1MA462)</span
-                                                        ><span lang="sv">Diskret matematik (1MA462)</span></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="1DV508"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Project in CS (1DV508)</span
-                                                        ><span lang="sv">Projekt i datavetenskap (1DV508)</span></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="1DT301"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Computer Technology 1 (1DT301)</span
-                                                        ><span lang="sv">Datorteknik 1 (1DT301)</span></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="1DV607"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">OO Analysis &amp; Design (1DV607)</span
-                                                        ><span lang="sv">OO Analys &amp; Design (1DV607)</span></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="1DV512"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Operating Systems (1DV512)</span
-                                                        ><span lang="sv">Operativsystem (1DV512)</span></span
-                                                    >
-                                                </div>
-                                            </div>
-
-                                            <!-- Column 2 (11 Courses) -->
-                                            <div class="edu-course-col">
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="1ME321"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Web Technology 1 (1ME321)</span
-                                                        ><span lang="sv">Webbteknik 1 (1ME321)</span></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="1DV701"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Computer Networks (1DV701)</span
-                                                        ><span lang="sv">Datanät (1DV701)</span></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="1MA464"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Cryptography (1MA464)</span
-                                                        ><span lang="sv">Kryptografi (1MA464)</span></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="2DV702"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Internet Security (2DV702)</span
-                                                        ><span lang="sv">Internetsäkerhet (2DV702)</span></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="1DV721"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">System Administration (1DV721)</span
-                                                        ><span lang="sv">Systemadministration (1DV721)</span></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="2DV505"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Current Topics in CS (2DV505)</span
-                                                        ><span lang="sv"
-                                                            >Aktuella ämnen i datavetenskap (2DV505)</span
-                                                        ></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="2DV703"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Wireless Security (2DV703)</span
-                                                        ><span lang="sv">Trådlös säkerhet (2DV703)</span></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="2DV704"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Digital Forensics (2DV704)</span
-                                                        ><span lang="sv">Digital forensik (2DV704)</span></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="1DV528"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Web Programming (1DV528)</span
-                                                        ><span lang="sv">Webbprogrammering (1DV528)</span></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item"
-                                                    data-course-id="1ME322"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Web Technology 2 (1ME322)</span
-                                                        ><span lang="sv">Webbteknik 2 (1ME322)</span></span
-                                                    >
-                                                </div>
-                                                <div
-                                                    class="course-item is-thesis"
-                                                    data-course-id="2DV50E"
-                                                    tabindex="0"
-                                                    role="button"
-                                                >
-                                                    <span
-                                                        ><span lang="en">Bachelor's Thesis (2DV50E)</span
-                                                        ><span lang="sv">Kandidatarbete (2DV50E)</span></span
-                                                    >
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                            <!-- build:education -->
                         </div>
                     </section>
                     <!-- 4. Skills Section (Deep Real-World Technical Experience) -->
@@ -1191,554 +680,7 @@
                             <span lang="sv">Kompetenser</span>
                         </h2>
                         <div class="skills-grid">
-                            <!-- VÄNSTER KOLUMN (4 kategorier) -->
-                            <div class="skills-column">
-                                <!-- 1. Programmeringsspråk -->
-                                <div class="skill-group">
-                                    <div class="skill-group-header" tabindex="0" role="button" aria-expanded="false">
-                                        <span class="skill-group-name">
-                                            <span lang="en">Languages</span>
-                                            <span lang="sv">Programmeringsspråk</span>
-                                        </span>
-                                        <span class="skill-horizontal-preview">
-                                            <span lang="en">Python, Java, TypeScript...</span>
-                                            <span lang="sv">Python, Java, TypeScript...</span>
-                                        </span>
-                                    </div>
-                                    <div class="skill-vertical-drawer">
-                                        <div class="skill-vertical-list">
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="python data"
-                                                data-skill-key="python"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span>Python</span>
-                                            </div>
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="languages"
-                                                data-skill-key="java"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span>Java</span>
-                                            </div>
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="web languages"
-                                                data-skill-key="ts-js"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span>JavaScript &amp; TypeScript</span>
-                                            </div>
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="lowlevel languages"
-                                                data-skill-key="cpp"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span>C++</span>
-                                            </div>
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="lowlevel"
-                                                data-skill-key="c"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span>C</span>
-                                            </div>
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="lowlevel"
-                                                data-skill-key="cuda"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span>CUDA</span>
-                                            </div>
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="data languages"
-                                                data-skill-key="sql"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span>SQL</span>
-                                            </div>
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="os devops"
-                                                data-skill-key="bash"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span>Bash</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 2. AI & Maskininlärning -->
-                                <div class="skill-group">
-                                    <div class="skill-group-header" tabindex="0" role="button" aria-expanded="false">
-                                        <span class="skill-group-name">
-                                            <span lang="en">AI &amp; Machine Learning</span>
-                                            <span lang="sv">AI &amp; Maskininlärning</span>
-                                        </span>
-                                        <span class="skill-horizontal-preview">
-                                            <span lang="en">Deep Learning, Optuna, TensorFlow...</span>
-                                            <span lang="sv">Djupinlärning, Optuna, TensorFlow...</span>
-                                        </span>
-                                    </div>
-                                    <div class="skill-vertical-drawer">
-                                        <div class="skill-vertical-list">
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="python"
-                                                data-skill-key="deep-learning"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span
-                                                    ><span lang="en">Deep Learning (CNN, RNN, LSTM)</span
-                                                    ><span lang="sv">Djupinlärning (CNN, RNN, LSTM)</span></span
-                                                >
-                                            </div>
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="python data"
-                                                data-skill-key="optuna"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span
-                                                    ><span lang="en">Optuna &amp; Hyperparameter Tuning</span
-                                                    ><span lang="sv">Optuna &amp; Hyperparameteroptimering</span></span
-                                                >
-                                            </div>
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="python web"
-                                                data-skill-key="pose"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span
-                                                    ><span lang="en">Pose Estimation &amp; MoveNet</span
-                                                    ><span lang="sv">Rörelseanalys &amp; MoveNet</span></span
-                                                >
-                                            </div>
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="python data"
-                                                data-skill-key="data-mining"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span
-                                                    ><span lang="en">Data Mining Algorithms</span
-                                                    ><span lang="sv">Data Mining-algoritmer</span></span
-                                                >
-                                            </div>
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="python data"
-                                                data-skill-key="dim-reduction"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span
-                                                    ><span lang="en">Dimensionality Reduction (UMAP, PCA)</span
-                                                    ><span lang="sv">Dimensionsreduktion (UMAP, PCA)</span></span
-                                                >
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 3. Webb & Fullstack -->
-                                <div class="skill-group">
-                                    <div class="skill-group-header" tabindex="0" role="button" aria-expanded="false">
-                                        <span class="skill-group-name">
-                                            <span lang="en">Web &amp; Fullstack</span>
-                                            <span lang="sv">Webb &amp; Fullstack</span>
-                                        </span>
-                                        <span class="skill-horizontal-preview">
-                                            <span lang="en">Node.js, Express, Angular...</span>
-                                            <span lang="sv">Node.js, Express, Angular...</span>
-                                        </span>
-                                    </div>
-                                    <div class="skill-vertical-drawer">
-                                        <div class="skill-vertical-list">
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="web"
-                                                data-skill-key="node-express"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span>Node.js &amp; Express</span>
-                                            </div>
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="web languages"
-                                                data-skill-key="angular"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span>Angular</span>
-                                            </div>
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="web"
-                                                data-skill-key="websockets"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span
-                                                    ><span lang="en">WebSockets &amp; Real-Time</span
-                                                    ><span lang="sv">WebSockets &amp; Realtid</span></span
-                                                >
-                                            </div>
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="web python"
-                                                data-skill-key="flask"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span>Flask</span>
-                                            </div>
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="web"
-                                                data-skill-key="scraping"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span
-                                                    ><span lang="en">Web Scraping (Cheerio, Axios)</span
-                                                    ><span lang="sv">Web Scraping (Cheerio, Axios)</span></span
-                                                >
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 4. Mjukvaruarkitektur & Kompilatorteknik -->
-                                <div class="skill-group">
-                                    <div class="skill-group-header" tabindex="0" role="button" aria-expanded="false">
-                                        <span class="skill-group-name">
-                                            <span lang="en">Architecture &amp; Compilers</span>
-                                            <span lang="sv">Arkitektur &amp; Kompilatorer</span>
-                                        </span>
-                                        <span class="skill-horizontal-preview">
-                                            <span lang="en">Compilers, AST, Bytecode...</span>
-                                            <span lang="sv">Kompilatorer, AST, Bytekod...</span>
-                                        </span>
-                                    </div>
-                                    <div class="skill-vertical-drawer">
-                                        <div class="skill-vertical-list">
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="languages"
-                                                data-skill-key="compilers"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span
-                                                    ><span lang="en">Compiler Construction &amp; AST</span
-                                                    ><span lang="sv">Kompilatorkonstruktion &amp; AST</span></span
-                                                >
-                                            </div>
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="languages lowlevel"
-                                                data-skill-key="bytecode"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span
-                                                    ><span lang="en">Bytecode &amp; Virtual Machines</span
-                                                    ><span lang="sv">Bytekod &amp; Virtuella maskiner</span></span
-                                                >
-                                            </div>
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="languages"
-                                                data-skill-key="design-patterns"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span
-                                                    ><span lang="en">Design Patterns &amp; UML</span
-                                                    ><span lang="sv">Designmönster &amp; UML</span></span
-                                                >
-                                            </div>
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="languages"
-                                                data-skill-key="formal-verification"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span
-                                                    ><span lang="en">Formal Verification (Dafny, UPPAAL)</span
-                                                    ><span lang="sv">Formell verifiering (Dafny, UPPAAL)</span></span
-                                                >
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- HÖGER KOLUMN (4 kategorier) -->
-                            <div class="skills-column">
-                                <!-- 5. Säkerhet & Nätverk -->
-                                <div class="skill-group">
-                                    <div class="skill-group-header" tabindex="0" role="button" aria-expanded="false">
-                                        <span class="skill-group-name">
-                                            <span lang="en">Security &amp; Networks</span>
-                                            <span lang="sv">Säkerhet &amp; Nätverk</span>
-                                        </span>
-                                        <span class="skill-horizontal-preview">
-                                            <span lang="en">Wireshark, OWASP, Cryptography...</span>
-                                            <span lang="sv">Wireshark, OWASP, Kryptografi...</span>
-                                        </span>
-                                    </div>
-                                    <div class="skill-vertical-drawer">
-                                        <div class="skill-vertical-list">
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="security"
-                                                data-skill-key="wireshark"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span
-                                                    ><span lang="en">Wireshark &amp; Packet Analysis</span
-                                                    ><span lang="sv">Wireshark &amp; Paketanalys</span></span
-                                                >
-                                            </div>
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="security web"
-                                                data-skill-key="web-security"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span
-                                                    ><span lang="en">Web Security &amp; OWASP Top 10</span
-                                                    ><span lang="sv">Webbsäkerhet &amp; OWASP Top 10</span></span
-                                                >
-                                            </div>
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="security"
-                                                data-skill-key="cryptography"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span
-                                                    ><span lang="en">Applied Cryptography &amp; PKI</span
-                                                    ><span lang="sv">Tillämpad kryptografi &amp; PKI</span></span
-                                                >
-                                            </div>
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="security os"
-                                                data-skill-key="firewalls"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span
-                                                    ><span lang="en">Firewalls &amp; Network Defense</span
-                                                    ><span lang="sv">Brandväggar &amp; Nätverksförsvar</span></span
-                                                >
-                                            </div>
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="security"
-                                                data-skill-key="wireless"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span
-                                                    ><span lang="en">Wireless &amp; Mobile Security</span
-                                                    ><span lang="sv">Trådlös &amp; Mobil säkerhet</span></span
-                                                >
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 6. DevOps & Moln -->
-                                <div class="skill-group">
-                                    <div class="skill-group-header" tabindex="0" role="button" aria-expanded="false">
-                                        <span class="skill-group-name">
-                                            <span lang="en">DevOps &amp; Cloud</span>
-                                            <span lang="sv">DevOps &amp; Moln</span>
-                                        </span>
-                                        <span class="skill-horizontal-preview">
-                                            <span lang="en">Docker, CI/CD, Cloudflare...</span>
-                                            <span lang="sv">Docker, CI/CD, Cloudflare...</span>
-                                        </span>
-                                    </div>
-                                    <div class="skill-vertical-drawer">
-                                        <div class="skill-vertical-list">
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="devops"
-                                                data-skill-key="docker"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span
-                                                    ><span lang="en">Docker &amp; Containerization</span
-                                                    ><span lang="sv">Docker &amp; Containerisering</span></span
-                                                >
-                                            </div>
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="devops"
-                                                data-skill-key="cicd"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span>GitLab &amp; GitHub CI/CD</span>
-                                            </div>
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="devops web"
-                                                data-skill-key="cloudflare"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span>Cloudflare Edge &amp; Pages</span>
-                                            </div>
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="devops"
-                                                data-skill-key="scrum"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span
-                                                    ><span lang="en">Scrum Master &amp; Agile</span
-                                                    ><span lang="sv">Scrum Master &amp; Agilt</span></span
-                                                >
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 7. Data & Databaser -->
-                                <div class="skill-group">
-                                    <div class="skill-group-header" tabindex="0" role="button" aria-expanded="false">
-                                        <span class="skill-group-name">
-                                            <span lang="en">Data &amp; Databases</span>
-                                            <span lang="sv">Data &amp; Databaser</span>
-                                        </span>
-                                        <span class="skill-horizontal-preview">
-                                            <span lang="en">MongoDB, PyArrow, Pandas...</span>
-                                            <span lang="sv">MongoDB, PyArrow, Pandas...</span>
-                                        </span>
-                                    </div>
-                                    <div class="skill-vertical-drawer">
-                                        <div class="skill-vertical-list">
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="data web"
-                                                data-skill-key="mongodb"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span>MongoDB (NoSQL)</span>
-                                            </div>
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="data python"
-                                                data-skill-key="pyarrow"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span
-                                                    ><span lang="en">PyArrow &amp; Feather Storage</span
-                                                    ><span lang="sv">PyArrow &amp; Feather-lagring</span></span
-                                                >
-                                            </div>
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="data python"
-                                                data-skill-key="pandas-numpy"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span>Pandas &amp; NumPy</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- 8. Forensik & System -->
-                                <div class="skill-group">
-                                    <div class="skill-group-header" tabindex="0" role="button" aria-expanded="false">
-                                        <span class="skill-group-name">
-                                            <span lang="en">Forensics &amp; Systems</span>
-                                            <span lang="sv">Forensik &amp; System</span>
-                                        </span>
-                                        <span class="skill-horizontal-preview">
-                                            <span lang="en">Digital Forensics, Linux, Sockets...</span>
-                                            <span lang="sv">Digital forensik, Linux, Sockets...</span>
-                                        </span>
-                                    </div>
-                                    <div class="skill-vertical-drawer">
-                                        <div class="skill-vertical-list">
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="security os"
-                                                data-skill-key="digital-forensics"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span
-                                                    ><span lang="en">Digital Forensics &amp; Artifacts</span
-                                                    ><span lang="sv">Digital forensik &amp; Spårsäkring</span></span
-                                                >
-                                            </div>
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="os"
-                                                data-skill-key="linux"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span
-                                                    ><span lang="en">Linux &amp; Unix Administration</span
-                                                    ><span lang="sv">Linux &amp; Unix-administration</span></span
-                                                >
-                                            </div>
-                                            <div
-                                                class="sub-skill-item"
-                                                data-skill-id="lowlevel security"
-                                                data-skill-key="sockets"
-                                                tabindex="0"
-                                                role="button"
-                                            >
-                                                <span
-                                                    ><span lang="en">Network Sockets (RFC Implementation)</span
-                                                    ><span lang="sv">Nätverkssockets (RFC-implementation)</span></span
-                                                >
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                            <!-- build:skills -->
                         </div>
                     </section>
                     <!-- 5. Recent Activity Section -->
@@ -1757,7 +699,7 @@
                     </section>
 
                     <!-- DESKTOP STUDIO METACARD -->
-                    <aside class="desktop-metacard" aria-label="System telemetry">
+                    <aside class="desktop-metacard" aria-label="System telemetry" data-sv-aria-label="Systeminformation">
                         <!-- Top Header Line -->
                         <div class="meta-row-top">
                             <div class="meta-status">
@@ -1766,7 +708,7 @@
                             </div>
 
                             <!-- Byt klass & aria-label för att kringgå uBlock/Brave Annoyance-filter -->
-                            <a href="#top" class="return-to-top" aria-label="Scroll to top of page">
+                            <a href="#top" class="return-to-top">
                                 <svg
                                     class="back-to-top-icon"
                                     width="11"
@@ -1792,10 +734,7 @@
                         <!-- Telemetri-inspektör för Desktop -->
                         <div
                             class="desktop-inspector-card"
-                            id="d-inspector-card"
-                            role="button"
-                            tabindex="0"
-                            aria-label="Close inspector"
+                            id="d-inspector-card" aria-live="polite"
                         >
                             <div class="m-inspector-header">
                                 <span class="m-inspector-title" id="d-inspector-title">TELEMETRY</span>
@@ -1803,7 +742,7 @@
                                     type="button"
                                     class="m-inspector-close"
                                     id="d-inspector-close"
-                                    aria-label="Close inspector"
+                                    aria-label="Close inspector" data-sv-aria-label="Stäng förklaringen"
                                 >
                                     ✕
                                 </button>
@@ -1814,345 +753,19 @@
                         <!-- RAD 1: Prestanda & Tech Stack (Med matchande SVG & färger) -->
                         <div class="meta-marquee-viewport" id="desktop-telemetry-viewport">
                             <div class="meta-marquee-track telemetry-track" id="d-telemetry-track">
-                                <!-- SET 1 -->
-                                <div class="meta-marquee-group">
-                                    <button
-                                        type="button"
-                                        class="dock-lh-group m-pill"
-                                        data-metric="lh"
-                                        aria-label="Lighthouse score"
-                                    >
-                                        <svg
-                                            class="dock-svg-icon lh-icon"
-                                            width="12"
-                                            height="12"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="2.2"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                        >
-                                            <path
-                                                d="M12 2v4M4.93 4.93l2.83 2.83M2 12h4M4.93 19.07l2.83-2.83M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12z"
-                                            />
-                                            <path d="M12 12l3-2" />
-                                        </svg>
-                                        <span class="lh-title">LIGHTHOUSE</span>
-                                        <div class="lh-scores">
-                                            <span class="lh-item"
-                                                ><span class="lh-val">100</span><small>PERF</small></span
-                                            >
-                                            <span class="lh-item"
-                                                ><span class="lh-val">100</span><small>A11Y</small></span
-                                            >
-                                            <span class="lh-item"
-                                                ><span class="lh-val">100</span><small>BP</small></span
-                                            >
-                                            <span class="lh-item"
-                                                ><span class="lh-val">100</span><small>SEO</small></span
-                                            >
-                                        </div>
-                                    </button>
-                                    <button
-                                        type="button"
-                                        class="telemetry-pill live-vitals-pill m-pill"
-                                        data-metric="lcp"
-                                        aria-label="Core Web Vitals LCP"
-                                    >
-                                        <svg
-                                            class="dock-svg-icon"
-                                            width="12"
-                                            height="12"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="2.2"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                        >
-                                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-                                        </svg>
-                                        <span class="vitals-metric"
-                                            >LCP: <span class="telemetry-live-val telemetry-live-lcp">--</span></span
-                                        >
-                                    </button>
-                                    <button
-                                        type="button"
-                                        class="telemetry-pill live-vitals-pill m-pill"
-                                        data-metric="cls"
-                                        aria-label="Core Web Vitals CLS"
-                                    >
-                                        <span class="vitals-metric"
-                                            >CLS: <span class="telemetry-live-val telemetry-live-cls">0.000</span></span
-                                        >
-                                    </button>
-                                    <button type="button" class="telemetry-pill m-pill" data-metric="runtime">
-                                        <svg
-                                            class="dock-svg-icon"
-                                            width="12"
-                                            height="12"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="#eab308"
-                                            stroke-width="2.2"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                        >
-                                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                                        </svg>
-                                        <span>Vite 8 · ESNext</span>
-                                    </button>
-                                    <button type="button" class="telemetry-pill m-pill" data-metric="ts">
-                                        <svg
-                                            class="dock-svg-icon"
-                                            width="12"
-                                            height="12"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="#38bdf8"
-                                            stroke-width="2.2"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                        >
-                                            <polyline points="16 18 22 12 16 6"></polyline>
-                                            <polyline points="8 6 2 12 8 18"></polyline>
-                                        </svg>
-                                        <span>TS Strict</span>
-                                    </button>
-                                    <button type="button" class="telemetry-pill m-pill" data-metric="layer">
-                                        <svg
-                                            class="dock-svg-icon"
-                                            width="12"
-                                            height="12"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="#a855f7"
-                                            stroke-width="2.2"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                        >
-                                            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                                            <polyline points="2 17 12 22 22 17"></polyline>
-                                            <polyline points="2 12 12 17 22 12"></polyline>
-                                        </svg>
-                                        <span>CSS @layer</span>
-                                    </button>
-                                </div>
-
-                                <!-- SET 2 (Identisk Klon) -->
-                                <div class="meta-marquee-group" aria-hidden="true">
-                                    <span class="dock-lh-group m-pill" data-metric="lh">
-                                        <svg
-                                            class="dock-svg-icon lh-icon"
-                                            width="12"
-                                            height="12"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="2.2"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                        >
-                                            <path
-                                                d="M12 2v4M4.93 4.93l2.83 2.83M2 12h4M4.93 19.07l2.83-2.83M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12z"
-                                            />
-                                            <path d="M12 12l3-2" />
-                                        </svg>
-                                        <span class="lh-title">LIGHTHOUSE</span>
-                                        <span class="lh-scores">
-                                            <span class="lh-item"
-                                                ><span class="lh-val">100</span><small>PERF</small></span
-                                            >
-                                            <span class="lh-item"
-                                                ><span class="lh-val">100</span><small>A11Y</small></span
-                                            >
-                                            <span class="lh-item"
-                                                ><span class="lh-val">100</span><small>BP</small></span
-                                            >
-                                            <span class="lh-item"
-                                                ><span class="lh-val">100</span><small>SEO</small></span
-                                            >
-                                        </span>
-                                    </span>
-                                    <span class="telemetry-pill live-vitals-pill m-pill" data-metric="lcp">
-                                        <svg
-                                            class="dock-svg-icon"
-                                            width="12"
-                                            height="12"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="2.2"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                        >
-                                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-                                        </svg>
-                                        <span class="vitals-metric"
-                                            >LCP: <span class="telemetry-live-val telemetry-live-lcp">--</span></span
-                                        >
-                                    </span>
-                                    <span class="telemetry-pill live-vitals-pill m-pill" data-metric="cls">
-                                        <span class="vitals-metric"
-                                            >CLS: <span class="telemetry-live-val telemetry-live-cls">0.000</span></span
-                                        >
-                                    </span>
-                                    <span class="telemetry-pill m-pill" data-metric="runtime">
-                                        <svg
-                                            class="dock-svg-icon"
-                                            width="12"
-                                            height="12"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="#eab308"
-                                            stroke-width="2.2"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                        >
-                                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                                        </svg>
-                                        <span>Vite 8 · ESNext</span>
-                                    </span>
-                                    <span class="telemetry-pill m-pill" data-metric="ts">
-                                        <svg
-                                            class="dock-svg-icon"
-                                            width="12"
-                                            height="12"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="#38bdf8"
-                                            stroke-width="2.2"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                        >
-                                            <polyline points="16 18 22 12 16 6"></polyline>
-                                            <polyline points="8 6 2 12 8 18"></polyline>
-                                        </svg>
-                                        <span>TS Strict</span>
-                                    </span>
-                                    <span class="telemetry-pill m-pill" data-metric="layer">
-                                        <svg
-                                            class="dock-svg-icon"
-                                            width="12"
-                                            height="12"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="#a855f7"
-                                            stroke-width="2.2"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                        >
-                                            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                                            <polyline points="2 17 12 22 22 17"></polyline>
-                                            <polyline points="2 12 12 17 22 12"></polyline>
-                                        </svg>
-                                        <span>CSS @layer</span>
-                                    </span>
-                                </div>
+                                <!-- build:desktop-telemetry -->
                             </div>
                         </div>
 
                         <!-- DESKTOP METACARD RAD 2: Compliance & Legal Links -->
                         <div class="meta-marquee-viewport compliance-viewport">
                             <div class="meta-marquee-track compliance-track">
-                                <!-- SET 1 -->
-                                <div class="meta-marquee-group">
-                                    <a
-                                        href="./privacy.html#gdpr"
-                                        class="telemetry-pill"
-                                        title="Zero cookies, Article 13 disclosures verified"
-                                    >
-                                        <svg
-                                            class="dock-svg-icon"
-                                            width="11"
-                                            height="11"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="#10b981"
-                                            stroke-width="2.5"
-                                            aria-hidden="true"
-                                        >
-                                            <polyline points="20 6 9 17 4 12"></polyline>
-                                        </svg>
-                                        <span>GDPR Compliant</span>
-                                    </a>
-                                    <a href="./privacy.html" class="telemetry-pill privacy-pill">
-                                        <svg
-                                            class="dock-svg-icon"
-                                            width="12"
-                                            height="12"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="2.2"
-                                            aria-hidden="true"
-                                        >
-                                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                                        </svg>
-                                        <span>Privacy Policy</span>
-                                    </a>
-                                    <a href="./privacy.html#terms" class="telemetry-pill">Terms of Service</a>
-                                    <a href="./privacy.html#cookies" class="telemetry-pill">Cookie Policy</a>
-                                    <a href="./privacy.html#accessibility" class="telemetry-pill">Accessibility</a>
-                                    <a href="./privacy.html#acceptable-use" class="telemetry-pill">Acceptable Use</a>
-                                    <a href="./privacy.html#copyright" class="telemetry-pill">Copyright Notice</a>
-                                    <a href="./privacy.html#refunds" class="telemetry-pill">Refund Policy</a>
-                                </div>
-
-                                <!-- SET 2 (Identical Interactive Clone for Continuous Marquee) -->
-                                <!-- SET 2 (Identical Clone for Continuous Animation) -->
-                                <div class="meta-marquee-group" aria-hidden="true">
-                                    <span class="telemetry-pill" data-href="./privacy.html#gdpr">
-                                        <svg
-                                            class="dock-svg-icon"
-                                            width="11"
-                                            height="11"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="#10b981"
-                                            stroke-width="2.5"
-                                            aria-hidden="true"
-                                        >
-                                            <polyline points="20 6 9 17 4 12"></polyline>
-                                        </svg>
-                                        <span>GDPR Compliant</span>
-                                    </span>
-                                    <span class="telemetry-pill privacy-pill" data-href="./privacy.html">
-                                        <svg
-                                            class="dock-svg-icon"
-                                            width="12"
-                                            height="12"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="currentColor"
-                                            stroke-width="2.2"
-                                            aria-hidden="true"
-                                        >
-                                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                                        </svg>
-                                        <span>Privacy Policy</span>
-                                    </span>
-                                    <span class="telemetry-pill" data-href="./privacy.html#terms"
-                                        >Terms of Service</span
-                                    >
-                                    <span class="telemetry-pill" data-href="./privacy.html#cookies">Cookie Policy</span>
-                                    <span class="telemetry-pill" data-href="./privacy.html#accessibility"
-                                        >Accessibility</span
-                                    >
-                                    <span class="telemetry-pill" data-href="./privacy.html#acceptable-use"
-                                        >Acceptable Use</span
-                                    >
-                                    <span class="telemetry-pill" data-href="./privacy.html#copyright"
-                                        >Copyright Notice</span
-                                    >
-                                    <span class="telemetry-pill" data-href="./privacy.html#refunds">Refund Policy</span>
-                                </div>
+                                <!-- build:compliance -->
                             </div>
                         </div>
 
                         <!-- Centered Hotkey Strip -->
-                        <div class="meta-hotkeys-centered" aria-label="Keyboard shortcuts">
+                        <div class="meta-hotkeys-centered" role="group" aria-label="Keyboard shortcuts" data-sv-aria-label="Kortkommandon">
                             <span class="hotkey-pill">
                                 <kbd>T</kbd>
                                 <span>
@@ -2192,10 +805,10 @@
                 <section class="right-panel" id="projects-panel">
                     <div class="right-header">
                         <div class="header-title-group">
-                            <nav aria-label="Breadcrumb" class="breadcrumb-header">
+                            <nav aria-label="Breadcrumb" data-sv-aria-label="Brödsmulor" class="breadcrumb-header">
                                 <ol class="breadcrumb-list">
                                     <li class="breadcrumb-item">
-                                        <a href="/" class="breadcrumb-link" aria-label="Home">
+                                        <a href="/" class="breadcrumb-link">
                                             <span lang="en">Home</span>
                                             <span lang="sv">Hem</span>
                                         </a>
@@ -2216,7 +829,7 @@
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 class="header-cli-repo-link"
-                                aria-label="View Portfolio source code and README on GitHub (opens in new tab)"
+                                aria-label="View Portfolio source code and README on GitHub (opens in new tab)" data-sv-aria-label="Visa källkod och README på GitHub (öppnas i ny flik)"
                             >
                                 <span>adamnordling</span>
                                 <span class="cli-sep">/</span>
@@ -2249,8 +862,8 @@
                                     type="search"
                                     id="project-search-input"
                                     class="project-search-field"
-                                    placeholder="Search projects"
-                                    aria-label="Search projects by keyword"
+                                    placeholder="Search projects" data-sv-placeholder="Sök projekt"
+                                    aria-label="Search projects by keyword" data-sv-aria-label="Sök projekt på nyckelord"
                                     autocomplete="off"
                                 />
                             </div>
@@ -2260,9 +873,8 @@
                                     type="button"
                                     class="filter-trigger"
                                     id="active-filter-label"
-                                    aria-haspopup="true"
                                     aria-expanded="false"
-                                    aria-label="Filter projects by category"
+                                    aria-label="Filter projects by category" data-sv-aria-label="Filtrera projekt efter kategori"
                                 >
                                     <span class="filter-prefix">
                                         <span lang="en">Category:</span>
@@ -2291,8 +903,8 @@
                                         <path d="m6 9 6 6 6-6" />
                                     </svg>
                                 </button>
-                                <div class="filter-menu" id="projects-filter-menu" role="menu">
-                                    <button class="filter-btn active" data-filter="all" type="button" role="menuitem">
+                                <div class="filter-menu" id="projects-filter-menu">
+                                    <button class="filter-btn active" data-filter="all" type="button" aria-pressed="true">
                                         <span>
                                             <span lang="en">
                                                 <span class="filter-label-desktop">All Projects</span>
@@ -2305,7 +917,7 @@
                                         </span>
                                         <span class="filter-count"></span>
                                     </button>
-                                    <button class="filter-btn" data-filter="ai" type="button" role="menuitem">
+                                    <button class="filter-btn" data-filter="ai" type="button" aria-pressed="false">
                                         <span>
                                             <span lang="en">
                                                 <span class="filter-label-desktop">AI &amp; Machine Learning</span>
@@ -2318,7 +930,7 @@
                                         </span>
                                         <span class="filter-count"></span>
                                     </button>
-                                    <button class="filter-btn" data-filter="web" type="button" role="menuitem">
+                                    <button class="filter-btn" data-filter="web" type="button" aria-pressed="false">
                                         <span>
                                             <span lang="en">
                                                 <span class="filter-label-desktop">Web Development</span>
@@ -2344,7 +956,7 @@
                                 class="app-card"
                                 data-category="web"
                                 tabindex="0"
-                                aria-label="Project: Everything Developer Suite"
+                                aria-label="Project: Everything Developer Suite" data-sv-aria-label="Projekt: Everything utvecklarsvit"
                             >
                                 <div class="app-img-container">
                                     <div class="app-status-badge is-live" data-live-enabled="true">
@@ -2359,18 +971,17 @@
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         class="app-img-link"
-                                        title="Open Everything Developer & Utility Suite (opens in new tab)"
-                                        aria-label="Open Everything Developer & Utility Suite (opens in new tab)"
+                                        title="Open Everything Developer & Utility Suite (opens in new tab)" data-sv-title="Öppna Everything (öppnas i ny flik)"
+                                        aria-label="Open Everything Developer & Utility Suite (opens in new tab)" data-sv-aria-label="Öppna Everything (öppnas i ny flik)"
                                     >
                                         <img
                                             src="./assets/svg/everything.svg?v=3"
-                                            alt="Everything Developer Suite & Dashboard"
+                                            alt="Everything Developer Suite & Dashboard" data-sv-alt="Översikt över Everything utvecklarsvit"
                                             width="400"
                                             height="160"
                                             loading="lazy"
                                             decoding="async"
                                         />
-                                        <span class="sr-only">Everything Developer Suite (opens in new tab)</span>
                                     </a>
                                 </div>
                                 <div class="app-content">
@@ -2397,22 +1008,20 @@
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             class="btn-primary"
-                                            aria-label="Live App (opens in new tab)"
                                         >
                                             <span lang="en">Live App ↗</span>
                                             <span lang="sv">Öppna App ↗</span>
-                                            <span class="sr-only"> (opens in new tab)</span>
+                                            <span class="sr-only"><span lang="en"> (opens in new tab)</span><span lang="sv"> (öppnas i ny flik)</span></span>
                                         </a>
                                         <a
                                             href="https://github.com/adamnordling/everything"
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             class="btn-secondary"
-                                            aria-label="GitHub (opens in new tab)"
                                         >
                                             <span lang="en">GitHub</span>
                                             <span lang="sv">Källkod</span>
-                                            <span class="sr-only"> (opens in new tab)</span>
+                                            <span class="sr-only"><span lang="en"> (opens in new tab)</span><span lang="sv"> (öppnas i ny flik)</span></span>
                                         </a>
                                     </div>
                                 </div>
@@ -2423,7 +1032,7 @@
                                 class="app-card"
                                 data-category="ai"
                                 tabindex="0"
-                                aria-label="Project: Trajectory ML Augmentation"
+                                aria-label="Project: Trajectory ML Augmentation" data-sv-aria-label="Projekt: Trajektorieaugmentering"
                             >
                                 <div class="app-img-container">
                                     <div class="app-status-badge is-live" data-live-enabled="true">
@@ -2438,18 +1047,17 @@
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         class="app-img-link"
-                                        title="Trajectory ML Augmentation GitHub Repository (opens in new tab)"
-                                        aria-label="Trajectory ML Augmentation GitHub Repository (opens in new tab)"
+                                        title="Trajectory ML Augmentation GitHub Repository (opens in new tab)" data-sv-title="Trajektorieaugmentering på GitHub (öppnas i ny flik)"
+                                        aria-label="Trajectory ML Augmentation GitHub Repository (opens in new tab)" data-sv-aria-label="Trajektorieaugmentering på GitHub (öppnas i ny flik)"
                                     >
                                         <img
                                             src="./assets/svg/trajectory.svg?v=3"
-                                            alt="Trajectory ML Augmentation Vector Map"
+                                            alt="Trajectory ML Augmentation Vector Map" data-sv-alt="Vektorkarta över trajektorieaugmentering"
                                             width="400"
                                             height="160"
                                             loading="lazy"
                                             decoding="async"
                                         />
-                                        <span class="sr-only">Trajectory ML Augmentation (opens in new tab)</span>
                                     </a>
                                 </div>
                                 <div class="app-content">
@@ -2483,21 +1091,19 @@
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             class="btn-primary"
-                                            aria-label="GitHub Repository (opens in new tab)"
                                         >
                                             <span lang="en">GitHub Repository</span>
                                             <span lang="sv">GitHub-källkod</span>
-                                            <span class="sr-only"> (opens in new tab)</span>
+                                            <span class="sr-only"><span lang="en"> (opens in new tab)</span><span lang="sv"> (öppnas i ny flik)</span></span>
                                         </a>
                                         <a
                                             href="https://arxiv.org/abs/2606.10938"
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             class="btn-secondary"
-                                            aria-label="arXiv Paper (opens in new tab)"
                                         >
                                             <span>arXiv Paper ↗</span>
-                                            <span class="sr-only"> (opens in new tab)</span>
+                                            <span class="sr-only"><span lang="en"> (opens in new tab)</span><span lang="sv"> (öppnas i ny flik)</span></span>
                                         </a>
                                     </div>
                                 </div>
@@ -2508,7 +1114,7 @@
                                 class="app-card"
                                 data-category="web"
                                 tabindex="0"
-                                aria-label="Project: Open Nutrition"
+                                aria-label="Project: Open Nutrition" data-sv-aria-label="Projekt: Open Nutrition"
                             >
                                 <div class="app-img-container">
                                     <div class="app-status-badge is-live" data-live-enabled="true">
@@ -2523,17 +1129,16 @@
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         class="app-img-link"
-                                        aria-label="Open Nutrition live web application (opens in new tab)"
+                                        aria-label="Open Nutrition live web application (opens in new tab)" data-sv-aria-label="Öppna webbappen Open Nutrition (öppnas i ny flik)"
                                     >
                                         <img
                                             src="./assets/svg/nutrition.svg?v=3"
-                                            alt="Open Nutrition Bioavailability Analytics Graph"
+                                            alt="Open Nutrition Bioavailability Analytics Graph" data-sv-alt="Graf över näringsupptag i Open Nutrition"
                                             width="400"
                                             height="160"
                                             loading="lazy"
                                             decoding="async"
                                         />
-                                        <span class="sr-only">Open Nutrition (opens in new tab)</span>
                                     </a>
                                 </div>
                                 <div class="app-content">
@@ -2560,22 +1165,20 @@
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             class="btn-primary"
-                                            aria-label="Live App (opens in new tab)"
                                         >
                                             <span lang="en">Live App ↗</span>
                                             <span lang="sv">Öppna App ↗</span>
-                                            <span class="sr-only"> (opens in new tab)</span>
+                                            <span class="sr-only"><span lang="en"> (opens in new tab)</span><span lang="sv"> (öppnas i ny flik)</span></span>
                                         </a>
                                         <a
                                             href="https://github.com/adamnordling/open_nutrition/"
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             class="btn-secondary"
-                                            aria-label="GitHub (opens in new tab)"
                                         >
                                             <span lang="en">GitHub</span>
                                             <span lang="sv">Källkod</span>
-                                            <span class="sr-only"> (opens in new tab)</span>
+                                            <span class="sr-only"><span lang="en"> (opens in new tab)</span><span lang="sv"> (öppnas i ny flik)</span></span>
                                         </a>
                                     </div>
                                 </div>
@@ -2590,7 +1193,7 @@
 MOBILE BOTTOM TELEMETRY DOCK (Infinite Rolling Marquee & Inspector)
 ========================================================================== -->
         <!-- MOBILE TELEMETRY DOCK (Shortened Labels for Mobile) -->
-        <footer class="mobile-telemetry-dock" aria-label="Site architecture and live performance specifications">
+        <footer class="mobile-telemetry-dock" aria-label="Site architecture and live performance specifications" data-sv-aria-label="Sajtens arkitektur och aktuella prestandavärden">
             <div class="m-dock-meta-row">
                 <div class="meta-status">
                     <span class="dock-pulse-dot"></span>
@@ -2599,7 +1202,7 @@ MOBILE BOTTOM TELEMETRY DOCK (Infinite Rolling Marquee & Inspector)
                         <span class="meta-label-mobile">CF EDGE</span>
                     </span>
                 </div>
-                <a href="#top" class="return-to-top" aria-label="Scroll to top of page">
+                <a href="#top" class="return-to-top">
                     <svg
                         class="back-to-top-icon"
                         width="11"
@@ -2625,10 +1228,10 @@ MOBILE BOTTOM TELEMETRY DOCK (Infinite Rolling Marquee & Inspector)
             </div>
 
             <!-- 1. INSPECTOR CARD MOVED TO TOP (Expands upwards) -->
-            <div class="m-inspector-card" id="m-inspector-card" role="button" tabindex="0" aria-label="Close inspector">
+            <div class="m-inspector-card" id="m-inspector-card" aria-live="polite">
                 <div class="m-inspector-header">
                     <span class="m-inspector-title" id="m-inspector-title">TELEMETRY</span>
-                    <button type="button" class="m-inspector-close" id="m-inspector-close" aria-label="Resume rolling">
+                    <button type="button" class="m-inspector-close" id="m-inspector-close" aria-label="Resume rolling" data-sv-aria-label="Fortsätt rulla">
                         ✕
                     </button>
                 </div>
@@ -2638,197 +1241,7 @@ MOBILE BOTTOM TELEMETRY DOCK (Infinite Rolling Marquee & Inspector)
             <!-- Rullande band med fjädrade sidotoner -->
             <div class="m-marquee-viewport" id="mobile-marquee-viewport">
                 <div class="m-marquee-track" id="mobile-marquee-track">
-                    <!-- SET 1 -->
-                    <!-- SET 1 -->
-                    <div class="m-marquee-group">
-                        <button type="button" class="m-pill m-pill-lh" data-metric="lh">
-                            <span class="m-pill-mobile-only">
-                                <span class="m-pill-dot green"></span>
-                                <span class="m-pill-label">LH: 4×100</span>
-                            </span>
-                            <span class="m-pill-tablet-only">
-                                <svg
-                                    class="dock-svg-icon lh-icon"
-                                    width="12"
-                                    height="12"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="2.2"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                >
-                                    <path
-                                        d="M12 2v4M4.93 4.93l2.83 2.83M2 12h4M4.93 19.07l2.83-2.83M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12z"
-                                    />
-                                    <path d="M12 12l3-2" />
-                                </svg>
-                                <span class="lh-title">LIGHTHOUSE</span>
-                                <span class="lh-scores">
-                                    <span class="lh-item"><span class="lh-val">100</span><small>PERF</small></span>
-                                    <span class="lh-item"><span class="lh-val">100</span><small>A11Y</small></span>
-                                    <span class="lh-item"><span class="lh-val">100</span><small>BP</small></span>
-                                    <span class="lh-item"><span class="lh-val">100</span><small>SEO</small></span>
-                                </span>
-                            </span>
-                        </button>
-                        <button type="button" class="m-pill" data-metric="lcp">
-                            <svg
-                                class="m-pill-icon"
-                                width="12"
-                                height="12"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2.2"
-                            >
-                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-                            </svg>
-                            <span class="m-pill-label">LCP: <span class="telemetry-live-lcp">--</span></span>
-                        </button>
-                        <button type="button" class="m-pill" data-metric="cls">
-                            <span class="m-pill-label">CLS: <span class="telemetry-live-cls">0.000</span></span>
-                        </button>
-                        <button type="button" class="m-pill" data-metric="runtime">
-                            <svg
-                                class="dock-svg-icon"
-                                width="12"
-                                height="12"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="#eab308"
-                                stroke-width="2.2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                            >
-                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                            </svg>
-                            <span class="m-pill-label">Vite 8 · ESNext</span>
-                        </button>
-                        <button type="button" class="m-pill" data-metric="ts">
-                            <svg
-                                class="dock-svg-icon"
-                                width="12"
-                                height="12"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="#38bdf8"
-                                stroke-width="2.2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                            >
-                                <polyline points="16 18 22 12 16 6"></polyline>
-                                <polyline points="8 6 2 12 8 18"></polyline>
-                            </svg>
-                            <span class="m-pill-label">TS Strict</span>
-                        </button>
-                        <button type="button" class="m-pill" data-metric="layer">
-                            <svg
-                                class="dock-svg-icon"
-                                width="12"
-                                height="12"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="#a855f7"
-                                stroke-width="2.2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                            >
-                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                                <polyline points="2 17 12 22 22 17"></polyline>
-                                <polyline points="2 12 12 17 22 12"></polyline>
-                            </svg>
-                            <span class="m-pill-label">CSS @layer</span>
-                        </button>
-                    </div>
-
-                    <!-- SET 2 (Dubblerad för oändlig sömlös CSS-rullning) -->
-                    <div class="m-marquee-group" aria-hidden="true">
-                        <div class="m-pill m-pill-lh" data-metric="lh" tabindex="-1">
-                            <span class="m-pill-mobile-only">
-                                <span class="m-pill-dot green"></span>
-                                <span class="m-pill-label">LH: 4×100</span>
-                            </span>
-                            <span class="m-pill-tablet-only">
-                                <svg
-                                    class="dock-svg-icon lh-icon"
-                                    width="12"
-                                    height="12"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="2.2"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                >
-                                    <path
-                                        d="M12 2v4M4.93 4.93l2.83 2.83M2 12h4M4.93 19.07l2.83-2.83M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12z"
-                                    />
-                                    <path d="M12 12l3-2" />
-                                </svg>
-                                <span class="lh-title">LIGHTHOUSE</span>
-                                <span class="lh-scores">
-                                    <span class="lh-item"><span class="lh-val">100</span><small>PERF</small></span>
-                                    <span class="lh-item"><span class="lh-val">100</span><small>A11Y</small></span>
-                                    <span class="lh-item"><span class="lh-val">100</span><small>BP</small></span>
-                                    <span class="lh-item"><span class="lh-val">100</span><small>SEO</small></span>
-                                </span>
-                            </span>
-                        </div>
-                        <div class="m-pill" data-metric="lcp" tabindex="-1">
-                            <svg
-                                class="m-pill-icon"
-                                width="12"
-                                height="12"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2.2"
-                            >
-                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-                            </svg>
-                            <span class="m-pill-label">LCP: <span class="telemetry-live-lcp">--</span></span>
-                        </div>
-                        <div class="m-pill" data-metric="cls" tabindex="-1">
-                            <span class="m-pill-label">CLS: <span class="telemetry-live-cls">0.000</span></span>
-                        </div>
-                        <div class="m-pill" data-metric="runtime" tabindex="-1">
-                            <svg
-                                class="m-pill-icon"
-                                width="12"
-                                height="12"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"
-                            >
-                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                            </svg>
-                            <span class="m-pill-label">Vite 8 · ESNext</span>
-                        </div>
-                        <div class="m-pill" data-metric="ts" tabindex="-1">
-                            <span class="m-pill-label">TS Strict</span>
-                        </div>
-                        <div class="m-pill" data-metric="layer" tabindex="-1">
-                            <span class="m-pill-label">CSS @layer</span>
-                        </div>
-                        <div class="m-pill" data-metric="privacy" tabindex="-1">
-                            <svg
-                                class="m-pill-icon"
-                                width="11"
-                                height="11"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2.2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                            >
-                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                            </svg>
-                            <span class="m-pill-label">0 Trackers</span>
-                        </div>
-                    </div>
+                    <!-- build:mobile-telemetry -->
                 </div>
             </div>
         </footer>
@@ -2855,11 +1268,10 @@ MOBILE BOTTOM TELEMETRY DOCK (Infinite Rolling Marquee & Inspector)
                             target="_blank"
                             rel="noopener noreferrer"
                             class="btn-secondary cv-modal-download-btn"
-                            aria-label="Open Tab (opens in new tab)"
                         >
                             <span lang="en">Open Tab ↗</span>
                             <span lang="sv">Öppna flik ↗</span>
-                            <span class="sr-only"> (opens in new tab)</span>
+                            <span class="sr-only"><span lang="en"> (opens in new tab)</span><span lang="sv"> (öppnas i ny flik)</span></span>
                         </a>
                         <a
                             href="./assets/resume.pdf"
@@ -2869,7 +1281,7 @@ MOBILE BOTTOM TELEMETRY DOCK (Infinite Rolling Marquee & Inspector)
                             <span lang="en">Download PDF</span>
                             <span lang="sv">Ladda ner PDF</span>
                         </a>
-                        <button type="button" class="cv-modal-close" id="close-cv-modal" aria-label="Close CV Modal">
+                        <button type="button" class="cv-modal-close" id="close-cv-modal" aria-label="Close CV Modal" data-sv-aria-label="Stäng CV">
                             ✕
                         </button>
                     </div>
@@ -2878,7 +1290,7 @@ MOBILE BOTTOM TELEMETRY DOCK (Infinite Rolling Marquee & Inspector)
                     <!-- Desktop: Standard inbäddad iframe -->
                     <iframe
                         data-src="./assets/resume.pdf#page=1&navpanes=0&zoom=80"
-                        title="Adam Nordling Resume PDF Preview"
+                        title="Adam Nordling Resume PDF Preview" data-sv-title="Förhandsvisning av Adam Nordlings CV"
                     ></iframe>
 
                     <!-- Mobil / Touch: Ersätter den blockerade iframen med en ren touch-panel -->
@@ -2921,11 +1333,10 @@ MOBILE BOTTOM TELEMETRY DOCK (Infinite Rolling Marquee & Inspector)
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 class="btn-primary cv-fallback-btn"
-                                aria-label="Open in New Tab (opens in new tab)"
                             >
                                 <span lang="en">Open in New Tab ↗</span>
                                 <span lang="sv">Öppna i ny flik ↗</span>
-                                <span class="sr-only"> (opens in new tab)</span>
+                                <span class="sr-only"><span lang="en"> (opens in new tab)</span><span lang="sv"> (öppnas i ny flik)</span></span>
                             </a>
                             <a
                                 href="./assets/resume.pdf"

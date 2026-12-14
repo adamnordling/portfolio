@@ -172,12 +172,6 @@
         display: none;
     }
 
-    @media (max-width: 767px) {
-        .desc-clamp {
-            --desc-lines: 2;
-        }
-    }
-
     .app-links {
         display: flex;
         gap: 10px;

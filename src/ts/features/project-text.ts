@@ -1,4 +1,8 @@
 import { on, qs, qsa } from '../utils/dom';
+import { onScrolledOut } from './accordion';
+
+/** On desktop, a pointer this far from an open card means it is no longer being read. */
+const LEAVE_DISTANCE = 500;
 
 /** "Read more" on the project cards. */
 export function initProjectText(): void {
@@ -7,6 +11,11 @@ export function initProjectText(): void {
         const paragraph = qs('p', card);
         const button = qs('.desc-hint', card);
         if (!clamp || !paragraph || !button) return;
+
+        const setExpanded = (expanded: boolean): void => {
+            card.classList.toggle('is-expanded', expanded);
+            button.setAttribute('aria-expanded', String(expanded));
+        };
 
         const measure = (): void => {
             clamp.style.setProperty('--desc-height', `${paragraph.offsetHeight.toString()}px`);
@@ -21,8 +30,30 @@ export function initProjectText(): void {
         on(clamp, 'transitionend', measure);
 
         on(button, 'click', () => {
-            const expanded = card.classList.toggle('is-expanded');
-            button.setAttribute('aria-expanded', String(expanded));
+            setExpanded(!card.classList.contains('is-expanded'));
         });
+
+        // Single column: close once scrolled past, like the bio
+        onScrolledOut(card, entry => {
+            if (entry.boundingClientRect.top < 0) setExpanded(false);
+        });
+
+        on(document, 'click', (e: MouseEvent) => {
+            if (window.innerWidth > 1250 && !card.contains(e.target as Node)) setExpanded(false);
+        });
+
+        on(
+            document,
+            'mousemove',
+            (e: MouseEvent) => {
+                if (window.innerWidth <= 1250 || !card.classList.contains('is-expanded')) return;
+
+                const { left, right, top, bottom } = card.getBoundingClientRect();
+                const dx = Math.max(left - e.clientX, 0, e.clientX - right);
+                const dy = Math.max(top - e.clientY, 0, e.clientY - bottom);
+                if (Math.hypot(dx, dy) > LEAVE_DISTANCE) setExpanded(false);
+            },
+            { passive: true }
+        );
     });
 }

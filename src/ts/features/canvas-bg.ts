@@ -62,7 +62,7 @@ export function initCanvasBackground(): void {
     let layerColor = '';
     let isLayerStale = true;
 
-    const DARK_BASE_ALPHA = 0.12;
+    const DARK_BASE_ALPHA = 0.075;
     const DARK_GLOW_ALPHA = 0.9;
     const LIGHT_BASE_ALPHA = 0.12;
     const LIGHT_GLOW_ALPHA = 0.95;

@@ -105,18 +105,15 @@ function renderImages(
         : screenshot(image, 'is-screenshot');
 }
 
-function renderProject(project: Project): string {
+const READ_MORE = `<span class="when-closed">${text({ en: 'Read more', sv: 'Läs mer' })}</span><span class="when-open">${text({ en: 'Read less', sv: 'Läs mindre' })}</span>
+    <svg class="bio-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
+
+function renderProject(project: Project, index: number): string {
     const { category, name, title, badge, url, tooltip, linkLabel, alt, description, links } = project;
     const href = (value: string): string => `href="${escapeHTML(value)}" target="_blank" rel="noopener noreferrer"`;
     const translated = (attribute: string, value: { en: string; sv: string }): string =>
         `${attribute}="${escapeHTML(value.en)}" data-sv-${attribute}="${escapeHTML(value.sv)}"`;
     const cardName = { en: `Project: ${name.en}`, sv: `Projekt: ${name.sv}` };
-    const descriptions = (['en', 'sv'] as const)
-        .map(lang => {
-            const { full, medium, short } = description[lang];
-            return `<span lang="${lang}"><span class="desc-full">${full}</span><span class="desc-medium">${medium}</span><span class="desc-short">${short}</span></span>`;
-        })
-        .join('');
     const buttons = links
         .map(
             (link, index) =>
@@ -136,7 +133,10 @@ function renderProject(project: Project): string {
         </div>
         <div class="app-content">
             <h3>${text(title)}</h3>
-            <p>${descriptions}</p>
+            <div class="desc-clamp" id="project-desc-${index.toString()}">
+                <p><span lang="en">${description.en}</span><span lang="sv">${description.sv}</span></p>
+            </div>
+            <button type="button" class="bio-hint desc-hint" aria-expanded="false" aria-controls="project-desc-${index.toString()}">${READ_MORE}</button>
             <div class="app-links">${buttons}</div>
         </div>
     </article>`;

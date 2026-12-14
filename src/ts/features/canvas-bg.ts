@@ -163,9 +163,9 @@ export function initCanvasBackground(): void {
             return { inRightPanel, scrollY: inLeftPanel ? leftPanelEl.scrollTop : window.scrollY };
         };
 
-        /** Text cut off by the privacy page's box or the collapsed bio must not clear dots. */
+        /** Text cut off by the privacy page's box, the bio or a project text must not clear dots. */
         const isClipped = (el: Element, box: DOMRect): boolean => {
-            const clip = el.closest('.scroll-box, .bio-expandable')?.getBoundingClientRect();
+            const clip = el.closest('.scroll-box, .bio-expandable, .desc-clamp')?.getBoundingClientRect();
             return !!clip && (box.bottom < clip.top || box.top > clip.bottom);
         };
 

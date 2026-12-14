@@ -10,7 +10,8 @@
     .filter-dropdown,
     .header-actions,
     .email-toast,
-    .skip-link {
+    .skip-link,
+    .desc-hint {
         display: none !important;
     }
 
@@ -38,6 +39,11 @@
         overflow: visible !important;
         padding: 0 !important;
         width: 100% !important;
+    }
+
+    .desc-clamp {
+        max-height: none !important;
+        mask-image: none !important;
     }
 
     .apps-grid {

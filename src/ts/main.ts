@@ -6,6 +6,7 @@ import { initCanvasBackground } from './features/canvas-bg';
 import { initClipboard } from './features/clipboard';
 import { initEducation } from './features/education';
 import { initProjectFilter } from './features/filter';
+import { initProjectText } from './features/project-text';
 import { initModal } from './features/modal';
 import { initPanels } from './features/panels';
 import { initProfileMenu } from './features/profile-menu';
@@ -22,6 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initEducation();
     initSkills();
     initProjectFilter();
+    initProjectText();
     initModal();
     initProfileMenu();
     initPanels();

@@ -114,36 +114,67 @@
 
     .app-content p {
         font-size: 0.88rem;
+        line-height: 1.6;
         color: var(--text-secondary);
-        margin-bottom: 20px;
-        flex-grow: 1;
         user-select: text;
         -webkit-user-select: text;
     }
 
-    /* Three lengths of project description: full, medium on phones, short on the smallest */
-    .desc-medium,
-    .desc-short {
+    /* The first lines of the description, fading out like the bio */
+    .desc-clamp {
+        --desc-lines: 3;
+
+        font-size: 0.88rem;
+        max-height: calc(var(--desc-lines) * 1.6em);
+        overflow: hidden;
+        transition: max-height 450ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .app-card:not(.fits, .is-expanded) .desc-clamp {
+        mask-image: linear-gradient(to bottom, black 40%, transparent);
+    }
+
+    .app-card.is-expanded .desc-clamp {
+        max-height: var(--desc-height);
+    }
+
+    /* An opened card grows alone instead of stretching its neighbour */
+    .apps-grid:has(.app-card.is-expanded) {
+        align-items: start;
+    }
+
+    .desc-hint {
+        align-self: flex-start;
+        margin-bottom: 14px;
+        background: none;
+        border: none;
+    }
+
+    .desc-hint:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+
+    .app-card.fits .desc-hint {
+        display: none;
+    }
+
+    .app-card.fits .desc-clamp {
+        margin-bottom: 20px;
+    }
+
+    .app-card.is-expanded .bio-chevron {
+        transform: rotate(180deg);
+    }
+
+    .app-card:not(.is-expanded) .when-open,
+    .app-card.is-expanded .when-closed {
         display: none;
     }
 
     @media (max-width: 767px) {
-        .desc-full {
-            display: none;
-        }
-
-        .desc-medium {
-            display: inline;
-        }
-    }
-
-    @media (max-width: 374px) {
-        .desc-medium {
-            display: none;
-        }
-
-        .desc-short {
-            display: inline;
+        .desc-clamp {
+            --desc-lines: 2;
         }
     }
 

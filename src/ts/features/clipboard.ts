@@ -7,7 +7,7 @@ export function initClipboard(): void {
 
     if (!emailCopyBtn || !emailToast) return;
 
-    // Officiella ASCII byte-koder för "adamnordling@live.se" (omöjligt att skrapa från HTML)
+    // Stored as character codes so the address never appears as plain text
     const EMAIL_BYTES = [
         97, 100, 97, 109, 110, 111, 114, 100, 108, 105, 110, 103, 64, 108, 105, 118, 101, 46, 115, 101
     ];

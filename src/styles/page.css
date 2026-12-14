@@ -64,8 +64,8 @@
     }
 
     .page-toc {
-        display: flex;
-        flex-wrap: wrap;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
         gap: 6px;
         margin: 24px 0;
     }
@@ -73,11 +73,13 @@
     .page-toc a {
         font-family: var(--font-mono), monospace;
         font-size: 0.75rem;
+        text-align: center;
+        overflow-wrap: anywhere;
         color: var(--text-muted);
         background: var(--card-bg);
         border: 1px solid var(--border-color);
-        border-radius: 4px;
-        padding: 4px 10px;
+        border-radius: 6px;
+        padding: 6px 4px;
         text-decoration: none;
     }
 
@@ -91,18 +93,124 @@
         border: 1px solid var(--border-color);
         border-radius: 12px;
         padding: 22px 24px;
-        margin-bottom: 12px;
-        scroll-margin-top: 80px;
-        transition: border-color 0.2s ease;
     }
 
-    .page-card:target {
-        border-color: var(--accent);
+    /* Privacy page: the window holds still and only the policy text scrolls */
+    .page-content.is-fitted {
+        display: flex;
+        flex-direction: column;
+        height: 100dvh;
+        padding-bottom: 20px;
     }
 
-    .page-card .email-wrapper {
-        display: inline-block;
-        margin-top: 12px;
+    .is-fitted .page-toc {
+        flex-shrink: 0;
+        margin: 16px 0 12px;
+    }
+
+    .is-fitted .page-actions {
+        margin-top: 14px;
+    }
+
+    .scroll-frame {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+    }
+
+    /* Edge fades, shown only while there is more text in that direction */
+    .scroll-frame::before,
+    .scroll-frame::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 10px;
+        z-index: 1;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.25s ease;
+    }
+
+    .scroll-frame::before {
+        top: 0;
+        height: 24px;
+        background: linear-gradient(to bottom, var(--card-bg), transparent);
+    }
+
+    .scroll-frame::after {
+        bottom: 0;
+        height: 56px;
+        background: linear-gradient(to top, var(--card-bg), transparent);
+    }
+
+    .scroll-frame.has-more-above::before,
+    .scroll-frame.has-more-below::after {
+        opacity: 1;
+    }
+
+    .scroll-box {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scroll-behavior: smooth;
+        padding: 0 24px;
+    }
+
+    .scroll-box:focus-visible {
+        outline-offset: -2px;
+        border-radius: 12px;
+    }
+
+    .scroll-box::-webkit-scrollbar {
+        width: 10px;
+    }
+
+    .scroll-box::-webkit-scrollbar-track {
+        background: transparent;
+        margin: 8px 0;
+    }
+
+    /* The transparent border insets the thumb, leaving a slim rounded pill */
+    .scroll-box::-webkit-scrollbar-thumb {
+        background-color: var(--border-color);
+        background-clip: content-box;
+        border: 3px solid transparent;
+        border-radius: 999px;
+    }
+
+    .scroll-box::-webkit-scrollbar-thumb:hover {
+        background-color: var(--text-muted);
+    }
+
+    /* Firefox. Chromium would drop the pill above if it saw these properties */
+    @supports not selector(::-webkit-scrollbar) {
+        .scroll-box {
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-color) transparent;
+        }
+    }
+
+    .page-section {
+        padding: 24px 0;
+    }
+
+    .page-section + .page-section {
+        border-top: 1px solid var(--border-color);
+    }
+
+    .page-section h2 {
+        transition: color 0.2s ease;
+    }
+
+    .page-section:target h2 {
+        color: var(--accent);
     }
 
     .page-actions {
@@ -147,8 +255,43 @@
 }
 
 @layer responsive {
+    /* The header turns into a 48px top bar here */
+    @media (max-width: 1250px) {
+        .page-content.is-fitted {
+            padding: 64px 14px 14px;
+        }
+
+        /* Narrower than the monospace face, so the longest names fit a third of a phone */
+        .page-toc a {
+            font-family: var(--font-stack), sans-serif;
+        }
+
+        .scroll-box {
+            padding: 0 18px;
+        }
+    }
+
+    /* Landscape phones: give the height to the text */
+    @media (max-height: 500px) {
+        .page-content.is-fitted {
+            padding-top: 56px;
+        }
+
+        .is-fitted h1 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .is-fitted .page-meta,
+        .is-fitted .page-toc,
+        .is-fitted .page-actions {
+            display: none;
+        }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-        html {
+        html,
+        .scroll-box {
             scroll-behavior: auto;
         }
     }

@@ -50,9 +50,9 @@ export function initProjectText(): void {
             if (!card.classList.contains('fits') && !window.getSelection()?.toString()) toggle();
         });
 
-        // Close once scrolled past, like the bio
-        onScrolledOut(card, entry => {
-            if (entry.boundingClientRect.top < window.innerHeight / 2) setExpanded(false);
+        // Close once scrolled out of view, in either direction, like the bio
+        onScrolledOut(card, () => {
+            setExpanded(false);
         });
 
         on(document, 'click', (e: MouseEvent) => {

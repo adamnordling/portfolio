@@ -19,9 +19,9 @@
     }
 
     body.light-theme {
-        --bg-color: #e8e9ed;
-        --card-bg: #f2f3f5;
-        --border-color: #d3d6dd;
+        --bg-color: #dfe1e6;
+        --card-bg: #eaecef;
+        --border-color: #c9ccd5;
         --text-primary: #20222b;
         --text-secondary: #3a3d48;
         --text-muted: #535766;

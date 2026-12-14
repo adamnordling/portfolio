@@ -54,7 +54,7 @@
 
     .app-img-container {
         width: 100%;
-        aspect-ratio: 400 / 160;
+        aspect-ratio: 400 / 213;
         height: auto;
         overflow: hidden;
         border-bottom: 1px solid var(--border-color);
@@ -72,6 +72,23 @@
             filter 0.35s cubic-bezier(0.16, 1, 0.3, 1),
             opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
             transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Screenshots fill the frame from the top, and stay close to their real colours */
+    .app-img-container img.is-screenshot {
+        object-fit: cover;
+        object-position: top;
+    }
+
+    body.light-theme .app-img-container img.for-dark,
+    body:not(.light-theme) .app-img-container img.for-light {
+        display: none;
+    }
+
+    @media (hover: hover) and (min-width: 901px) {
+        .app-card:not(:hover) .app-img-container img.is-screenshot {
+            filter: grayscale(20%) opacity(0.95);
+        }
     }
 
     .app-card:hover .app-img-container img,

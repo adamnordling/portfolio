@@ -80,8 +80,33 @@ function renderSkillGroup({ name, preview, skills }: SkillGroup): string {
 
 const NEW_TAB = `<span class="sr-only">${text({ en: ' (opens in new tab)', sv: ' (öppnas i ny flik)' })}</span>`;
 
+const SCREENSHOT_WIDTHS = [400, 800, 1200];
+/** How wide a card is drawn, so the browser can pick the smallest sharp file. */
+const SCREENSHOT_SIZES = '(max-width: 520px) calc(100vw - 30px), (max-width: 956px) calc(50vw - 30px), 400px';
+
+/** One image, or a light and a dark one of which CSS shows the one matching the theme. */
+function renderImages(
+    { image, screenshotVersion, hasThemes }: Project,
+    attributes: string
+): string {
+    const img = (source: string): string =>
+        `<img ${source} ${attributes} width="400" height="213" loading="lazy" decoding="async" />`;
+    if (screenshotVersion === undefined) return img(`src="${image}"`);
+
+    const screenshot = (name: string, className: string): string => {
+        const file = (width: number): string => `${name}-${width.toString()}.webp?v=${screenshotVersion.toString()}`;
+        const srcset = SCREENSHOT_WIDTHS.map(width => `${file(width)} ${width.toString()}w`).join(', ');
+        return img(`class="${className}" src="${file(800)}" srcset="${srcset}" sizes="${SCREENSHOT_SIZES}"`);
+    };
+
+    // A lazy image that is not displayed is not downloaded, so only the shown theme costs anything
+    return hasThemes
+        ? screenshot(`${image}-light`, 'is-screenshot for-light') + screenshot(`${image}-dark`, 'is-screenshot for-dark')
+        : screenshot(image, 'is-screenshot');
+}
+
 function renderProject(project: Project): string {
-    const { category, name, title, badge, url, tooltip, linkLabel, image, alt, description, links } = project;
+    const { category, name, title, badge, url, tooltip, linkLabel, alt, description, links } = project;
     const href = (value: string): string => `href="${escapeHTML(value)}" target="_blank" rel="noopener noreferrer"`;
     const translated = (attribute: string, value: { en: string; sv: string }): string =>
         `${attribute}="${escapeHTML(value.en)}" data-sv-${attribute}="${escapeHTML(value.sv)}"`;
@@ -106,7 +131,7 @@ function renderProject(project: Project): string {
                 <span>${text(badge)}</span>
             </div>
             <a ${href(url)} class="app-img-link" ${tooltip ? translated('title', tooltip) : ''} ${translated('aria-label', linkLabel)}>
-                <img src="${image}" ${translated('alt', alt)} width="400" height="160" loading="lazy" decoding="async" />
+                ${renderImages(project, translated('alt', alt))}
             </a>
         </div>
         <div class="app-content">

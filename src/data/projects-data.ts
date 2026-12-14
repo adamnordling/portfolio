@@ -24,6 +24,10 @@ export interface Project {
     tooltip?: Translated;
     linkLabel: Translated;
     image: string;
+    /** `image` is then a path without `-<width>.webp?v=<version>`, exported at 400, 800 and 1200px wide. */
+    screenshotVersion?: number;
+    /** The screenshot comes in two files: `<image>-light-<width>` and `<image>-dark-<width>`. */
+    hasThemes?: boolean;
     alt: Translated;
     /** Trusted HTML. */
     description: { en: Description; sv: Description };
@@ -45,7 +49,8 @@ export const PROJECTS: Project[] = [
         url: 'https://everything.adamnordling.se/',
         tooltip: { en: 'Open Everything Developer & Utility Suite (opens in new tab)', sv: 'Öppna Everything (öppnas i ny flik)' },
         linkLabel: { en: 'Open Everything Developer & Utility Suite (opens in new tab)', sv: 'Öppna Everything (öppnas i ny flik)' },
-        image: './assets/svg/everything.svg?v=3',
+        image: './assets/projects/everything',
+        screenshotVersion: 1,
         alt: { en: 'Everything Developer Suite & Dashboard', sv: 'Översikt över Everything utvecklarsvit' },
         description: {
             en: {
@@ -72,8 +77,13 @@ export const PROJECTS: Project[] = [
         url: 'https://github.com/adamnordling/master-thesis-trajectory-data-augmentation',
         tooltip: { en: 'Trajectory ML Augmentation GitHub Repository (opens in new tab)', sv: 'Trajektorieaugmentering på GitHub (öppnas i ny flik)' },
         linkLabel: { en: 'Trajectory ML Augmentation GitHub Repository (opens in new tab)', sv: 'Trajektorieaugmentering på GitHub (öppnas i ny flik)' },
-        image: './assets/svg/trajectory.svg?v=3',
-        alt: { en: 'Trajectory ML Augmentation Vector Map', sv: 'Vektorkarta över trajektorieaugmentering' },
+        image: './assets/projects/thesis-portfolio-cover',
+        screenshotVersion: 1,
+        hasThemes: true,
+        alt: {
+            en: 'Thesis summary with UMAP decision boundaries and a results table',
+            sv: 'Sammanfattning av examensarbetet med UMAP-beslutsgränser och resultattabell'
+        },
         description: {
             en: {
                 full: 'Master\'s thesis research (<em>"A Systematic Approach for Selecting Trajectories for Data Augmentation"</em>) exploring when and how to augment spatio-temporal trajectories. Replaces naive random sampling with active selection strategies (Outlierness, Uncertainty, Diversity), backed by Optuna optimization, 72-D kinematic feature extraction, and UMAP topological manifold analysis.',
@@ -98,8 +108,12 @@ export const PROJECTS: Project[] = [
         badge: { en: 'Live Web App', sv: 'Live applikation' },
         url: 'https://opennutrition.adamnordling.se/',
         linkLabel: { en: 'Open Nutrition live web application (opens in new tab)', sv: 'Öppna webbappen Open Nutrition (öppnas i ny flik)' },
-        image: './assets/svg/nutrition.svg?v=3',
-        alt: { en: 'Open Nutrition Bioavailability Analytics Graph', sv: 'Graf över näringsupptag i Open Nutrition' },
+        image: './assets/projects/opennutrition',
+        screenshotVersion: 1,
+        alt: {
+            en: 'Open Nutrition food tracker with a nutrient breakdown',
+            sv: 'Open Nutritions matdagbok med näringsöversikt'
+        },
         description: {
             en: {
                 full: 'A free, open source nutrition tracker built to show the full picture. Tracks every nutrient and antinutrient beyond basic calories, featuring biological absorption rates, deep food profiles, and actionable preparation tips.',

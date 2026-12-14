@@ -6,6 +6,8 @@ interface CachedRect {
     width: number;
     height: number;
     isRightPanel: boolean;
+    /** Stays put while the panels scroll. */
+    isFixed: boolean;
     isCircle?: boolean;
 }
 
@@ -151,13 +153,13 @@ export function initCanvasBackground(): void {
             return;
         }
 
-        const rightPanelEl = document.querySelector<HTMLElement>('.right-panel');
+        const rightPanelEl = document.querySelector<HTMLElement>('#projects-view');
         const leftPanelEl = document.querySelector<HTMLElement>('.left-panel');
         const isDesktop = leftPanelEl !== null;
 
         /** The scroll offset to add so a measured box survives later scrolling. */
         const scrollContext = (el: Element): { inRightPanel: boolean; scrollY: number } => {
-            const inRightPanel = isDesktop && !!el.closest('.right-panel');
+            const inRightPanel = isDesktop && !!el.closest('#projects-view');
             if (inRightPanel) return { inRightPanel, scrollY: rightPanelEl?.scrollTop ?? 0 };
             const inLeftPanel = !!leftPanelEl && !!el.closest('.left-panel');
             return { inRightPanel, scrollY: inLeftPanel ? leftPanelEl.scrollTop : window.scrollY };
@@ -172,12 +174,14 @@ export function initCanvasBackground(): void {
         const add = (box: DOMRect, el: Element, isCircle: boolean): void => {
             if (box.width <= 0 || box.height <= 0 || isClipped(el, box)) return;
             const { inRightPanel, scrollY } = scrollContext(el);
+            const isFixed = isDesktop && !inRightPanel && !!el.closest('.right-panel');
             cachedExclusionRects.push({
                 pageLeft: box.left,
                 pageTop: box.top + scrollY,
                 width: box.width,
                 height: box.height,
                 isRightPanel: inRightPanel,
+                isFixed,
                 isCircle
             });
         };
@@ -198,7 +202,7 @@ export function initCanvasBackground(): void {
     }
 
     function updateViewportExclusionsMath(): void {
-        const rightPanelEl = document.querySelector<HTMLElement>('.right-panel');
+        const rightPanelEl = document.querySelector<HTMLElement>('#projects-view');
         const leftPanelEl = document.querySelector<HTMLElement>('.left-panel');
         const isDesktop = window.innerWidth > 1250 && leftPanelEl !== null;
 
@@ -206,12 +210,19 @@ export function initCanvasBackground(): void {
         const leftScrollY = isDesktop ? leftPanelEl.scrollTop : 0;
         const rightScrollY = isDesktop && rightPanelEl ? rightPanelEl.scrollTop : 0;
 
+        // Cards scrolled up behind the header must not clear dots there
+        const rightTop = isDesktop && rightPanelEl ? rightPanelEl.getBoundingClientRect().top : 0;
+
         activeViewportExclusions = [];
         for (const item of cachedExclusionRects) {
-            const scrollOffset = isDesktop ? (item.isRightPanel ? rightScrollY : leftScrollY) : windowScrollY;
+            const panelScrollY = item.isRightPanel ? rightScrollY : leftScrollY;
+            const scrollOffset = isDesktop && !item.isFixed ? panelScrollY : windowScrollY;
 
             const top = item.pageTop - scrollOffset;
             const bottom = top + item.height;
+
+            // Nor text that has faded out just below it
+            if (item.isRightPanel && bottom < rightTop + Math.min(rightScrollY, 40)) continue;
 
             if (bottom >= -15 && top <= height + 15) {
                 const left = item.pageLeft;
@@ -327,8 +338,9 @@ export function initCanvasBackground(): void {
         if (leftPanel && rightPanel && window.innerWidth > 1250) {
             const lpRect = leftPanel.getBoundingClientRect();
             const rpRect = rightPanel.getBoundingClientRect();
-            leftPanelRight = lpRect.right;
-            rightPanelLeft = rpRect.left;
+            // Both reach into the gap to hold their scrollbars, which the dots ignore
+            leftPanelRight = lpRect.right + parseFloat(getComputedStyle(leftPanel).marginRight);
+            rightPanelLeft = rpRect.left - parseFloat(getComputedStyle(rightPanel).marginLeft);
             hasCenterGutter = rightPanelLeft - leftPanelRight > 30;
         } else {
             hasCenterGutter = false;
@@ -422,7 +434,7 @@ export function initCanvasBackground(): void {
     const leftPanel = document.querySelector<HTMLElement>('.left-panel');
     if (leftPanel) on(leftPanel, 'scroll', handleSmoothScroll, { passive: true });
 
-    const rightPanel = document.querySelector<HTMLElement>('.right-panel');
+    const rightPanel = document.querySelector<HTMLElement>('#projects-view');
     if (rightPanel) on(rightPanel, 'scroll', handleSmoothScroll, { passive: true });
 
     // Re-measure when content moves: drawers, popups, filtering, language, font, loaded activity
@@ -436,7 +448,12 @@ export function initCanvasBackground(): void {
         }, 150);
     }
 
-    new MutationObserver(scheduleMeasure).observe(contentContainer, {
+    new MutationObserver(records => {
+        // The fade writes a style on every panel scroll, which moves nothing that needs measuring again
+        const isFade = ({ attributeName, target }: MutationRecord): boolean =>
+            attributeName === 'style' && (target as Element).matches('.left-panel, #projects-view');
+        if (!records.every(isFade)) scheduleMeasure();
+    }).observe(contentContainer, {
         subtree: true,
         childList: true,
         attributeFilter: ['class', 'style', 'hidden']

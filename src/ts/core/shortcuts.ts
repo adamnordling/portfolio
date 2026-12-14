@@ -65,7 +65,7 @@ function handleProjectHotkey(e: KeyboardEvent, key: string): void {
 /** Skip link and "Top" links: scrolls the window and, on desktop, both panels. */
 function initBackToTop(): void {
     const mainContent = qs('#main-content');
-    const panels = qsa('.left-panel, .right-panel');
+    const panels = qsa('.left-panel, #projects-view');
 
     qsa('a[href="#main-content"], a[href="#top"], .return-to-top').forEach(link => {
         on(link, 'click', (e: MouseEvent) => {

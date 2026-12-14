@@ -5,34 +5,58 @@ export function initPanels(): void {
     initZoneScrolling();
 }
 
-/** Toggles the top-edge gradient mask once a panel has scrolled down. */
+/** Tells the top-edge fade how far each panel has scrolled. */
 function initTopEdgeMask(): void {
-    document.querySelectorAll<HTMLElement>('.left-panel, .right-panel').forEach(panel => {
+    document.querySelectorAll<HTMLElement>('.left-panel, #projects-view').forEach(panel => {
         panel.addEventListener(
             'scroll',
             () => {
-                panel.classList.toggle('is-scrolled-top', panel.scrollTop > 8);
+                panel.style.setProperty('--scrolled', `${String(panel.scrollTop)}px`);
             },
             { passive: true }
         );
     });
 }
 
-/** Wheel events over the margins scroll the nearest panel. */
+/**
+ * The wheel over the margins scrolls the nearest panel. A panel's scrollbar shows only
+ * while the pointer is between its side of the frame and the middle line.
+ */
 function initZoneScrolling(): void {
     const leftPanel = document.querySelector<HTMLElement>('.left-panel');
     const rightPanel = document.querySelector<HTMLElement>('.right-panel');
     const divider = document.querySelector<HTMLElement>('.panel-divider');
-    if (!leftPanel || !rightPanel) return;
+    const projects = document.querySelector<HTMLElement>('#projects-view');
+    if (!leftPanel || !rightPanel || !projects) return;
 
     let cachedDividerX = 0;
+    let frameLeft = 0;
+    let frameRight = 0;
     const updateDividerX = (): void => {
         cachedDividerX = divider
             ? divider.getBoundingClientRect().left + divider.offsetWidth / 2
             : window.innerWidth / 2;
+        frameLeft = leftPanel.getBoundingClientRect().left;
+        frameRight = rightPanel.getBoundingClientRect().right;
     };
     updateDividerX();
     window.addEventListener('resize', updateDividerX, { passive: true });
+
+    const aim = (panel: HTMLElement | null): void => {
+        leftPanel.classList.toggle('is-aimed', panel === leftPanel);
+        projects.classList.toggle('is-aimed', panel === projects);
+    };
+    window.addEventListener(
+        'pointermove',
+        (e: PointerEvent) => {
+            const inFrame = e.clientX >= frameLeft && e.clientX <= frameRight;
+            aim(inFrame ? (e.clientX < cachedDividerX ? leftPanel : projects) : null);
+        },
+        { passive: true }
+    );
+    document.documentElement.addEventListener('pointerleave', () => {
+        aim(null);
+    });
 
     window.addEventListener(
         'wheel',
@@ -47,11 +71,11 @@ function initZoneScrolling(): void {
 
             const target = e.target as HTMLElement | null;
             const isInsideLeft = !!target?.closest('.left-panel');
-            const isInsideRight = !!target?.closest('.right-panel');
+            const isInsideRight = !!target?.closest('#projects-view');
 
             // 3. Only forward wheel events if cursor is outside both panels (gutter / margins)
             if (!isInsideLeft && !isInsideRight) {
-                const targetPanel = e.clientX < cachedDividerX ? leftPanel : rightPanel;
+                const targetPanel = e.clientX < cachedDividerX ? leftPanel : projects;
                 targetPanel.scrollBy({ top: e.deltaY, behavior: 'auto' });
             }
         },

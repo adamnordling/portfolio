@@ -48,7 +48,7 @@ function isShown(el: HTMLElement): boolean {
 /** Tab and arrow-key order across the header and the two panels. */
 export function initKeyboardNav(): (e: KeyboardEvent, activeEl: HTMLElement | null) => void {
     const leftPanel = qs('.left-panel');
-    const rightPanel = qs('.right-panel');
+    const rightPanel = qs('#projects-view');
     let activeScrollTarget: HTMLElement | null = leftPanel;
 
     if (leftPanel) {

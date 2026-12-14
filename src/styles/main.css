@@ -36,8 +36,8 @@
         }
 
         .right-panel {
-            flex: 0 0 60%;
-            padding-left: 20px;
+            --panel-share: 60%;
+            --panel-pad-left: 20px;
         }
 
         .apps-grid {
@@ -54,8 +54,6 @@
             max-width: 1180px;
 
             padding: 0 16px;
-            height: calc(95vh - 24px);
-            margin: 5vh auto 24px auto;
         }
 
         .main-container {
@@ -76,7 +74,7 @@
         }
 
         .right-panel {
-            flex: 0 0 57%;
+            --panel-share: 57%;
             --panel-pad: 8px;
         }
 

@@ -3,101 +3,154 @@
        8. RESPONSIVE BREAKPOINTS (Desktop vs Mobile)
        ========================================================================== */
     @media (min-width: 1251px) {
+        /* The panels run the full height of the window. Their padding keeps the resting position,
+           and scrolled content uses that space, fading out at the very edge */
         .portfolio-wrapper {
-            height: calc(95vh - 24px);
-            margin: 5vh auto 24px auto;
+            height: 100vh;
+            margin: 0 auto;
+        }
+
+        .panel-divider {
+            margin: calc(5vh + 24px) 0 48px;
+        }
+
+        .left-panel,
+        #projects-view {
+            /* TOP FADE, pick one:  48px = subtle  |  80px = medium  |  120px = strong */
+            --top-fade: 120px;
+            /* Grows with the first pixels scrolled, so it never pops in. Set in panels.ts */
+            --mask: linear-gradient(
+                to bottom,
+                transparent 0,
+                black min(var(--scrolled, 0px), var(--top-fade)),
+                black calc(100% - 32px),
+                transparent 100%
+            );
+
+            padding-bottom: calc(28px + 24px);
+            /* Keeps keyboard focus clear of the fades */
+            scroll-padding-block: var(--top-fade) 48px;
+            mask-image: var(--mask);
+            -webkit-mask-image: var(--mask);
         }
 
         .left-panel,
         .right-panel {
-            padding-bottom: 28px;
-            mask-image: linear-gradient(to bottom, black calc(100% - 24px), transparent 100%);
-            -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 24px), transparent 100%);
-            transition:
-                mask-image 0.2s ease,
-                -webkit-mask-image 0.2s ease;
+            padding-top: 5vh;
         }
 
-        .left-panel.is-scrolled-top,
-        .right-panel.is-scrolled-top {
-            mask-image: linear-gradient(
-                to bottom,
-                transparent 0%,
-                black 24px,
-                black calc(100% - 24px),
-                transparent 100%
-            );
-            -webkit-mask-image: linear-gradient(
-                to bottom,
-                transparent 0%,
-                black 24px,
-                black calc(100% - 24px),
-                transparent 100%
-            );
+        /* The heading, search and categories stay put. Only the projects below them scroll */
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            overflow: visible;
+        }
+
+        /* Above the cards, so the category menu opens over them */
+        .right-header {
+            position: relative;
+            z-index: 10;
+            padding-bottom: 0;
+        }
+
+        #projects-view {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            padding-top: 20px;
         }
     }
 
-    /* Panel scrollbars: a short pill, only shown while the pointer is over a panel that can scroll */
+    /* Panel scrollbars: a short pill, only shown while the pointer is on that panel's side of the page */
     @media (min-width: 1251px) {
-        /* The left panel reaches over the gap, so its bar sits by the divider and its content stays put */
-        .left-panel {
-            --reach: calc(var(--panel-gap, 70px) - 6px);
+        /* Scrolling up and down would otherwise let them slide sideways too */
+        .left-panel,
+        #projects-view {
+            overflow-x: hidden;
+        }
 
+        /* Both panels reach over the gap, so their bars sit either side of the middle line and content stays put */
+        .left-panel,
+        .right-panel {
+            --reach: calc(var(--panel-gap, 70px) - 6px);
+        }
+
+        .left-panel {
             flex-basis: calc(var(--panel-share, 42%) + var(--reach));
             margin-right: calc(-1 * var(--reach));
             padding-right: calc(var(--panel-pad, 25px) + var(--reach) - 10px);
         }
 
-        /* The bar takes 10px, taken back from the padding */
         .right-panel {
-            padding-right: max(0px, var(--panel-pad, 12px) - 10px);
+            flex-basis: calc(var(--panel-share, 58%) + var(--reach));
+            margin-left: calc(-1 * var(--reach));
+            padding-left: calc(var(--panel-pad-left, 0px) + var(--reach));
+        }
+
+        /* Right to left only to move its scrollbar to the left edge; the content reads as usual */
+        #projects-view {
+            --edge: calc(var(--panel-pad-left, 0px) + var(--panel-gap, 70px) - 6px);
+
+            direction: rtl;
+            margin-left: calc(-1 * var(--edge));
+            padding-left: calc(var(--edge) - 10px);
+        }
+
+        #projects-view > * {
+            direction: ltr;
         }
 
         .left-panel::-webkit-scrollbar,
-        .right-panel::-webkit-scrollbar {
+        #projects-view::-webkit-scrollbar {
             width: 10px;
         }
 
         .left-panel::-webkit-scrollbar-track,
-        .right-panel::-webkit-scrollbar-track {
+        #projects-view::-webkit-scrollbar-track {
             background: transparent;
             margin: 28vh 0;
         }
 
+        /* This one starts below the header, so less margin keeps the two bars level */
+        #projects-view::-webkit-scrollbar-track {
+            margin-top: 14vh;
+        }
+
         .left-panel::-webkit-scrollbar-thumb,
-        .right-panel::-webkit-scrollbar-thumb {
+        #projects-view::-webkit-scrollbar-thumb {
             background-color: transparent;
             background-clip: content-box;
             border: 3px solid transparent;
             border-radius: 999px;
         }
 
-        .left-panel:hover::-webkit-scrollbar-thumb,
-        .right-panel:hover::-webkit-scrollbar-thumb {
+        .left-panel.is-aimed::-webkit-scrollbar-thumb,
+        #projects-view.is-aimed::-webkit-scrollbar-thumb {
             background-color: var(--border-color);
         }
 
         .left-panel::-webkit-scrollbar-thumb:hover,
-        .right-panel::-webkit-scrollbar-thumb:hover {
+        #projects-view::-webkit-scrollbar-thumb:hover {
             background-color: var(--text-muted);
         }
 
         /* Firefox. Chromium would drop the pill above if it saw these properties */
         @supports not selector(::-webkit-scrollbar) {
             .left-panel,
-            .right-panel {
+            #projects-view {
                 scrollbar-width: thin;
                 scrollbar-color: transparent transparent;
             }
 
-            .left-panel:hover,
-            .right-panel:hover {
+            .left-panel.is-aimed,
+            #projects-view.is-aimed {
                 scrollbar-color: var(--border-color) transparent;
             }
         }
     }
 
-    /* At these widths the right panel would run off the window and take its scrollbar with it */
+    /* At these widths the right panel would run off the window */
     @media (min-width: 1251px) and (max-width: 1365px), (min-width: 1451px) and (max-width: 1569px) {
         .right-panel {
             flex-shrink: 1;

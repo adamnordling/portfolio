@@ -44,7 +44,7 @@
     }
 
     .right-panel {
-        flex: 0 0 58%;
+        flex: 0 0 var(--panel-share, 58%);
         max-height: 100%;
         overflow-y: auto;
         padding-right: var(--panel-pad, 12px);

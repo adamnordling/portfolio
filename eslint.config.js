@@ -42,12 +42,14 @@ export default defineConfig(
                 {
                     allowProperties: [
                         'backdrop-filter',
+                        'content-visibility',
                         'overscroll-behavior',
                         'scrollbar-color',
                         'scrollbar-gutter',
                         'scrollbar-width',
                         'user-select'
                     ],
+                    allowPropertyValues: { 'text-wrap': ['balance', 'pretty'] },
                     allowSelectors: ['selection']
                 }
             ],

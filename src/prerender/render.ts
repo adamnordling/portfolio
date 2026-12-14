@@ -88,7 +88,10 @@ const ICON = {
     check: '<polyline points="20 6 9 17 4 12"/>'
 };
 
-function icon(paths: string, { className = 'dock-svg-icon', stroke = 'currentColor', width = 2.2, size = 12 } = {}): string {
+function icon(
+    paths: string,
+    { className = 'dock-svg-icon', stroke = 'currentColor', width = 2.2, size = 12 } = {}
+): string {
     return `<svg class="${className}" width="${size.toString()}" height="${size.toString()}" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="${width.toString()}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 }
 
@@ -122,7 +125,8 @@ const DESKTOP_PILLS: Pill[] = [
     {
         metric: 'cls',
         className: 'telemetry-pill live-vitals-pill m-pill',
-        content: '<span class="vitals-metric">CLS: <span class="telemetry-live-val telemetry-live-cls">0.000</span></span>'
+        content:
+            '<span class="vitals-metric">CLS: <span class="telemetry-live-val telemetry-live-cls">0.000</span></span>'
     },
     ...STACK.map(item => ({
         metric: item.metric,
@@ -167,9 +171,15 @@ const COMPLIANCE_LINKS = [
         hash: '#gdpr',
         label: { en: 'GDPR Compliant', sv: 'Följer GDPR' },
         icon: icon(ICON.check, { stroke: '#10b981', width: 2.5, size: 11 }),
-        attributes: ' title="Zero cookies, Article 13 disclosures verified" data-sv-title="Inga kakor, information enligt artikel 13"'
+        attributes:
+            ' title="Zero cookies, Article 13 disclosures verified" data-sv-title="Inga kakor, information enligt artikel 13"'
     },
-    { hash: '', label: { en: 'Privacy Policy', sv: 'Integritetspolicy' }, icon: icon(ICON.shield), extra: ' privacy-pill' },
+    {
+        hash: '',
+        label: { en: 'Privacy Policy', sv: 'Integritetspolicy' },
+        icon: icon(ICON.shield),
+        extra: ' privacy-pill'
+    },
     { hash: '#terms', label: { en: 'Terms of Service', sv: 'Användarvillkor' } },
     { hash: '#cookies', label: { en: 'Cookie Policy', sv: 'Kakpolicy' } },
     { hash: '#accessibility', label: { en: 'Accessibility', sv: 'Tillgänglighet' } },

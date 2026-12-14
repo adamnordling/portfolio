@@ -32,8 +32,8 @@ export function initProjectFilter(): void {
 
         cards.forEach(card => {
             const category = card.getAttribute('data-category') ?? '';
-            const title = card.querySelector('h3')?.textContent?.toLowerCase() ?? '';
-            const desc = card.querySelector('p')?.textContent?.toLowerCase() ?? '';
+            const title = card.querySelector('h3')?.textContent.toLowerCase() ?? '';
+            const desc = card.querySelector('p')?.textContent.toLowerCase() ?? '';
             const matchesCategory = activeFilter === 'all' || category === activeFilter;
             const matchesQuery = query === '' || title.includes(query) || desc.includes(query);
 

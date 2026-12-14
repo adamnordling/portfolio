@@ -10,7 +10,6 @@ import { initModal } from './features/modal';
 import { initPanels } from './features/panels';
 import { initProfileMenu } from './features/profile-menu';
 import { initSkills } from './features/skills';
-import { initTelemetry } from './features/telemetry';
 import { initCardTilt } from './features/tilt';
 import { loadGitHubActivity } from './services/github';
 
@@ -43,7 +42,6 @@ document.addEventListener('DOMContentLoaded', () => {
         initCardTilt();
         initClipboard();
         initShortcuts();
-        initTelemetry();
     });
 
     initLazyGitHubActivity();

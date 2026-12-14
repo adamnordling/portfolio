@@ -1,10 +1,128 @@
 @layer components {
-    /* Phones and tablets: a quiet, static close to the page. Desktop uses the metacard */
+    /* Desktop: the metacard closes the left panel. Phones and tablets: .mobile-footer closes the page */
+    .desktop-metacard {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 36px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border-color);
+        font-family: var(--font-mono), monospace;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+    }
+
+    .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        column-gap: 18px;
+    }
+
+    /* Extra specificity: the left panel underlines its links */
+    .desktop-metacard .footer-links a,
+    .mobile-footer .footer-links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 28px;
+        color: var(--text-muted);
+        text-decoration: none;
+    }
+
+    .desktop-metacard .footer-links a:hover,
+    .mobile-footer .footer-links a:hover {
+        color: var(--accent);
+    }
+
+    .desktop-metacard .return-to-top,
+    .mobile-footer .return-to-top {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 30px;
+        padding: 0 12px;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        color: var(--text-secondary);
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .desktop-metacard .return-to-top:hover,
+    .mobile-footer .return-to-top:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+    }
+
+    .meta-row-bottom {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .meta-hotkeys-centered {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 10px 0;
+        border-block: 1px dashed var(--border-color);
+    }
+
+    .hotkey-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: max(0.7rem, var(--fs-min, 0px));
+    }
+
+    .hotkey-pill kbd {
+        padding: 0 4px;
+        border: 1px solid var(--border-color);
+        border-radius: 3px;
+        background: var(--card-bg);
+        color: var(--text-primary);
+        font-weight: 700;
+    }
+
+    .hotkey-toggle {
+        min-height: 24px;
+        padding: 0 6px;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        background: transparent;
+        color: inherit;
+        font-family: inherit;
+        cursor: pointer;
+    }
+
+    .hotkey-toggle:hover {
+        border-color: var(--accent);
+        color: var(--text-primary);
+    }
+
+    .hotkey-state {
+        color: var(--text-primary);
+        font-weight: 700;
+    }
+
+    /* The key legend dims while the shortcuts are off */
+    .meta-hotkeys-centered:has(.hotkey-toggle[aria-pressed='false']) span.hotkey-pill {
+        opacity: 0.5;
+    }
+
     .mobile-footer {
         display: none;
     }
 
     @media (max-width: 1250px) {
+        .desktop-metacard {
+            display: none;
+        }
+
         .mobile-footer {
             display: flex;
             flex-direction: column;
@@ -18,37 +136,13 @@
             color: var(--text-muted);
         }
 
-        .mobile-footer a {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            min-height: 32px;
-            color: var(--text-muted);
-            text-decoration: none;
-        }
-
-        .mobile-footer a:hover {
-            color: var(--accent);
-        }
-
         .mobile-footer .return-to-top {
             min-height: 38px;
             padding: 0 16px;
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            color: var(--text-secondary);
-            font-weight: 600;
         }
 
-        .mobile-footer .return-to-top:hover {
-            border-color: var(--accent);
-        }
-
-        .mobile-footer-links {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            column-gap: 18px;
+        .mobile-footer .footer-links a {
+            min-height: 32px;
         }
     }
 }

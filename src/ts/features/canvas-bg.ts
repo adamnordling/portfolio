@@ -92,8 +92,7 @@ export function initCanvasBackground(): void {
         '.app-content p',
         '.activity-title',
         '.activity-desc',
-        '.activity-time',
-        '.m-inspector-desc'
+        '.activity-time'
     ];
 
     const visualSelectors = [
@@ -108,7 +107,6 @@ export function initCanvasBackground(): void {
         '.app-status-badge',
         '.btn-primary',
         '.btn-secondary',
-        '.m-pill',
         '.stat-pill',
         '.activity-item'
     ];

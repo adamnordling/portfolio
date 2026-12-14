@@ -597,74 +597,11 @@
                     </section>
 
                     <!-- DESKTOP STUDIO METACARD -->
-                    <aside
-                        class="desktop-metacard"
-                        aria-label="System telemetry"
-                        data-sv-aria-label="Systeminformation"
-                    >
-                        <!-- Top Header Line -->
-                        <div class="meta-row-top">
-                            <div class="meta-status">
-                                <span class="dock-pulse-dot"></span>
-                                <span class="meta-status-label">CLOUDFLARE EDGE</span>
-                            </div>
+                    <aside class="desktop-metacard" aria-label="Site footer" data-sv-aria-label="Sidfot">
+                        <nav class="footer-links" aria-label="Legal" data-sv-aria-label="Juridiskt">
+                            <!-- build:legal-links -->
+                        </nav>
 
-                            <!-- Byt klass & aria-label för att kringgå uBlock/Brave Annoyance-filter -->
-                            <a href="#top" class="return-to-top">
-                                <svg
-                                    class="back-to-top-icon"
-                                    width="11"
-                                    height="11"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="2.5"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
-                                >
-                                    <line x1="12" y1="19" x2="12" y2="5"></line>
-                                    <polyline points="5 12 12 5 19 12"></polyline>
-                                </svg>
-                                <span lang="en">Back to top</span>
-                                <span lang="sv">Till toppen</span>
-                            </a>
-
-                            <span class="meta-copyright">© <span class="footer-year">2026</span> Adam Nordling</span>
-                        </div>
-
-                        <!-- Telemetri-inspektör för Desktop -->
-                        <div class="desktop-inspector-card" id="d-inspector-card" aria-live="polite">
-                            <div class="m-inspector-header">
-                                <span class="m-inspector-title" id="d-inspector-title">TELEMETRY</span>
-                                <button
-                                    type="button"
-                                    class="m-inspector-close"
-                                    id="d-inspector-close"
-                                    aria-label="Close inspector"
-                                    data-sv-aria-label="Stäng förklaringen"
-                                >
-                                    ✕
-                                </button>
-                            </div>
-                            <p class="m-inspector-desc" id="d-inspector-desc">Select a metric to inspect.</p>
-                        </div>
-
-                        <!-- RAD 1: Prestanda & Tech Stack (Med matchande SVG & färger) -->
-                        <div class="meta-marquee-viewport" id="desktop-telemetry-viewport">
-                            <div class="meta-marquee-track telemetry-track" id="d-telemetry-track">
-                                <!-- build:desktop-telemetry -->
-                            </div>
-                        </div>
-
-                        <!-- DESKTOP METACARD RAD 2: Compliance & Legal Links -->
-                        <div class="meta-marquee-viewport compliance-viewport">
-                            <div class="meta-marquee-track compliance-track">
-                                <!-- build:compliance -->
-                            </div>
-                        </div>
-
-                        <!-- Centered Hotkey Strip -->
                         <div
                             class="meta-hotkeys-centered"
                             role="group"
@@ -705,6 +642,29 @@
                                 <span lang="sv">Kortkommandon</span>
                                 <span class="hotkey-state" aria-hidden="true">ON</span>
                             </button>
+                        </div>
+
+                        <div class="meta-row-bottom">
+                            <span>© <span class="footer-year">2026</span> Adam Nordling</span>
+                            <a href="#top" class="return-to-top">
+                                <svg
+                                    class="back-to-top-icon"
+                                    width="11"
+                                    height="11"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2.5"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <line x1="12" y1="19" x2="12" y2="5"></line>
+                                    <polyline points="5 12 12 5 19 12"></polyline>
+                                </svg>
+                                <span lang="en">Back to top</span>
+                                <span lang="sv">Till toppen</span>
+                            </a>
                         </div>
                     </aside>
                 </section>
@@ -1158,11 +1118,8 @@
                 <span lang="en">Back to top</span>
                 <span lang="sv">Till toppen</span>
             </a>
-            <nav class="mobile-footer-links" aria-label="Legal" data-sv-aria-label="Juridiskt">
-                <a href="./privacy.html"><span lang="en">Privacy</span><span lang="sv">Integritet</span></a>
-                <a href="./privacy.html#terms"><span lang="en">Terms</span><span lang="sv">Villkor</span></a>
-                <a href="./privacy.html#cookies"><span lang="en">Cookies</span><span lang="sv">Kakor</span></a>
-                <a href="./privacy.html#accessibility"><span lang="en">Accessibility</span><span lang="sv">Tillgänglighet</span></a>
+            <nav class="footer-links" aria-label="Legal" data-sv-aria-label="Juridiskt">
+                <!-- build:legal-links -->
             </nav>
             <p>© <span class="footer-year">2026</span> Adam Nordling</p>
         </footer>

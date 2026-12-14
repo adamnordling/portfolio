@@ -35,11 +35,113 @@ interface GitHubSearchCommitResponse {
     total_count?: number;
 }
 
+interface Activity {
+    /** The newest commits, as listed. */
+    commits: CommitItem[];
+    /** Dates of every fetched commit, so "today" is counted when shown rather than when saved. */
+    dates: string[];
+    totalCommits: number;
+    totalRepos: number;
+    /** Which repos were last pushed when. Unchanged means there are no new commits. */
+    signature: string;
+    checkedAt: number;
+    fullAt: number;
+}
+
 const GITHUB_USERNAME = 'adamnordling';
-const CACHE_COMMITS_KEY = `gh_commits_${GITHUB_USERNAME}`;
-const CACHE_STATS_KEY = `gh_stats_${GITHUB_USERNAME}`;
-const CACHE_TIME_KEY = `gh_time_${GITHUB_USERNAME}`;
-const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes cache to avoid GitHub IP rate-limits
+const API = 'https://api.github.com';
+const CACHE_KEY = `gh_activity_${GITHUB_USERNAME}`;
+/** How often to ask whether anything was pushed (one request). */
+const CHECK_INTERVAL_MS = 10 * 60 * 1000;
+/** Refetch everything this often anyway: totals lag behind pushes, and deletions are not pushes. */
+const FULL_REFRESH_MS = 60 * 60 * 1000;
+
+let renderedHtml = '';
+
+function readCache(): Activity | null {
+    try {
+        // Keys from the earlier cache format would otherwise linger in the browser
+        for (const key of ['commits', 'stats', 'time']) localStorage.removeItem(`gh_${key}_${GITHUB_USERNAME}`);
+
+        const cached = JSON.parse(localStorage.getItem(CACHE_KEY) ?? 'null') as Partial<Activity> | null;
+        return Array.isArray(cached?.commits) && Array.isArray(cached.dates) ? (cached as Activity) : null;
+    } catch {
+        return null;
+    }
+}
+
+function writeCache(activity: Activity): void {
+    try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify(activity));
+    } catch {
+        // Full or blocked storage only costs the next visit a refetch
+    }
+}
+
+async function request(path: string): Promise<Response> {
+    return fetch(`${API}${path}`, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' });
+}
+
+/** Resolves to `undefined` on any failure, for figures that can fall back to their last value. */
+async function requestOptional<T>(path: string): Promise<T | undefined> {
+    try {
+        const res = await request(path);
+        return res.ok ? ((await res.json()) as T) : undefined;
+    } catch {
+        return undefined;
+    }
+}
+
+async function fetchCommits({ owner, name }: GitHubRepoItem): Promise<CommitItem[]> {
+    const res = await request(`/repos/${owner.login}/${name}/commits?per_page=100`);
+    if (res.status === 409) return []; // Empty repository
+    if (!res.ok) throw new Error(`GitHub commits request failed (${res.status.toString()})`);
+
+    const commits = (await res.json()) as GitHubDirectCommit[];
+    return commits.map(c => ({
+        commit: { message: c.commit.message, author: { date: c.commit.author.date } },
+        repository: { name },
+        html_url: c.html_url,
+        sha: c.sha
+    }));
+}
+
+/** Makes one request when nothing has changed, and a handful when something has. */
+async function refresh(cached: Activity | null): Promise<Activity> {
+    const res = await request(`/users/${GITHUB_USERNAME}/repos?sort=pushed&direction=desc&per_page=10`);
+    if (!res.ok) throw new Error(`GitHub repository request failed (${res.status.toString()})`);
+
+    const repos = (await res.json()) as GitHubRepoItem[];
+    const signature = repos.map(repo => `${repo.name}@${repo.pushed_at}`).join('|');
+    const now = Date.now();
+
+    if (cached && cached.signature === signature && now - cached.fullAt < FULL_REFRESH_MS) {
+        return { ...cached, checkedAt: now };
+    }
+
+    // The three latest, plus any other pushed today so the count stays complete
+    const active = repos.filter((repo, index) => index < 3 || isToday(repo.pushed_at));
+    const [commitLists, user, search] = await Promise.all([
+        Promise.all(active.map(fetchCommits)),
+        requestOptional<GitHubUserResponse>(`/users/${GITHUB_USERNAME}`),
+        requestOptional<GitHubSearchCommitResponse>(`/search/commits?q=author:${GITHUB_USERNAME}&per_page=1`)
+    ]);
+
+    const commits = commitLists
+        .flat()
+        .sort((a, b) => Date.parse(b.commit.author.date) - Date.parse(a.commit.author.date));
+
+    return {
+        commits: commits.slice(0, 5),
+        dates: commits.map(c => c.commit.author.date),
+        totalCommits: search?.total_count ?? cached?.totalCommits ?? 0,
+        totalRepos: user?.public_repos ?? cached?.totalRepos ?? 0,
+        signature,
+        checkedAt: now,
+        // A missing figure makes the next check fetch everything again
+        fullAt: user && search ? now : 0
+    };
+}
 
 function isToday(dateString: string): boolean {
     const d = new Date(dateString);
@@ -73,10 +175,11 @@ function timeAgo(dateString: string): string {
     `;
 }
 
-function renderActivity(items: CommitItem[], stats: { today: number; totalCommits: number; totalRepos: number }): void {
+function renderActivity({ commits, dates, totalCommits, totalRepos }: Activity): void {
     const activityFeed = qs('#activity-feed');
     if (!activityFeed) return;
 
+    const stats = { today: dates.filter(isToday).length, totalCommits, totalRepos };
     const statsBarHtml = `
         <div class="activity-stats-bar">
             <div class="stat-pill ${stats.today > 0 ? 'highlight-today' : ''}" title="Commits pushed today" data-sv-title="Commits pushade idag">
@@ -113,18 +216,6 @@ function renderActivity(items: CommitItem[], stats: { today: number; totalCommit
         </div>
     `;
 
-    if (items.length === 0) {
-        activityFeed.innerHTML =
-            statsBarHtml +
-            `
-            <div class="activity-skeleton">
-                <span lang="en">No recent public commits found.</span>
-                <span lang="sv">Inga nyliga offentliga commits hittades.</span>
-            </div>
-        `;
-        return;
-    }
-
     const commitIconSvg = `
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4"></circle>
@@ -133,8 +224,7 @@ function renderActivity(items: CommitItem[], stats: { today: number; totalCommit
         </svg>
     `;
 
-    const commitsHtml = items
-        .slice(0, 5)
+    const commitsHtml = commits
         .map(item => {
             const rawMsg = item.commit.message || 'Code commit';
             const commitMessage = escapeHTML((rawMsg.split('\n')[0] ?? '').trim());
@@ -160,167 +250,44 @@ function renderActivity(items: CommitItem[], stats: { today: number; totalCommit
         })
         .join('');
 
-    activityFeed.innerHTML = statsBarHtml + commitsHtml;
+    const emptyHtml = `
+        <div class="activity-skeleton">
+            <span lang="en">No recent public commits found.</span>
+            <span lang="sv">Inga nyliga offentliga commits hittades.</span>
+        </div>
+    `;
+    const html = statsBarHtml + (commitsHtml || emptyHtml);
+
+    // Redrawing identical content would only cause a flicker
+    if (html === renderedHtml) return;
+    renderedHtml = html;
+    activityFeed.innerHTML = html;
     translateAttributes(document.documentElement.lang === 'sv' ? 'sv' : 'en', activityFeed);
 }
 
+/** Shows the saved activity at once, then updates it only if GitHub has something new. */
 export async function loadGitHubActivity(): Promise<void> {
-    const activityFeed = qs('#activity-feed');
-    let fallbackCommits: CommitItem[] = [];
-    let fallbackStats = { today: 0, totalCommits: 0, totalRepos: 0 };
-
-    const cachedCommits = localStorage.getItem(CACHE_COMMITS_KEY);
-    const cachedStats = localStorage.getItem(CACHE_STATS_KEY);
-    const cachedTime = localStorage.getItem(CACHE_TIME_KEY);
-
-    if (cachedCommits && cachedStats) {
-        try {
-            fallbackCommits = JSON.parse(cachedCommits) as CommitItem[];
-            fallbackStats = JSON.parse(cachedStats) as typeof fallbackStats;
-
-            if (fallbackCommits.length > 0) {
-                renderActivity(fallbackCommits, fallbackStats);
-                // If cache is fresh, exit early and prevent unneeded API hits
-                if (cachedTime && Date.now() - Number(cachedTime) < CACHE_TTL_MS) {
-                    return;
-                }
-            }
-        } catch {
-            localStorage.removeItem(CACHE_COMMITS_KEY);
-            localStorage.removeItem(CACHE_STATS_KEY);
-        }
+    const cached = readCache();
+    if (cached) {
+        renderActivity(cached);
+        if (Date.now() - cached.checkedAt < CHECK_INTERVAL_MS) return;
     }
 
     try {
-        const headers = { Accept: 'application/vnd.github.v3+json' };
-
-        const [reposRes, userRes, searchRes] = await Promise.allSettled([
-            fetch(
-                `https://api.github.com/users/${encodeURIComponent(GITHUB_USERNAME)}/repos?sort=pushed&direction=desc&per_page=5`,
-                {
-                    headers,
-                    cache: 'no-store'
-                }
-            ),
-            fetch(`https://api.github.com/users/${encodeURIComponent(GITHUB_USERNAME)}`, {
-                headers,
-                cache: 'no-store'
-            }),
-            fetch(`https://api.github.com/search/commits?q=author:${encodeURIComponent(GITHUB_USERNAME)}&per_page=1`, {
-                headers: { Accept: 'application/vnd.github.cloak-preview+json, application/vnd.github.v3+json' },
-                cache: 'no-store'
-            })
-        ]);
-
-        // If rate limited, keep showing cached or graceful fallback stats
-        if (reposRes.status === 'fulfilled' && reposRes.value.status === 403) {
-            console.warn('⚡ [GitHub API] Rate limit hit (403). Using preserved cache/fallbacks.');
-            if (fallbackCommits.length > 0) {
-                renderActivity(fallbackCommits, fallbackStats);
-            }
-            return;
-        }
-
-        // Handled below: show the cache, or the "unavailable" message
-        if (reposRes.status !== 'fulfilled' || !reposRes.value.ok) {
-            throw new Error('GitHub repository request failed');
-        }
-
-        const allCommits: CommitItem[] = [];
-
-        const reposData = (await reposRes.value.json()) as GitHubRepoItem[];
-
-        const commitPromises = reposData.slice(0, 3).map(async repo => {
-            try {
-                const commitsRes = await fetch(
-                    `https://api.github.com/repos/${repo.owner.login}/${repo.name}/commits?per_page=30`,
-                    { headers, cache: 'no-store' }
-                );
-                if (commitsRes.ok) {
-                    const directCommits = (await commitsRes.json()) as GitHubDirectCommit[];
-                    return directCommits.map(c => ({
-                        commit: {
-                            message: c.commit.message,
-                            author: { date: c.commit.author.date }
-                        },
-                        repository: { name: repo.name },
-                        html_url: c.html_url,
-                        sha: c.sha
-                    }));
-                }
-            } catch {
-                return [];
-            }
-            return [];
-        });
-
-        const settledCommits = await Promise.all(commitPromises);
-        for (const repoCommits of settledCommits) {
-            allCommits.push(...repoCommits);
-        }
-
-        if (allCommits.length === 0 && fallbackCommits.length > 0) {
-            renderActivity(fallbackCommits, fallbackStats);
-            return;
-        }
-
-        allCommits.sort((a, b) => new Date(b.commit.author.date).getTime() - new Date(a.commit.author.date).getTime());
-        const finalCommits = allCommits.slice(0, 5);
-        // Counted before the list is cut to 5
-        const commitsToday = allCommits.filter(c => isToday(c.commit.author.date)).length;
-
-        // Preserve previous total count if Search API hit the 10 req/min limit
-        let exactTotalCommits = fallbackStats.totalCommits;
-        if (searchRes.status === 'fulfilled' && searchRes.value.ok) {
-            try {
-                const searchData = (await searchRes.value.json()) as GitHubSearchCommitResponse;
-                if (typeof searchData.total_count === 'number' && searchData.total_count > 0) {
-                    exactTotalCommits = searchData.total_count;
-                }
-            } catch {
-                // Keep fallback
-            }
-        }
-
-        let totalPublicRepos = fallbackStats.totalRepos;
-        if (userRes.status === 'fulfilled' && userRes.value.ok) {
-            try {
-                const userData = (await userRes.value.json()) as GitHubUserResponse;
-                if (typeof userData.public_repos === 'number') {
-                    totalPublicRepos = userData.public_repos;
-                }
-            } catch {
-                // Keep fallback
-            }
-        }
-
-        const stats = {
-            today: commitsToday,
-            totalCommits: exactTotalCommits,
-            totalRepos: totalPublicRepos
-        };
-
-        if (finalCommits.length > 0) {
-            localStorage.setItem(CACHE_COMMITS_KEY, JSON.stringify(finalCommits));
-            localStorage.setItem(CACHE_STATS_KEY, JSON.stringify(stats));
-            localStorage.setItem(CACHE_TIME_KEY, Date.now().toString());
-        }
-        renderActivity(finalCommits, stats);
-        return;
+        const activity = await refresh(cached);
+        writeCache(activity);
+        renderActivity(activity);
     } catch (err: unknown) {
-        console.error('GitHub API Fetch Error:', err);
-        if (fallbackCommits.length > 0) {
-            renderActivity(fallbackCommits, fallbackStats);
-            return;
+        // Offline or rate limited: the saved copy stays on screen
+        console.warn('⚡ [GitHub API]', err);
+        const activityFeed = qs('#activity-feed');
+        if (!cached && activityFeed) {
+            activityFeed.innerHTML = `
+                <div class="activity-skeleton">
+                    <span lang="en">GitHub activity temporarily unavailable.</span>
+                    <span lang="sv">GitHub-aktivitet tillfälligt otillgänglig.</span>
+                </div>
+            `;
         }
-    }
-
-    if (activityFeed && fallbackCommits.length === 0) {
-        activityFeed.innerHTML = `
-            <div class="activity-skeleton">
-                <span lang="en">GitHub activity temporarily unavailable.</span>
-                <span lang="sv">GitHub-aktivitet tillfälligt otillgänglig.</span>
-            </div>
-        `;
     }
 }

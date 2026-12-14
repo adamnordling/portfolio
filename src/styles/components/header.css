@@ -6,14 +6,9 @@
         position: fixed;
         top: 20px;
         left: 20px;
-        z-index: 1000;
+        z-index: 100; /* below the CV modal */
         display: flex;
         align-items: center;
-    }
-
-    /* Only the top bar of narrow layouts has room for the name */
-    .header-brand {
-        display: none;
     }
 
     .header-controls {
@@ -97,38 +92,22 @@
     }
 
     @media (max-width: 1250px) {
+        /* No bar: the buttons sit in the top corners and scroll away with the page */
         .site-header {
-            top: 0;
-            right: 0;
-            left: 0;
-            height: 52px;
-            padding: 0 16px;
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            left: 16px;
+        }
+
+        /* Theme on the left, language on the right. The font choice is for larger screens */
+        .header-controls {
+            width: 100%;
             justify-content: space-between;
-            background: var(--card-bg);
-            border-bottom: 1px solid var(--border-color);
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
-            z-index: 1001; /* above the sections an open bubble raises to 1000 */
         }
 
-        /* Keep focused and anchored content clear of the fixed bar */
-        :root {
-            scroll-padding-top: 60px;
-        }
-
-        .header-brand {
-            display: inline-flex;
-            align-items: center;
-            min-height: 36px;
-            color: var(--text-primary);
-            font-weight: 700;
-            letter-spacing: -0.01em;
-            text-decoration: none;
-        }
-
-        /* Flat inside the bar */
-        .header-btn,
-        body.light-theme .header-btn {
-            box-shadow: none;
+        .font-toggle {
+            display: none;
         }
     }
 

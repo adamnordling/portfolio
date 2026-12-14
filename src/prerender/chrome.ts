@@ -95,5 +95,4 @@ export const HEADER = `<header class="site-header" role="banner" aria-label="Sit
                     Aa
                 </button>
             </div>
-            <a href="#top" class="header-brand">Adam Nordling</a>
         </header>`;

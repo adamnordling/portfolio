@@ -255,10 +255,10 @@
 }
 
 @layer responsive {
-    /* The header turns into a 48px top bar here */
+    /* The header buttons move into the top corners here */
     @media (max-width: 1250px) {
         .page-content.is-fitted {
-            padding: 66px 14px 14px;
+            padding: 64px 14px 14px;
         }
 
         /* Narrower than the monospace face, so the longest names fit a third of a phone */
@@ -274,7 +274,7 @@
     /* Landscape phones: give the height to the text */
     @media (max-height: 500px) {
         .page-content.is-fitted {
-            padding-top: 60px;
+            padding-top: 56px;
         }
 
         .is-fitted h1 {

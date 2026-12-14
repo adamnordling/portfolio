@@ -38,24 +38,24 @@ interface ProjectLink {
 export const PROJECTS: Project[] = [
     {
         category: 'web',
-        name: { en: 'Everything Developer Suite', sv: 'Everything utvecklarsvit' },
+        name: { en: 'Everything', sv: 'Everything' },
         title: 'Everything',
         badge: { en: 'Live Web App', sv: 'Live applikation' },
         url: 'https://everything.adamnordling.se/',
         tooltip: {
-            en: 'Open Everything Developer & Utility Suite (opens in new tab)',
+            en: 'Open the Everything app (opens in new tab)',
             sv: 'Öppna Everything (öppnas i ny flik)'
         },
         linkLabel: {
-            en: 'Open Everything Developer & Utility Suite (opens in new tab)',
+            en: 'Open the Everything app (opens in new tab)',
             sv: 'Öppna Everything (öppnas i ny flik)'
         },
         image: './assets/projects/everything',
         screenshotVersion: 1,
-        alt: { en: 'Everything Developer Suite & Dashboard', sv: 'Översikt över Everything utvecklarsvit' },
+        alt: { en: 'The Everything dashboard', sv: 'Startsidan i Everything' },
         description: {
-            en: '30+ everyday and developer tools that run entirely in your browser. A client-side suite and dashboard combining live system telemetry, speed benchmark, timezone converter, weather and daily planners with a 9-drill Brain Lab, CS flashcards, WebAssembly image/PDF converter, streaming SHA/CSP hash studio, OG image maker, developer handbook and Windows playbook.',
-            sv: '30+ vardags- och utvecklarverktyg som körs helt i webbläsaren. En klientbaserad plattform och dashboard som kombinerar systemtelemetri, hastighetstest, tidszonskonverterare, väder och kalender med Brain Lab, CS-flashcards, WebAssembly-bild/PDF-konverterare, strömmande SHA/CSP-hashstudio, OG-bildskapare, utvecklarhandbok och Windows-playbook.'
+            en: 'A dashboard for the day and 32 focused tools for everyday life and development, with no accounts, analytics or ads, and files processed on your own device. The dashboard brings together a precise clock, time zone converter, live weather, network telemetry with a speed test, a Swedish calendar, tasks and tech news. Around it are Brain Training with ten drills, Coding Flashcards, a job tracker that builds CVs, a Swedish salary calculator, a WebAssembly image/PDF converter, a SHA/CSP hash calculator, an Open Graph image maker and setup guides for Windows, Linux, phones and TVs.',
+            sv: 'En dashboard för dagen och 32 fokuserade verktyg för vardag och utveckling, utan konton, analysverktyg eller reklam, och filer behandlas på din egen enhet. Dashboarden samlar en exakt klocka, tidszonskonverterare, aktuellt väder, nätverkstelemetri med hastighetstest, en svensk kalender, uppgifter och tekniknyheter. Runt den finns Brain Training med tio övningar, Coding Flashcards, en jobbspårare som bygger CV, en svensk lönekalkylator, en WebAssembly-konverterare för bilder och PDF, en SHA/CSP-hashkalkylator, en Open Graph-bildskapare och installationsguider för Windows, Linux, mobiler och TV.'
         },
         links: [
             {

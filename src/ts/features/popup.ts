@@ -13,7 +13,6 @@ interface PopupOptions<T> {
 export interface Popup {
     toggle: (item: HTMLElement) => void;
     close: () => void;
-    isOpen: () => boolean;
 }
 
 /** One speech bubble shared by many items: it moves to whichever item is open. */
@@ -54,8 +53,7 @@ export function createPopup<T>({ data, keyAttribute, render, onToggle }: PopupOp
 
     return {
         close,
-        isOpen: () => activeItem !== null,
-        toggle: item => {
+        toggle: (item: HTMLElement): void => {
             const wasOpen = item === activeItem;
             close();
             if (!wasOpen) show(item);

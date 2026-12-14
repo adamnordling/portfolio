@@ -197,7 +197,7 @@ export function initCanvasBackground(): void {
         const isDesktop = window.innerWidth > 1250 && leftPanelEl !== null;
 
         const windowScrollY = window.scrollY;
-        const leftScrollY = isDesktop && leftPanelEl ? leftPanelEl.scrollTop : 0;
+        const leftScrollY = isDesktop ? leftPanelEl.scrollTop : 0;
         const rightScrollY = isDesktop && rightPanelEl ? rightPanelEl.scrollTop : 0;
 
         activeViewportExclusions = [];

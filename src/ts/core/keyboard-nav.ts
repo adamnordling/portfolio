@@ -77,198 +77,198 @@ export function initKeyboardNav(): (e: KeyboardEvent, activeEl: HTMLElement | nu
     });
 
     return (e, activeEl) => {
-            // 1. Tab Memory Restoration
-            if (e.key === 'Tab' && (!activeEl || activeEl === document.body)) {
-                const cardTrigger = qs('#profile-card-trigger');
-                if (
-                    cardTrigger &&
-                    lastFocusedElement &&
-                    lastFocusedElement.closest('.profile-img-menu') &&
-                    !isProfileMenuOpen()
-                ) {
-                    lastFocusedElement = cardTrigger;
-                }
+        // 1. Tab Memory Restoration
+        if (e.key === 'Tab' && (!activeEl || activeEl === document.body)) {
+            const cardTrigger = qs('#profile-card-trigger');
+            if (
+                cardTrigger &&
+                lastFocusedElement &&
+                lastFocusedElement.closest('.profile-img-menu') &&
+                !isProfileMenuOpen()
+            ) {
+                lastFocusedElement = cardTrigger;
+            }
 
-                if (lastFocusedElement && document.contains(lastFocusedElement)) {
+            if (lastFocusedElement && document.contains(lastFocusedElement)) {
+                e.preventDefault();
+                lastFocusedElement.focus();
+                return;
+            }
+        }
+
+        // 2. Category Selection with Enter
+        if ((e.key === 'Enter' || e.key === ' ') && activeEl && activeEl.classList.contains('filter-btn')) {
+            e.preventDefault();
+            activeEl.click();
+            requestAnimationFrame(() => {
+                const firstProject = getFirstVisibleProjectCard();
+                if (firstProject) firstProject.focus();
+            });
+            return;
+        }
+
+        // 3. Category Navigation (Tab / Arrows)
+        if (
+            activeEl &&
+            activeEl.classList.contains('filter-btn') &&
+            (e.key === 'Tab' || e.key === 'ArrowDown' || e.key === 'ArrowUp')
+        ) {
+            const isForward = e.key === 'Tab' ? !e.shiftKey : e.key === 'ArrowDown';
+            const filterBtns = qsa('.filter-btn');
+            const currentIndex = filterBtns.indexOf(activeEl);
+
+            if (currentIndex !== -1) {
+                if (isForward) {
+                    if (currentIndex < filterBtns.length - 1) {
+                        e.preventDefault();
+                        filterBtns[currentIndex + 1]?.focus();
+                        return;
+                    } else {
+                        e.preventDefault();
+                        if (!filterBtns[0]?.classList.contains('active')) {
+                            filterBtns[0]?.click();
+                        }
+                        requestAnimationFrame(() => {
+                            const firstProject = getFirstVisibleProjectCard();
+                            if (firstProject) firstProject.focus();
+                        });
+                        return;
+                    }
+                } else {
+                    if (currentIndex > 0) {
+                        e.preventDefault();
+                        filterBtns[currentIndex - 1]?.focus();
+                        return;
+                    } else {
+                        e.preventDefault();
+                        if (!filterBtns[0]?.classList.contains('active')) {
+                            filterBtns[0]?.click();
+                        }
+                        const lastActivityItem = qs('.activity-feed a:last-child');
+                        if (lastActivityItem) {
+                            lastActivityItem.focus();
+                        } else if (leftPanel) {
+                            leftPanel.focus();
+                        }
+                        return;
+                    }
+                }
+            }
+        }
+
+        // 4. Backward navigation from first visible project card into Category filter
+        if (
+            activeEl &&
+            (e.key === 'ArrowUp' || (e.key === 'Tab' && e.shiftKey)) &&
+            activeEl.classList.contains('app-card') &&
+            activeEl === getFirstVisibleProjectCard()
+        ) {
+            const filterBtns = qsa('.filter-btn');
+            if (filterBtns.length > 0) {
+                e.preventDefault();
+                const dropdown = qs('.filter-dropdown');
+                if (dropdown) dropdown.classList.add('menu-open');
+                filterBtns.at(-1)?.focus();
+                return;
+            }
+        }
+
+        // 5. Global Desktop Tab & Arrow Sequence
+        if (window.innerWidth > 1250 && (e.key === 'Tab' || e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+            const isForward = e.key === 'Tab' ? !e.shiftKey : e.key === 'ArrowDown';
+            const skipLink = qs('.skip-link');
+            const topHeaderElements = getTopHeaderElements();
+            const mainElements = getMainContentElements();
+
+            const topCount = topHeaderElements.length;
+            const mainCount = mainElements.length;
+
+            // Profile photo menu item navigation
+            if (activeEl && activeEl.closest('.profile-img-menu')) {
+                const profileCard = qs('#profile-card-trigger');
+                const firstContactBtn = qs('.contact-btn-1');
+
+                if (isForward && activeEl.id === 'copy-img-link-btn') {
                     e.preventDefault();
-                    lastFocusedElement.focus();
+                    qs('#profile-card')?.classList.remove('profile-menu-open');
+                    profileCard?.setAttribute('aria-expanded', 'false');
+                    if (firstContactBtn) firstContactBtn.focus();
+                    return;
+                }
+                if (
+                    !isForward &&
+                    activeEl.classList.contains('profile-menu-item') &&
+                    activeEl === qs('.profile-menu-item')
+                ) {
+                    e.preventDefault();
+                    if (profileCard) profileCard.focus();
                     return;
                 }
             }
 
-            // 2. Category Selection with Enter
-            if ((e.key === 'Enter' || e.key === ' ') && activeEl && activeEl.classList.contains('filter-btn')) {
+            // Scroll panel if whole panel target is focused
+            if (rightPanel && activeEl === rightPanel && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
                 e.preventDefault();
-                activeEl.click();
-                requestAnimationFrame(() => {
-                    const firstProject = getFirstVisibleProjectCard();
-                    if (firstProject) firstProject.focus();
-                });
+                rightPanel.scrollBy({ top: isForward ? 140 : -140, behavior: 'smooth' });
+                return;
+            }
+            if (leftPanel && activeEl === leftPanel && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+                e.preventDefault();
+                leftPanel.scrollBy({ top: isForward ? 140 : -140, behavior: 'smooth' });
                 return;
             }
 
-            // 3. Category Navigation (Tab / Arrows)
-            if (
-                activeEl &&
-                activeEl.classList.contains('filter-btn') &&
-                (e.key === 'Tab' || e.key === 'ArrowDown' || e.key === 'ArrowUp')
-            ) {
-                const isForward = e.key === 'Tab' ? !e.shiftKey : e.key === 'ArrowDown';
-                const filterBtns = qsa('.filter-btn');
-                const currentIndex = filterBtns.indexOf(activeEl);
-
-                if (currentIndex !== -1) {
-                    if (isForward) {
-                        if (currentIndex < filterBtns.length - 1) {
-                            e.preventDefault();
-                            filterBtns[currentIndex + 1]?.focus();
-                            return;
-                        } else {
-                            e.preventDefault();
-                            if (!filterBtns[0]?.classList.contains('active')) {
-                                filterBtns[0]?.click();
-                            }
-                            requestAnimationFrame(() => {
-                                const firstProject = getFirstVisibleProjectCard();
-                                if (firstProject) firstProject.focus();
-                            });
-                            return;
-                        }
-                    } else {
-                        if (currentIndex > 0) {
-                            e.preventDefault();
-                            filterBtns[currentIndex - 1]?.focus();
-                            return;
-                        } else {
-                            e.preventDefault();
-                            if (!filterBtns[0]?.classList.contains('active')) {
-                                filterBtns[0]?.click();
-                            }
-                            const lastActivityItem = qs('.activity-feed a:last-child');
-                            if (lastActivityItem) {
-                                lastActivityItem.focus();
-                            } else if (leftPanel) {
-                                leftPanel.focus();
-                            }
-                            return;
-                        }
-                    }
+            // Scroll active panel if body is focused
+            if ((!activeEl || activeEl === document.body) && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+                e.preventDefault();
+                if (activeScrollTarget) {
+                    activeScrollTarget.scrollBy({ top: isForward ? 140 : -140, behavior: 'smooth' });
                 }
+                return;
             }
 
-            // 4. Backward navigation from first visible project card into Category filter
-            if (
-                activeEl &&
-                (e.key === 'ArrowUp' || (e.key === 'Tab' && e.shiftKey)) &&
-                activeEl.classList.contains('app-card') &&
-                activeEl === getFirstVisibleProjectCard()
-            ) {
-                const filterBtns = qsa('.filter-btn');
-                if (filterBtns.length > 0) {
+            // FORWARD SEQUENCING
+            if (isForward) {
+                if (activeEl === skipLink && topCount > 0) {
                     e.preventDefault();
-                    const dropdown = qs('.filter-dropdown');
-                    if (dropdown) dropdown.classList.add('menu-open');
-                    filterBtns.at(-1)?.focus();
+                    topHeaderElements[0]?.focus();
                     return;
                 }
-            }
-
-            // 5. Global Desktop Tab & Arrow Sequence
-            if (window.innerWidth > 1250 && (e.key === 'Tab' || e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
-                const isForward = e.key === 'Tab' ? !e.shiftKey : e.key === 'ArrowDown';
-                const skipLink = qs('.skip-link');
-                const topHeaderElements = getTopHeaderElements();
-                const mainElements = getMainContentElements();
-
-                const topCount = topHeaderElements.length;
-                const mainCount = mainElements.length;
-
-                // Profile photo menu item navigation
-                if (activeEl && activeEl.closest('.profile-img-menu')) {
-                    const profileCard = qs('#profile-card-trigger');
-                    const firstContactBtn = qs('.contact-btn-1');
-
-                    if (isForward && activeEl.id === 'copy-img-link-btn') {
-                        e.preventDefault();
-                        qs('#profile-card')?.classList.remove('profile-menu-open');
-                        profileCard?.setAttribute('aria-expanded', 'false');
-                        if (firstContactBtn) firstContactBtn.focus();
-                        return;
-                    }
-                    if (
-                        !isForward &&
-                        activeEl.classList.contains('profile-menu-item') &&
-                        activeEl === qs('.profile-menu-item')
-                    ) {
-                        e.preventDefault();
-                        if (profileCard) profileCard.focus();
-                        return;
-                    }
-                }
-
-                // Scroll panel if whole panel target is focused
-                if (rightPanel && activeEl === rightPanel && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+                if (topCount > 0 && activeEl === topHeaderElements[topCount - 1] && mainCount > 0) {
                     e.preventDefault();
-                    rightPanel.scrollBy({ top: isForward ? 140 : -140, behavior: 'smooth' });
+                    mainElements[0]?.focus();
                     return;
                 }
-                if (leftPanel && activeEl === leftPanel && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+                // Wrap around at the end of all projects
+                if (mainCount > 0 && activeEl === mainElements[mainCount - 1]) {
                     e.preventDefault();
-                    leftPanel.scrollBy({ top: isForward ? 140 : -140, behavior: 'smooth' });
-                    return;
-                }
-
-                // Scroll active panel if body is focused
-                if ((!activeEl || activeEl === document.body) && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
-                    e.preventDefault();
-                    if (activeScrollTarget) {
-                        activeScrollTarget.scrollBy({ top: isForward ? 140 : -140, behavior: 'smooth' });
-                    }
-                    return;
-                }
-
-                // FORWARD SEQUENCING
-                if (isForward) {
-                    if (activeEl === skipLink && topCount > 0) {
-                        e.preventDefault();
-                        topHeaderElements[0]?.focus();
-                        return;
-                    }
-                    if (topCount > 0 && activeEl === topHeaderElements[topCount - 1] && mainCount > 0) {
-                        e.preventDefault();
-                        mainElements[0]?.focus();
-                        return;
-                    }
-                    // Wrap around at the end of all projects
-                    if (mainCount > 0 && activeEl === mainElements[mainCount - 1]) {
-                        e.preventDefault();
-                        if (skipLink) {
-                            skipLink.focus();
-                        } else {
-                            topHeaderElements[0]?.focus();
-                        }
-                        return;
-                    }
-                }
-
-                // BACKWARD SEQUENCING
-                if (!isForward) {
-                    if (activeEl === skipLink && mainCount > 0) {
-                        e.preventDefault();
-                        mainElements[mainCount - 1]?.focus();
-                        return;
-                    }
-                    if (topCount > 0 && activeEl === topHeaderElements[0] && skipLink) {
-                        e.preventDefault();
+                    if (skipLink) {
                         skipLink.focus();
-                        return;
+                    } else {
+                        topHeaderElements[0]?.focus();
                     }
-                    if (mainCount > 0 && activeEl === mainElements[0] && topCount > 0) {
-                        e.preventDefault();
-                        topHeaderElements[topCount - 1]?.focus();
-                        return;
-                    }
+                    return;
                 }
             }
+
+            // BACKWARD SEQUENCING
+            if (!isForward) {
+                if (activeEl === skipLink && mainCount > 0) {
+                    e.preventDefault();
+                    mainElements[mainCount - 1]?.focus();
+                    return;
+                }
+                if (topCount > 0 && activeEl === topHeaderElements[0] && skipLink) {
+                    e.preventDefault();
+                    skipLink.focus();
+                    return;
+                }
+                if (mainCount > 0 && activeEl === mainElements[0] && topCount > 0) {
+                    e.preventDefault();
+                    topHeaderElements[topCount - 1]?.focus();
+                    return;
+                }
+            }
+        }
     };
 }

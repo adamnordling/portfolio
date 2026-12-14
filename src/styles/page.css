@@ -1,0 +1,155 @@
+@import './main.css';
+
+@layer components {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    .page-content {
+        width: 100%;
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 96px 20px 48px;
+    }
+
+    .page-content.is-centered {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .page-content h1 {
+        font-size: 1.8rem;
+        line-height: 1.2;
+        margin-bottom: 8px;
+    }
+
+    .page-content h2 {
+        font-size: 1rem;
+        margin-bottom: 10px;
+    }
+
+    .page-content p,
+    .page-content li {
+        color: var(--text-secondary);
+        font-size: 0.92rem;
+    }
+
+    .page-content p + p,
+    .page-content p + ul,
+    .page-content ul + p {
+        margin-top: 10px;
+    }
+
+    .page-content ul {
+        padding-left: 20px;
+    }
+
+    .page-content a:not([class]) {
+        color: var(--accent);
+        text-underline-offset: 3px;
+    }
+
+    .page-content code {
+        font-family: var(--font-mono), monospace;
+        font-size: 0.85em;
+    }
+
+    .page-content .page-meta {
+        font-family: var(--font-mono), monospace;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+    }
+
+    .page-toc {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 24px 0;
+    }
+
+    .page-toc a {
+        font-family: var(--font-mono), monospace;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        padding: 4px 10px;
+        text-decoration: none;
+    }
+
+    .page-toc a:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+    }
+
+    .page-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 22px 24px;
+        margin-bottom: 12px;
+        scroll-margin-top: 80px;
+        transition: border-color 0.2s ease;
+    }
+
+    .page-card:target {
+        border-color: var(--accent);
+    }
+
+    .page-card .email-wrapper {
+        display: inline-block;
+        margin-top: 12px;
+    }
+
+    .page-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 24px;
+    }
+
+    /* The shared buttons stretch by default */
+    .page-actions > a {
+        flex: 0 0 auto;
+    }
+
+    .error-code {
+        font-family: var(--font-mono), monospace;
+        font-size: 5rem;
+        font-weight: 800;
+        line-height: 1;
+        color: var(--accent);
+        margin-bottom: 12px;
+    }
+
+    .error-search {
+        display: flex;
+        gap: 8px;
+        margin-top: 24px;
+    }
+
+    .error-search input {
+        flex: 1;
+        min-width: 0;
+        background: var(--bg-color);
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        color: var(--text-primary);
+        font: inherit;
+        font-size: 0.88rem;
+        padding: 9px 12px;
+    }
+}
+
+@layer responsive {
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+    }
+}

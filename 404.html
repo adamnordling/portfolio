@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Page not found | Adam Nordling</title>
+        <meta
+            name="description"
+            content="The requested page could not be found. Return to Adam Nordling's portfolio homepage."
+        />
+        <meta name="theme-color" content="#f4f4f5" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#131418" media="(prefers-color-scheme: dark)" />
+        <meta name="color-scheme" content="light dark" />
+        <link rel="icon" type="image/x-icon" href="/assets/favicons/favicon.ico" />
+        <link rel="icon" type="image/svg+xml" href="/assets/favicons/favicon.svg" />
+        <link rel="stylesheet" href="/src/styles/page.css" />
+        <!-- build:lang-script -->
+    </head>
+    <body class="light-theme">
+        <!-- build:theme-script -->
+        <a href="#main-content" class="skip-link">
+            <span lang="en">Skip to main content</span><span lang="sv">Hoppa till huvudinnehållet</span>
+        </a>
+        <canvas id="bg-canvas" aria-hidden="true"></canvas>
+        <!-- build:header -->
+        <main class="page-content is-centered" id="main-content">
+            <div class="page-card">
+                <div class="error-code" aria-hidden="true">404</div>
+                <h1><span lang="en">Page not found</span><span lang="sv">Sidan hittades inte</span></h1>
+                <p><span lang="en">The page you are looking for has moved or does not exist.</span><span lang="sv">Sidan du söker har flyttats eller finns inte.</span></p>
+                <form action="https://github.com/adamnordling" method="get" target="_blank" class="error-search" role="search">
+                    <input type="hidden" name="tab" value="repositories" />
+                    <input
+                        type="search"
+                        name="q"
+                        placeholder="Search my repositories"
+                        data-sv-placeholder="Sök bland mina repon"
+                        aria-label="Search my repositories on GitHub"
+                        data-sv-aria-label="Sök bland mina repon på GitHub"
+                    />
+                    <button type="submit" class="btn-secondary"><span lang="en">Search</span><span lang="sv">Sök</span></button>
+                </form>
+                <div class="page-actions">
+                    <a href="/" class="btn-primary"><span lang="en">Back to portfolio</span><span lang="sv">Till portfolion</span></a>
+                </div>
+            </div>
+        </main>
+        <script type="module" src="/src/ts/page.ts"></script>
+    </body>
+</html>

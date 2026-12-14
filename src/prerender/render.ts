@@ -136,37 +136,6 @@ const DESKTOP_PILLS: Pill[] = [
     }))
 ];
 
-const MOBILE_PILLS: Pill[] = [
-    {
-        metric: 'lh',
-        className: 'm-pill m-pill-lh',
-        content: `<span class="m-pill-mobile-only">
-                <span class="m-pill-dot green"></span><span class="m-pill-label">LH: 4×100</span>
-            </span>
-            <span class="m-pill-tablet-only">${LIGHTHOUSE}</span>`
-    },
-    {
-        metric: 'lcp',
-        className: 'm-pill',
-        content: `${icon(ICON.pulse, { className: 'm-pill-icon' })}<span class="m-pill-label">LCP: <span class="telemetry-live-lcp">--</span></span>`
-    },
-    {
-        metric: 'cls',
-        className: 'm-pill',
-        content: '<span class="m-pill-label">CLS: <span class="telemetry-live-cls">--</span></span>'
-    },
-    ...STACK.map(item => ({
-        metric: item.metric,
-        className: 'm-pill',
-        content: `${item.icon}<span class="m-pill-label">${item.label}</span>`
-    })),
-    {
-        metric: 'privacy',
-        className: 'm-pill',
-        content: `${icon(ICON.shield, { className: 'm-pill-icon', size: 11 })}<span class="m-pill-label">0 Trackers</span>`
-    }
-];
-
 const COMPLIANCE_LINKS = [
     {
         hash: '#gdpr',
@@ -224,7 +193,6 @@ const SECTIONS: Record<string, () => string> = {
             '\n'
         ),
     'desktop-telemetry': () => marquee('meta-marquee-group', pills(DESKTOP_PILLS)),
-    'mobile-telemetry': () => marquee('m-marquee-group', pills(MOBILE_PILLS)),
     compliance: () => marquee('meta-marquee-group', complianceLinks)
 };
 

@@ -41,13 +41,6 @@ const METRICS: Record<string, MetricInfo> = {
             sv: 'Utvecklat med strictNullChecks, noImplicitAny och noll typfusk för maximal kodstabilitet.'
         }
     },
-    privacy: {
-        title: { en: '0 Trackers', sv: '0 spårare' },
-        desc: {
-            en: 'No cookies, analytics or advertising trackers.',
-            sv: 'Inga kakor, ingen analys och inga annonsspårare.'
-        }
-    },
     layer: {
         title: { en: 'CSS @layer Architecture', sv: 'CSS @layer Arkitektur' },
         desc: {
@@ -57,7 +50,7 @@ const METRICS: Record<string, MetricInfo> = {
     }
 };
 
-/** The explanation card shared by the desktop and mobile marquees. */
+/** The explanation card under the marquee. */
 interface Inspector {
     open: (key: string) => void;
     close: () => void;
@@ -99,7 +92,6 @@ function setActivePill(pills: HTMLElement[], key: string | null): void {
 
 export function initTelemetry(): void {
     initDesktopMarquee();
-    initMobileMarquee();
     initVitals();
 }
 
@@ -154,184 +146,6 @@ function initDesktopMarquee(): void {
     on(document, 'click', (e: MouseEvent) => {
         const inside = (e.target as HTMLElement).closest('#d-telemetry-track .m-pill, .desktop-inspector-card');
         if (!inside && inspector.isOpen()) close();
-    });
-}
-
-function initMobileMarquee(): void {
-    const viewport = qs('#mobile-marquee-viewport');
-    const rawTrack = qs('#mobile-marquee-track');
-    const card = qs('#m-inspector-card');
-    const title = qs('#m-inspector-title');
-    const desc = qs('#m-inspector-desc');
-    if (!viewport || !rawTrack || !card || !title || !desc) return;
-
-    // Explicit non-null binding preserves narrowing inside the hoisted functions below
-    const track: HTMLElement = rawTrack;
-    const inspector = createInspector(card, title, desc);
-    const pills = qsa('.mobile-telemetry-dock .m-pill');
-
-    const MARQUEE_DURATION = 22;
-    let currentTrackX = 0;
-    let resumeTimeout: ReturnType<typeof setTimeout> | null = null;
-
-    function getTrackTranslateX(): number {
-        const { transform } = window.getComputedStyle(track);
-        return !transform || transform === 'none' ? 0 : new DOMMatrix(transform).m41;
-    }
-
-    function resumeRolling(atX: number): void {
-        const halfWidth = track.scrollWidth / 2;
-        if (halfWidth <= 0) return;
-
-        let normalizedX = atX;
-        while (normalizedX > 0) normalizedX -= halfWidth;
-        while (normalizedX < -halfWidth) normalizedX += halfWidth;
-        currentTrackX = normalizedX;
-
-        const progress = Math.abs(normalizedX) / halfWidth;
-        const elapsed = progress * MARQUEE_DURATION;
-
-        track.classList.remove('is-paused');
-        track.style.animation = `marquee-roll ${MARQUEE_DURATION.toString()}s linear infinite`;
-        track.style.animationDelay = `-${elapsed.toFixed(3)}s`;
-        track.style.transform = '';
-    }
-
-    function freezeRolling(): void {
-        currentTrackX = getTrackTranslateX();
-        track.style.animation = 'none';
-        track.style.transform = `translateX(${currentTrackX.toFixed(2)}px)`;
-        track.classList.add('is-paused');
-    }
-
-    function closeInspector(): void {
-        inspector.close();
-        setActivePill(pills, null);
-
-        if (track.style.animation === 'none') {
-            resumeRolling(currentTrackX);
-        } else {
-            track.classList.remove('is-paused');
-        }
-    }
-
-    function scheduleResume(): void {
-        if (resumeTimeout) clearTimeout(resumeTimeout);
-        resumeTimeout = setTimeout(() => {
-            if (!inspector.isOpen()) {
-                resumeRolling(currentTrackX);
-            }
-        }, 1000);
-    }
-
-    let isPointerDown = false;
-    let isDragging = false;
-    let justSwiped = false;
-    let startX = 0;
-    let startY = 0;
-    let dragStartX = 0;
-
-    viewport.addEventListener('pointerdown', (e: PointerEvent) => {
-        if (resumeTimeout) clearTimeout(resumeTimeout);
-        isPointerDown = true;
-        isDragging = false;
-        startX = e.clientX;
-        startY = e.clientY;
-        freezeRolling();
-        dragStartX = currentTrackX;
-    });
-
-    window.addEventListener('pointermove', (e: PointerEvent) => {
-        if (!isPointerDown) return;
-
-        const deltaX = e.clientX - startX;
-        const deltaY = e.clientY - startY;
-
-        if (!isDragging) {
-            if (Math.abs(deltaX) > 5 && Math.abs(deltaX) > Math.abs(deltaY)) {
-                isDragging = true;
-                try {
-                    track.setPointerCapture(e.pointerId);
-                } catch {
-                    // Ignorerat
-                }
-            } else if (Math.abs(deltaY) > 5) {
-                isPointerDown = false;
-                scheduleResume();
-                return;
-            }
-        }
-
-        if (isDragging) {
-            const halfWidth = track.scrollWidth / 2;
-            if (halfWidth > 0) {
-                let nextX = dragStartX + deltaX;
-                while (nextX > 0) nextX -= halfWidth;
-                while (nextX < -halfWidth) nextX += halfWidth;
-                currentTrackX = nextX;
-                track.style.transform = `translateX(${currentTrackX.toFixed(2)}px)`;
-            }
-        }
-    });
-
-    const onPointerUp = (e: PointerEvent): void => {
-        if (!isPointerDown) return;
-        isPointerDown = false;
-
-        if (isDragging) {
-            isDragging = false;
-            justSwiped = true;
-            setTimeout(() => {
-                justSwiped = false;
-            }, 60);
-
-            try {
-                if (track.hasPointerCapture(e.pointerId)) {
-                    track.releasePointerCapture(e.pointerId);
-                }
-            } catch {
-                // Ignorerat
-            }
-        }
-
-        scheduleResume();
-    };
-
-    window.addEventListener('pointerup', onPointerUp);
-    window.addEventListener('pointercancel', onPointerUp);
-
-    pills.forEach(pill => {
-        on(pill, 'click', e => {
-            e.stopPropagation();
-            pill.blur();
-
-            if (justSwiped) return;
-
-            const key = pill.getAttribute('data-metric');
-            if (!key || !METRICS[key]) return;
-
-            if (pill.classList.contains('is-active')) {
-                closeInspector();
-                return;
-            }
-
-            if (resumeTimeout) clearTimeout(resumeTimeout);
-            freezeRolling();
-            setActivePill(pills, key);
-            inspector.open(key);
-        });
-    });
-
-    const dismiss = (e: MouseEvent): void => {
-        e.stopPropagation();
-        closeInspector();
-    };
-    on(card, 'click', dismiss);
-    on(qs('#m-inspector-close'), 'click', dismiss);
-
-    on(document, 'click', (e: MouseEvent) => {
-        const inside = (e.target as HTMLElement).closest('.mobile-telemetry-dock .m-pill, .m-inspector-card');
-        if (!inside && inspector.isOpen()) closeInspector();
     });
 }
 

@@ -32,6 +32,26 @@
         user-select: none;
     }
 
+    /* Smallest phones: drop the icons so all three figures fit */
+    @media (max-width: 374px) {
+        .activity-stats-bar {
+            gap: 4px;
+        }
+
+        .stat-pill {
+            gap: 4px;
+            padding: 5px 4px;
+        }
+
+        .stat-icon {
+            display: none;
+        }
+
+        .stat-pill small {
+            letter-spacing: 0;
+        }
+    }
+
     .stat-num {
         font-weight: 700;
         color: var(--text-primary);

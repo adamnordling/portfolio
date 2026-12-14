@@ -11,6 +11,7 @@
 @import './components/activity.css';
 @import './components/header.css';
 @import './components/telemetry.css';
+@import './components/footer.css';
 @import './components/layout.css';
 @import './components/modal.css';
 
@@ -94,7 +95,7 @@
             height: auto;
             min-height: 100vh;
             margin: 0 auto;
-            padding: 68px 28px 80px 28px;
+            padding: 68px 28px 32px 28px;
         }
 
         .main-container {
@@ -151,7 +152,7 @@
         .portfolio-wrapper {
             max-width: 860px;
             margin: 0 auto;
-            padding: 68px 28px 80px 28px;
+            padding: 68px 28px 32px 28px;
         }
     }
 
@@ -170,7 +171,7 @@
     /* 6. MOBILER UNDER 768px (Generella justeringar) */
     @media (max-width: 768px) {
         .portfolio-wrapper {
-            padding: 68px 18px 60px 18px;
+            padding: 68px 18px 24px 18px;
         }
 
         .intro-quote.bio-card {
@@ -210,7 +211,7 @@
     /* 8. MINDRE MOBILER (<= 480px) */
     @media (max-width: 480px) {
         .portfolio-wrapper {
-            padding: 68px 14px 50px 14px;
+            padding: 68px 14px 24px 14px;
         }
 
         .name-title {

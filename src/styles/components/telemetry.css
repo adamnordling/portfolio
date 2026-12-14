@@ -9,7 +9,7 @@
     }
 
     /* ==========================================================================
-       5. TELEMETRI-INSPEKTÖR (Gemensam stil för både Desktop & Mobil)
+       5. TELEMETRI-INSPEKTÖR (Desktop)
        ========================================================================== */
     .m-inspector-header {
         display: flex;
@@ -130,8 +130,7 @@
     /* ==========================================================================
        GARANTERAD BACK TO TOP KNAPP (ALLTID SYNLIG)
        ========================================================================== */
-    .meta-row-top .return-to-top,
-    .m-dock-meta-row .return-to-top {
+    .meta-row-top .return-to-top {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -157,16 +156,13 @@
             background-color 0.15s ease;
     }
 
-    body.light-theme .meta-row-top .return-to-top,
-    body.light-theme .m-dock-meta-row .return-to-top {
+    body.light-theme .meta-row-top .return-to-top {
         background: rgba(0, 0, 0, 0.04);
         color: var(--accent);
     }
 
     .meta-row-top .return-to-top:hover,
-    .m-dock-meta-row .return-to-top:hover,
-    .meta-row-top .return-to-top:focus-visible,
-    .m-dock-meta-row .return-to-top:focus-visible {
+    .meta-row-top .return-to-top:focus-visible {
         color: #ffffff;
         border-color: var(--accent);
         background: var(--accent);
@@ -376,255 +372,10 @@
         border-color: rgba(0, 0, 0, 0.08);
     }
 
-    /* ==========================================================================
-       7. MOBILE TELEMETRY DOCK (Hidden by default on Desktop)
-       ========================================================================== */
-    .mobile-telemetry-dock {
-        display: none;
-    }
-
-    .meta-label-mobile,
-    .copy-mobile {
-        display: none;
-    }
-
+    /* Narrow layouts have their own footer (footer.css) */
     @media (max-width: 1250px) {
         .desktop-metacard {
             display: none;
-        }
-
-        .mobile-telemetry-dock {
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            width: 100%;
-            margin-top: 40px;
-            padding: 14px 12px 10px 12px;
-            background: var(--card-bg);
-            border-top: 1px solid var(--border-color);
-            box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.15);
-            z-index: 100;
-            box-sizing: border-box;
-            overflow: visible;
-        }
-
-        .m-dock-meta-row {
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            align-items: center;
-            width: 100%;
-            margin-bottom: 12px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            font-family: var(--font-mono), monospace;
-            font-size: 0.76rem;
-            gap: 6px;
-        }
-
-        body.light-theme .m-dock-meta-row {
-            border-bottom-color: rgba(0, 0, 0, 0.08);
-        }
-
-        .m-dock-meta-row .meta-status {
-            justify-self: start;
-        }
-
-        .m-dock-meta-row .return-to-top {
-            justify-self: center;
-            margin: 0 auto;
-        }
-
-        .m-dock-meta-row .meta-copyright {
-            justify-self: end;
-            text-align: right;
-        }
-
-        .m-inspector-card {
-            position: absolute;
-            bottom: calc(100% + 8px);
-            left: 10px;
-            right: 10px;
-            margin: 0;
-            padding: 8px 12px;
-            background: var(--card-bg);
-            border: 1px solid rgba(59, 130, 246, 0.35);
-            border-radius: 8px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-            box-sizing: border-box;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(6px);
-            pointer-events: none;
-            cursor: pointer;
-            transition:
-                opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-                visibility 0.2s;
-            z-index: 150;
-        }
-
-        body.light-theme .m-inspector-card {
-            background: var(--card-bg);
-            border-color: rgba(29, 78, 216, 0.3);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-        }
-
-        .m-inspector-card.is-open {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-            pointer-events: auto;
-        }
-
-        .m-marquee-viewport {
-            position: relative;
-            width: 100%;
-            overflow: hidden;
-            mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-            -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-            padding: 2px 0;
-            touch-action: pan-y;
-            user-select: none;
-            cursor: grab;
-        }
-
-        .m-marquee-track {
-            display: flex;
-            width: max-content;
-            animation: marquee-roll 22s linear infinite;
-            will-change: transform;
-        }
-
-        .m-marquee-track.is-paused {
-            animation-play-state: paused;
-        }
-
-        .m-marquee-group {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding-right: 6px;
-        }
-
-        .m-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            height: 28px;
-            padding: 0 8px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--border-color);
-            border-radius: 5px;
-            font-family: var(--font-mono), monospace;
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-            white-space: nowrap;
-            cursor: pointer;
-        }
-
-        .m-pill-mobile-only {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .m-pill-tablet-only {
-            display: none;
-        }
-
-        @media (min-width: 600px) and (max-width: 1150px) {
-            .m-pill-mobile-only {
-                display: none;
-            }
-
-            .m-pill-tablet-only {
-                display: inline-flex;
-                align-items: center;
-                gap: 7px;
-            }
-
-            .m-pill-lh .lh-title {
-                font-size: 0.75rem;
-                font-weight: 700;
-                color: var(--text-primary);
-            }
-
-            .m-pill-lh .lh-scores {
-                display: inline-flex;
-                align-items: center;
-                gap: 6px;
-            }
-
-            .m-pill-lh .lh-item {
-                display: inline-flex;
-                align-items: center;
-                gap: 2px;
-            }
-
-            .m-pill-lh .lh-val {
-                color: #10b981;
-                font-size: 0.75rem;
-                font-weight: 700;
-            }
-
-            .m-pill-lh .lh-item small {
-                color: var(--text-muted);
-                font-size: 0.75rem;
-            }
-        }
-
-        .m-pill.is-active {
-            border-color: var(--accent);
-            background: rgba(59, 130, 246, 0.1);
-            color: var(--text-primary);
-            box-shadow: 0 0 8px rgba(59, 130, 246, 0.25);
-        }
-
-        .m-pill-dot {
-            width: 4px;
-            height: 4px;
-            border-radius: 50%;
-            background: var(--accent);
-        }
-
-        .m-pill-dot.green {
-            background: #10b981;
-            box-shadow: 0 0 5px rgba(16, 185, 129, 0.8);
-        }
-
-        .m-pill-icon {
-            color: var(--accent);
-            width: 11px;
-            height: 11px;
-        }
-    }
-
-    @media (max-width: 600px) {
-        .meta-label-desktop,
-        .copy-desktop {
-            display: none;
-        }
-
-        .meta-label-mobile,
-        .copy-mobile {
-            display: inline;
-        }
-
-        .m-dock-meta-row {
-            padding-bottom: 8px;
-            font-size: max(0.72rem, var(--fs-min, 0px));
-        }
-
-        .m-dock-meta-row .return-to-top {
-            min-width: unset;
-            padding: 2px 8px;
-            font-size: max(0.72rem, var(--fs-min, 0px));
-            height: 22px;
-        }
-
-        .m-dock-meta-row .meta-status-label,
-        .m-dock-meta-row .meta-copyright {
-            font-size: max(0.72rem, var(--fs-min, 0px));
         }
     }
 }

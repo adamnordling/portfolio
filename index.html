@@ -498,7 +498,7 @@
                                 in web development, software architecture, and machine learning.
                             </span>
                             <span lang="sv">
-                                Masterexamen i programvaruteknik, med en bred teknisk grund inom
+                                Masterexaminerad inom programvaruteknik med en bred teknisk grund inom
                                 webbutveckling, mjukvaruarkitektur och maskininlärning.
                             </span>
                         </div>
@@ -1137,25 +1137,10 @@
             </main>
         </div>
 
-        <!-- ==========================================================================
-MOBILE BOTTOM TELEMETRY DOCK (Infinite Rolling Marquee & Inspector)
-========================================================================== -->
-        <!-- MOBILE TELEMETRY DOCK (Shortened Labels for Mobile) -->
-        <footer
-            class="mobile-telemetry-dock"
-            aria-label="Site architecture and live performance specifications"
-            data-sv-aria-label="Sajtens arkitektur och aktuella prestandavärden"
-        >
-            <div class="m-dock-meta-row">
-                <div class="meta-status">
-                    <span class="dock-pulse-dot"></span>
-                    <span class="meta-status-label">
-                        <span class="meta-label-desktop">CLOUDFLARE EDGE</span>
-                        <span class="meta-label-mobile">CF EDGE</span>
-                    </span>
-                </div>
-                <a href="#top" class="return-to-top">
-                    <svg
+        <!-- Phones and tablets: the desktop footer is the metacard in the left panel -->
+        <footer class="mobile-footer" aria-label="Site footer" data-sv-aria-label="Sidfot">
+            <a href="#top" class="return-to-top">
+                <svg
                         class="back-to-top-icon"
                         width="11"
                         height="11"
@@ -1170,38 +1155,16 @@ MOBILE BOTTOM TELEMETRY DOCK (Infinite Rolling Marquee & Inspector)
                         <line x1="12" y1="19" x2="12" y2="5"></line>
                         <polyline points="5 12 12 5 19 12"></polyline>
                     </svg>
-                    <span lang="en">Back to top</span>
-                    <span lang="sv">Till toppen</span>
-                </a>
-                <span class="meta-copyright">
-                    <span class="copy-desktop">© <span class="footer-year">2026</span> Adam Nordling</span>
-                    <span class="copy-mobile">© <span class="footer-year">2026</span> Nordling</span>
-                </span>
-            </div>
-
-            <!-- 1. INSPECTOR CARD MOVED TO TOP (Expands upwards) -->
-            <div class="m-inspector-card" id="m-inspector-card" aria-live="polite">
-                <div class="m-inspector-header">
-                    <span class="m-inspector-title" id="m-inspector-title">TELEMETRY</span>
-                    <button
-                        type="button"
-                        class="m-inspector-close"
-                        id="m-inspector-close"
-                        aria-label="Resume rolling"
-                        data-sv-aria-label="Fortsätt rulla"
-                    >
-                        ✕
-                    </button>
-                </div>
-                <p class="m-inspector-desc" id="m-inspector-desc">Select a metric to inspect.</p>
-            </div>
-
-            <!-- Rullande band med fjädrade sidotoner -->
-            <div class="m-marquee-viewport" id="mobile-marquee-viewport">
-                <div class="m-marquee-track" id="mobile-marquee-track">
-                    <!-- build:mobile-telemetry -->
-                </div>
-            </div>
+                <span lang="en">Back to top</span>
+                <span lang="sv">Till toppen</span>
+            </a>
+            <nav class="mobile-footer-links" aria-label="Legal" data-sv-aria-label="Juridiskt">
+                <a href="./privacy.html"><span lang="en">Privacy</span><span lang="sv">Integritet</span></a>
+                <a href="./privacy.html#terms"><span lang="en">Terms</span><span lang="sv">Villkor</span></a>
+                <a href="./privacy.html#cookies"><span lang="en">Cookies</span><span lang="sv">Kakor</span></a>
+                <a href="./privacy.html#accessibility"><span lang="en">Accessibility</span><span lang="sv">Tillgänglighet</span></a>
+            </nav>
+            <p>© <span class="footer-year">2026</span> Adam Nordling</p>
         </footer>
 
         <!-- CV MODAL PREVIEW -->

@@ -1,0 +1,54 @@
+@layer components {
+    /* Phones and tablets: a quiet, static close to the page. Desktop uses the metacard */
+    .mobile-footer {
+        display: none;
+    }
+
+    @media (max-width: 1250px) {
+        .mobile-footer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            font-family: var(--font-mono), monospace;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .mobile-footer a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 32px;
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+
+        .mobile-footer a:hover {
+            color: var(--accent);
+        }
+
+        .mobile-footer .return-to-top {
+            min-height: 38px;
+            padding: 0 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .mobile-footer .return-to-top:hover {
+            border-color: var(--accent);
+        }
+
+        .mobile-footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            column-gap: 18px;
+        }
+    }
+}

@@ -1,0 +1,79 @@
+import { on } from '../utils/dom';
+
+const DELAY_MS = 350;
+const GAP = 8;
+
+/** Draws `title` texts in the site's style. The attribute stays the source, so translations still work. */
+export function initTooltips(): void {
+    // Touch screens have no hover, and never showed the native ones
+    if (!window.matchMedia('(hover: hover)').matches) return;
+
+    const tooltip = document.createElement('div');
+    tooltip.className = 'tooltip';
+    // The title or aria-label already tells screen readers
+    tooltip.setAttribute('aria-hidden', 'true');
+    tooltip.hidden = true;
+    document.body.append(tooltip);
+
+    let owner: HTMLElement | null = null;
+    /** Held while hovering, so the browser does not draw its own on top. */
+    let heldTitle: string | null = null;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    const hide = (): void => {
+        clearTimeout(timer);
+        tooltip.hidden = true;
+        // A language switch may have written a new title in the meantime
+        if (owner && heldTitle !== null && !owner.hasAttribute('title')) owner.setAttribute('title', heldTitle);
+        owner = null;
+        heldTitle = null;
+    };
+
+    const place = (target: HTMLElement): void => {
+        const box = target.getBoundingClientRect();
+        const { offsetWidth: width, offsetHeight: height } = tooltip;
+        const left = Math.min(Math.max(box.left + (box.width - width) / 2, GAP), window.innerWidth - width - GAP);
+        const below = box.bottom + GAP;
+        const top = below + height > window.innerHeight ? box.top - height - GAP : below;
+        tooltip.style.left = `${left.toString()}px`;
+        tooltip.style.top = `${top.toString()}px`;
+    };
+
+    const show = (target: HTMLElement, holdTitle: boolean): void => {
+        const text = target.getAttribute('title');
+        if (!text) return;
+
+        owner = target;
+        if (holdTitle) {
+            heldTitle = text;
+            target.removeAttribute('title');
+        }
+        timer = setTimeout(() => {
+            tooltip.textContent = text;
+            tooltip.hidden = false;
+            place(target);
+        }, DELAY_MS);
+    };
+
+    const enter = (node: EventTarget | null, holdTitle: boolean): void => {
+        if (!(node instanceof Element) || owner?.contains(node)) return;
+        hide();
+        const target = node.closest<HTMLElement>('[title]');
+        if (target) show(target, holdTitle);
+    };
+
+    on(document, 'pointerover', e => {
+        enter(e.target, true);
+    });
+    on(document, 'focusin', e => {
+        if (e.target instanceof Element && e.target.matches(':focus-visible')) enter(e.target, false);
+    });
+    on(document, 'focusout', hide);
+    on(document, 'pointerdown', hide);
+    on(document, 'keydown', e => {
+        if (e.key === 'Escape') hide();
+    });
+    document.documentElement.addEventListener('pointerleave', hide);
+    window.addEventListener('scroll', hide, { capture: true, passive: true });
+    window.addEventListener('site:languagechange', hide);
+}

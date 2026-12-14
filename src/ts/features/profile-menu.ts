@@ -23,10 +23,27 @@ export function initProfileMenu(): void {
         toggleMenu(true);
     });
 
+    // A hidden extra: five quick clicks flip the portrait like a coin
+    const coin = card.parentElement;
+    let clickStreak = 0;
+    let lastClick = 0;
+    coin?.addEventListener('animationend', () => {
+        coin.classList.remove('is-spinning');
+    });
+
     // Click, tap, Enter or Space (the trigger button fires click for both keys)
     card.addEventListener('click', (e: MouseEvent) => {
         // If clicking an action item inside the menu, let the action run (do not close prematurely)
         if ((e.target as HTMLElement).closest('.profile-menu-item')) return;
+        // `detail` is 0 for Enter and Space, which should only ever open the menu
+        clickStreak = e.detail > 0 && e.timeStamp - lastClick < 500 ? clickStreak + 1 : 1;
+        lastClick = e.timeStamp;
+        if (clickStreak === 3) {
+            clickStreak = 0;
+            toggleMenu(false);
+            coin?.classList.add('is-spinning');
+            return;
+        }
         toggleMenu();
     });
 

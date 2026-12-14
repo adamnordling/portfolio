@@ -15,7 +15,24 @@
     /* =========================================================================
        1. PROFILE HEADER LOCKUP (Behåll alla dina snygga skuggor och effekter)
        ========================================================================= */
+    /* On the container: the card inside already has the tilt's transform */
+    .profile-card-container.is-spinning {
+        animation: coin-spin 1.2s cubic-bezier(0.3, 0.1, 0.2, 1);
+    }
+
+    @keyframes coin-spin {
+        from {
+            transform: perspective(1000px) rotateY(0);
+        }
+
+        to {
+            transform: perspective(1000px) rotateY(1080deg);
+        }
+    }
+
     .profile-card-container {
+        /* Quick taps must not zoom the page */
+        touch-action: manipulation;
         flex: 0 0 220px;
         width: 220px;
         height: 220px;

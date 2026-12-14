@@ -117,7 +117,7 @@ function renderProject(project: Project, index: number): string {
     const buttons = links
         .map(
             (link, index) =>
-                `<a ${href(link.href)} class="${index === 0 ? 'btn-primary' : 'btn-secondary'}">${text(link.label)}${NEW_TAB}</a>`
+                `<a ${href(link.href)} class="${index === 0 ? 'btn-primary' : 'btn-secondary'}" ${translated('title', link.hint)}>${text(link.label)}${NEW_TAB}</a>`
         )
         .join('\n');
 
@@ -143,14 +143,17 @@ function renderProject(project: Project, index: number): string {
 }
 
 const LEGAL_LINKS = [
-    { hash: '', en: 'Privacy', sv: 'Integritet' },
-    { hash: '#cookies', en: 'Cookies', sv: 'Kakor' },
-    { hash: '#terms', en: 'Terms', sv: 'Villkor' }
+    { hash: '', en: 'Privacy', sv: 'Integritet', hintEn: 'What data is handled, and your rights', hintSv: 'Vilka uppgifter som hanteras och dina rättigheter' },
+    { hash: '#cookies', en: 'Cookies', sv: 'Kakor', hintEn: 'What this site saves in your browser', hintSv: 'Vad sajten sparar i din webbläsare' },
+    { hash: '#terms', en: 'Terms', sv: 'Villkor', hintEn: 'Terms of use and copyright', hintSv: 'Användarvillkor och upphovsrätt' }
 ];
 
 /** Shared by the desktop and the phone footer. */
 function legalLinks(): string {
-    return LEGAL_LINKS.map(({ hash, en, sv }) => `<a href="./privacy.html${hash}">${text({ en, sv })}</a>`).join('\n');
+    return LEGAL_LINKS.map(
+        ({ hash, en, sv, hintEn, hintSv }) =>
+            `<a href="./privacy.html${hash}" title="${hintEn}" data-sv-title="${hintSv}">${text({ en, sv })}</a>`
+    ).join('\n');
 }
 
 const SECTIONS: Record<string, () => string> = {

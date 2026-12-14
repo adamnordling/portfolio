@@ -1,0 +1,25 @@
+@layer components {
+    .tooltip {
+        position: fixed;
+        z-index: 3000;
+        max-width: min(280px, calc(100vw - 16px));
+        padding: 6px 10px;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        background: var(--card-bg);
+        color: var(--text-primary);
+        font-family: var(--font-mono), monospace;
+        font-size: 0.75rem;
+        line-height: 1.45;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+        pointer-events: none;
+        animation: tooltip-in 0.15s ease;
+    }
+
+    @keyframes tooltip-in {
+        from {
+            opacity: 0;
+            transform: translateY(-3px);
+        }
+    }
+}

@@ -29,9 +29,8 @@ interface PrecomputedDot {
 
 export function initCanvasBackground(): void {
     const canvas = qs('#bg-canvas') as HTMLCanvasElement | null;
-    const portfolioWrapper = qs('.portfolio-wrapper');
-    const contentContainer = qs('.main-container');
-    if (!canvas || !portfolioWrapper || !contentContainer) return;
+    const contentContainer = qs('.main-container') ?? qs('.page-content');
+    if (!canvas || !contentContainer) return;
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -160,9 +159,9 @@ export function initCanvasBackground(): void {
 
     function cacheDocumentExclusions(): void {
         cachedExclusionRects = [];
-        const isDesktop = window.innerWidth > 1250;
         const rightPanelEl = document.querySelector<HTMLElement>('.right-panel');
         const leftPanelEl = document.querySelector<HTMLElement>('.left-panel');
+        const isDesktop = window.innerWidth > 1250 && leftPanelEl !== null;
 
         const windowScrollY = window.scrollY;
         const leftScrollY = isDesktop && leftPanelEl ? leftPanelEl.scrollTop : 0;
@@ -254,9 +253,9 @@ export function initCanvasBackground(): void {
     }
 
     function updateViewportExclusionsMath(): void {
-        const isDesktop = window.innerWidth > 1250;
         const rightPanelEl = document.querySelector<HTMLElement>('.right-panel');
         const leftPanelEl = document.querySelector<HTMLElement>('.left-panel');
+        const isDesktop = window.innerWidth > 1250 && leftPanelEl !== null;
 
         const windowScrollY = window.scrollY;
         const leftScrollY = isDesktop && leftPanelEl ? leftPanelEl.scrollTop : 0;

@@ -1,9 +1,10 @@
 /**
- * Build-time HTML for the repeated parts of index.html. Runs in Node through the Vite plugin,
+ * Build-time HTML for the shared and repeated parts of the pages. Runs in Node through the Vite plugin,
  * so the page ships as static markup and nothing here reaches the client bundle.
  */
-import { escapeHTML } from '../ts/utils/security';
-import { DEGREES, SKILL_COLUMNS, type Degree, type Label, type SkillGroup } from './outline';
+import { escapeHTML } from '../ts/utils/security.ts';
+import { HEADER, LANG_SCRIPT, THEME_SCRIPT } from './chrome.ts';
+import { DEGREES, SKILL_COLUMNS, type Degree, type Label, type SkillGroup } from './outline.ts';
 
 /** Both languages are in the page; CSS hides the inactive one. */
 function text(label: Label): string {
@@ -215,6 +216,9 @@ function complianceLinks(attributes: string): string {
 }
 
 const SECTIONS: Record<string, () => string> = {
+    'lang-script': () => LANG_SCRIPT,
+    'theme-script': () => THEME_SCRIPT,
+    header: () => HEADER,
     education: () => DEGREES.map(renderDegree).join('\n'),
     skills: () =>
         SKILL_COLUMNS.map(column => `<div class="skills-column">${column.map(renderSkillGroup).join('\n')}</div>`).join(
@@ -225,17 +229,11 @@ const SECTIONS: Record<string, () => string> = {
     compliance: () => marquee('meta-marquee-group', complianceLinks)
 };
 
-/** Replaces every `<!-- build:name -->` marker, failing the build on an unknown or missing one. */
+/** Replaces every `<!-- build:name -->` marker, failing the build on an unknown one. */
 export function renderSections(html: string): string {
-    const used = new Set<string>();
-    const result = html.replace(/<!-- build:([\w-]+) -->/g, (_marker, name: string) => {
+    return html.replace(/<!-- build:([\w-]+) -->/g, (_marker, name: string) => {
         const render = SECTIONS[name];
         if (!render) throw new Error(`Unknown build marker: ${name}`);
-        used.add(name);
         return render();
     });
-
-    const missing = Object.keys(SECTIONS).filter(name => !used.has(name));
-    if (missing.length > 0) throw new Error(`Missing build markers: ${missing.join(', ')}`);
-    return result;
 }

@@ -1,6 +1,6 @@
 import { defineConfig, type Plugin } from 'vite';
 import { minify } from 'html-minifier-terser';
-import { renderSections } from './src/prerender/render';
+import { renderSections } from './src/prerender/render.ts';
 
 /** Fills the `<!-- build:name -->` markers in index.html, in dev and in the build. */
 function renderSectionsPlugin(): Plugin {
@@ -20,13 +20,12 @@ function inlineAndMinifyHtml(): Plugin {
                 if (!fileName.endsWith('.css') || asset.type !== 'asset') continue;
 
                 const linkTag = new RegExp(`<link[^>]*href="[^"]*${fileName}"[^>]*>`, 'i');
-                // Keep stylesheets this page does not link: deleting them would break whatever does
+                // Only this page's stylesheets. The files stay in dist: other pages may link the same one
                 if (!linkTag.test(inlinedHtml)) continue;
 
                 const css = typeof asset.source === 'string' ? asset.source : new TextDecoder().decode(asset.source);
                 // A replacer function keeps `$` sequences in the CSS literal
                 inlinedHtml = inlinedHtml.replace(linkTag, () => `<style>${css}</style>`);
-                Reflect.deleteProperty(ctx.bundle, fileName);
             }
 
             return await minify(inlinedHtml, {
@@ -41,7 +40,8 @@ function inlineAndMinifyHtml(): Plugin {
 }
 
 export default defineConfig({
-    base: './',
+    // Root-absolute asset URLs: 404.html is served from any depth
+    base: '/',
     root: './',
     publicDir: 'public',
     plugins: [renderSectionsPlugin(), inlineAndMinifyHtml()],
@@ -49,6 +49,13 @@ export default defineConfig({
         outDir: 'dist',
         emptyOutDir: true,
         target: 'es2022',
-        cssCodeSplit: false
+        cssCodeSplit: true,
+        rolldownOptions: {
+            input: {
+                main: 'index.html',
+                notFound: '404.html',
+                privacy: 'privacy.html'
+            }
+        }
     }
 });

@@ -1,5 +1,5 @@
-import type { EDUCATION_COURSES } from '../ts/data/education-data';
-import type { SKILLS_DATA } from '../ts/data/skills-data';
+import type { EDUCATION_COURSES } from '../ts/data/education-data.ts';
+import type { SKILLS_DATA } from '../ts/data/skills-data.ts';
 
 /** A string is shown in both languages. */
 export type Label = string | { en: string; sv: string };

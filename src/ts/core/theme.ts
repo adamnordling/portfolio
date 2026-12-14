@@ -3,6 +3,12 @@ import { qs, qsa, on } from '../utils/dom';
 export type SiteTheme = 'light' | 'dark';
 export type FontType = 'default' | 'serif' | 'monospace';
 
+const FONTS: Record<FontType, string> = {
+    default: 'var(--font-default)',
+    serif: 'var(--font-serif)',
+    monospace: 'var(--font-mono)'
+};
+
 // src/ts/core/theme.ts
 export function initTheme(): void {
     const themeToggle = qs('.theme-toggle');
@@ -28,26 +34,33 @@ export function toggleTheme(): void {
     window.dispatchEvent(new CustomEvent('site:themechange', { detail: { theme } }));
 }
 
+function isFontType(value: string | null | undefined): value is FontType {
+    return value === 'default' || value === 'serif' || value === 'monospace';
+}
+
+function applyFont(font: FontType): void {
+    qsa('.font-btn').forEach(button => {
+        button.classList.toggle('active', button.getAttribute('data-font') === font);
+    });
+    document.documentElement.style.setProperty('--font-stack', FONTS[font]);
+    localStorage.setItem('site_font', font);
+}
+
+/** Moves on from the active button, so mouse and keyboard stay in sync. */
+export function cycleFont(): void {
+    const order = Object.keys(FONTS).filter(isFontType);
+    const active = order.findIndex(font => qs(`.font-btn.active[data-font="${font}"]`));
+    applyFont(order[(active + 1) % order.length] ?? 'default');
+}
+
 function initFonts(): void {
-    const fontButtons = qsa('.font-btn');
-
-    fontButtons.forEach(button => {
+    qsa('.font-btn').forEach(button => {
         on(button, 'click', () => {
-            fontButtons.forEach(btn => {
-                btn.classList.remove('active');
-            });
-            button.classList.add('active');
-
-            const fontSelection = button.getAttribute('data-font') as FontType | null;
-            let cssVariableValue = 'var(--font-default)';
-
-            if (fontSelection === 'serif') {
-                cssVariableValue = 'var(--font-serif)';
-            } else if (fontSelection === 'monospace') {
-                cssVariableValue = 'var(--font-mono)';
-            }
-
-            document.documentElement.style.setProperty('--font-stack', cssVariableValue);
+            const font = button.getAttribute('data-font');
+            if (isFontType(font)) applyFont(font);
         });
     });
+
+    const saved = localStorage.getItem('site_font');
+    applyFont(isFontType(saved) ? saved : 'default');
 }

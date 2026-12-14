@@ -10,9 +10,9 @@
         "typecheck": "tsc --noEmit",
         "lint": "eslint \"src/**/*.{ts,css}\" vite.config.ts eslint.config.js --max-warnings 0",
         "lint:fix": "eslint \"src/**/*.{ts,css}\" vite.config.ts eslint.config.js --fix",
-        "format": "prettier --check \"*.html\" \"public/**/*.html\" \"src/**/*.{ts,css,html}\" vite.config.ts eslint.config.js",
-        "format:fix": "prettier --write \"*.html\" \"public/**/*.html\" \"src/**/*.{ts,css,html}\" vite.config.ts eslint.config.js",
-        "fix": "npm run lint:fix && npm run format:fix",
+        "format": "prettier --check \"*.html\" \"src/**/*.{ts,css,html}\" vite.config.ts eslint.config.js",
+        "format:fix": "prettier --write \"*.html\" \"src/**/*.{ts,css,html}\" vite.config.ts eslint.config.js",
+        "fix": "npm run lint:fix && npm run format:fix && npm run build",
         "validate": "npm run typecheck && npm run lint && npm run format"
     },
     "prettier": {

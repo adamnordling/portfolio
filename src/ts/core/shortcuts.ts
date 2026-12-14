@@ -1,9 +1,8 @@
 import { qs, qsa, on } from '../utils/dom';
-import { toggleTheme } from './theme';
+import { cycleFont, toggleTheme } from './theme';
 import { setLanguage } from './i18n';
 import { openModal, closeModal, isModalOpen } from '../features/modal';
 
-const fontTypes = ['default', 'serif', 'monospace'] as const;
 let lastFocusedElement: HTMLElement | null = null;
 
 // Helper: Find first visible project card
@@ -329,14 +328,7 @@ export function initShortcuts(): void {
             e.preventDefault();
             openModal();
         }
-        if (key === 'f') {
-            // Cycle from the active button so mouse and keyboard stay in sync
-            const activeFont = qs('.font-btn.active')?.dataset['font'];
-            const nextIndex = (fontTypes.findIndex(font => font === activeFont) + 1) % fontTypes.length;
-            const fontName = fontTypes[nextIndex] ?? 'default';
-            const fontBtn = qs(`.font-btn[data-font="${fontName}"]`);
-            if (fontBtn) fontBtn.click();
-        }
+        if (key === 'f') cycleFont();
         if (/^[1-3]$/.test(key)) {
             const visibleCards = qsa('.app-card').filter(card => card.style.display !== 'none');
             const targetIndex = parseInt(key, 10) - 1;

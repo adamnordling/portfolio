@@ -92,7 +92,9 @@ export function initCanvasBackground(): void {
         '.app-content p',
         '.activity-title',
         '.activity-desc',
-        '.activity-time'
+        '.activity-time',
+        '.footer-links a',
+        '.meta-row-bottom > span'
     ];
 
     const visualSelectors = [
@@ -108,7 +110,10 @@ export function initCanvasBackground(): void {
         '.btn-primary',
         '.btn-secondary',
         '.stat-pill',
-        '.activity-item'
+        '.activity-item',
+        '.header-cli-repo-link',
+        '.hotkey-pill',
+        '.desktop-metacard .return-to-top'
     ];
 
     function isElementVisible(el: HTMLElement): boolean {

@@ -1,8 +1,9 @@
 import { currentLanguage, type Language } from '../core/i18n';
-import { qs } from '../utils/dom';
+import { qs, whenIdle } from '../utils/dom';
 
 interface PopupOptions<T> {
-    data: Record<string, T | undefined>;
+    /** Fetches the texts, which are kept out of the first download. */
+    load: () => Promise<Record<string, T | undefined>>;
     /** Attribute on the item that holds its key in `data`. */
     keyAttribute: string;
     render: (entry: T, lang: Language) => string;
@@ -15,10 +16,25 @@ export interface Popup {
 }
 
 /** One speech bubble shared by many items: it moves to whichever item is open. */
-export function createPopup<T>({ data, keyAttribute, render, onToggle }: PopupOptions<T>): Popup {
+export function createPopup<T>({ load, keyAttribute, render, onToggle }: PopupOptions<T>): Popup {
     const bubble = document.createElement('div');
     bubble.className = 'white-talk-bubble dynamic-bubble';
     let activeItem: HTMLElement | null = null;
+    /** Clicked, but its text has not arrived yet. */
+    let pendingItem: HTMLElement | null = null;
+    let data: Record<string, T | undefined> | null = null;
+    let request: Promise<void> | null = null;
+
+    const fetchData = (): Promise<void> =>
+        (request ??= load().then(
+            entries => {
+                data = entries;
+            },
+            (err: unknown) => {
+                request = null; // The next click tries again
+                console.warn('Popup text failed to load:', err);
+            }
+        ));
 
     const setOpen = (item: HTMLElement, open: boolean): void => {
         item.classList.toggle('has-bubble-open', open);
@@ -28,7 +44,7 @@ export function createPopup<T>({ data, keyAttribute, render, onToggle }: PopupOp
     };
 
     const show = (item: HTMLElement): void => {
-        const entry = data[item.getAttribute(keyAttribute) ?? ''];
+        const entry = data?.[item.getAttribute(keyAttribute) ?? ''];
         if (!entry) return;
 
         bubble.innerHTML = render(entry, currentLanguage());
@@ -38,6 +54,7 @@ export function createPopup<T>({ data, keyAttribute, render, onToggle }: PopupOp
     };
 
     const close = (): void => {
+        pendingItem = null;
         if (!activeItem) return;
         // Removing the focused close button would drop keyboard users back to the top of the page
         if (bubble.contains(document.activeElement)) qs('.item-trigger', activeItem)?.focus();
@@ -50,12 +67,28 @@ export function createPopup<T>({ data, keyAttribute, render, onToggle }: PopupOp
         if (activeItem) show(activeItem);
     });
 
+    // Fetched ahead of time, so the first click opens at once
+    whenIdle(() => {
+        void fetchData();
+    });
+
     return {
         close,
         toggle: (item: HTMLElement): void => {
-            const wasOpen = item === activeItem;
+            const wasOpen = item === activeItem || item === pendingItem;
             close();
-            if (!wasOpen) show(item);
+            if (wasOpen) return;
+            if (data) {
+                show(item);
+                return;
+            }
+            pendingItem = item;
+            void fetchData().then(() => {
+                // Unless something else was clicked or closed while waiting
+                if (pendingItem !== item) return;
+                pendingItem = null;
+                show(item);
+            });
         }
     };
 }

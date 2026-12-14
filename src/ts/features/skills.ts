@@ -1,4 +1,4 @@
-import { SKILLS_DATA, type SkillData } from '../../data/skills-data';
+import type { SkillData } from '../../data/skills-data';
 import type { Language } from '../core/i18n';
 import { qs, on } from '../utils/dom';
 import { initAccordion } from './accordion';
@@ -19,7 +19,7 @@ export function initSkills(): void {
     if (!section) return;
 
     const popup = createPopup<SkillData>({
-        data: SKILLS_DATA,
+        load: async () => (await import('../../data/skills-data')).SKILLS_DATA,
         keyAttribute: 'data-skill-key',
         render: renderSkill,
         // Lifts the column and group so the bubble paints above its neighbours

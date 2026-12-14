@@ -1,4 +1,4 @@
-import { EDUCATION_COURSES, type CourseData } from '../../data/education-data';
+import type { CourseData } from '../../data/education-data';
 import type { Language } from '../core/i18n';
 import { qs } from '../utils/dom';
 import { initAccordion } from './accordion';
@@ -35,7 +35,7 @@ export function initEducation(): void {
         headerSelector: '.edu-group-header',
         itemSelector: '.course-item',
         popup: createPopup<CourseData>({
-            data: EDUCATION_COURSES,
+            load: async () => (await import('../../data/education-data')).EDUCATION_COURSES,
             keyAttribute: 'data-course-id',
             render: renderCourse
         })

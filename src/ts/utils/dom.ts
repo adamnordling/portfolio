@@ -34,6 +34,15 @@ export function on(
     element.addEventListener(event, handler, options);
 }
 
+/** Runs work that can wait until the page has settled. */
+export function whenIdle(callback: () => void): void {
+    if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(callback, { timeout: 1500 });
+    } else {
+        setTimeout(callback, 100);
+    }
+}
+
 /** Closes the language, filter and portrait menus. */
 export function closeMenus(): void {
     qsa('.menu-open, .profile-menu-open').forEach(el => {

@@ -38,8 +38,7 @@ export function initCanvasBackground(): void {
     let height = 0;
     let mouseX = -1000;
     let mouseY = -1000;
-    let isAnimating = false;
-    let stopTimeout: ReturnType<typeof setTimeout> | null = null;
+    let drawRafId: number | null = null;
     let resizeTimeout: ReturnType<typeof setTimeout> | null = null;
     let scrollRafId: number | null = null;
 
@@ -56,6 +55,12 @@ export function initCanvasBackground(): void {
     let activeViewportExclusions: ActiveExclusion[] = [];
     let cachedGridDots: PrecomputedDot[] = [];
     const textRange = document.createRange();
+
+    // The resting dots as one picture, so pointer movement only repaints the dots that glow
+    const layer = document.createElement('canvas');
+    const layerCtx = layer.getContext('2d');
+    let layerColor = '';
+    let isLayerStale = true;
 
     const DARK_BASE_ALPHA = 0.12;
     const DARK_GLOW_ALPHA = 0.9;
@@ -229,6 +234,7 @@ export function initCanvasBackground(): void {
 
     function rebuildDotGridCache(): void {
         cachedGridDots = [];
+        isLayerStale = true;
         const isMobile = width <= 1250;
         const maxZone = TEXT_CLEARANCE + FADE_ZONE;
         const maxZoneSq = maxZone * maxZone;
@@ -458,31 +464,16 @@ export function initCanvasBackground(): void {
         draw();
     });
 
-    function renderLoop(): void {
-        if (!isAnimating) return;
-        draw();
-        requestAnimationFrame(renderLoop);
-    }
-
-    function wakeAnimation(): void {
-        if (!isAnimating) {
-            isAnimating = true;
-            requestAnimationFrame(renderLoop);
-        }
-        if (stopTimeout) clearTimeout(stopTimeout);
-        stopTimeout = setTimeout(() => {
-            isAnimating = false;
+    /** At most one redraw per frame: nothing changes between pointer events. */
+    function requestDraw(): void {
+        drawRafId ??= requestAnimationFrame(() => {
+            drawRafId = null;
             draw();
-        }, 400);
+        });
     }
 
     on(document, 'visibilitychange', () => {
-        if (document.hidden) {
-            isAnimating = false;
-            if (stopTimeout) clearTimeout(stopTimeout);
-        } else {
-            draw();
-        }
+        if (!document.hidden) draw();
     });
 
     on(
@@ -491,7 +482,7 @@ export function initCanvasBackground(): void {
         (e: MouseEvent) => {
             mouseX = e.clientX;
             mouseY = e.clientY;
-            wakeAnimation();
+            requestDraw();
         },
         { passive: true }
     );
@@ -499,7 +490,7 @@ export function initCanvasBackground(): void {
     on(window, 'mouseleave', () => {
         mouseX = -1000;
         mouseY = -1000;
-        wakeAnimation();
+        requestDraw();
     });
 
     on(
@@ -510,7 +501,7 @@ export function initCanvasBackground(): void {
             if (touch) {
                 mouseX = touch.clientX;
                 mouseY = touch.clientY;
-                wakeAnimation();
+                requestDraw();
             }
         },
         { passive: true }
@@ -523,57 +514,55 @@ export function initCanvasBackground(): void {
             setTimeout(() => {
                 mouseX = -1000;
                 mouseY = -1000;
-                wakeAnimation();
+                requestDraw();
             }, 200);
         },
         { passive: true }
     );
 
-    interface ActiveDot {
-        x: number;
-        y: number;
-        distSq: number;
-        flankFade: number;
+    function renderLayer(target: CanvasRenderingContext2D, color: string): void {
+        // Assigning a size also clears the layer
+        layer.width = width;
+        layer.height = height;
+        target.fillStyle = color;
+        target.beginPath();
+        for (const dot of cachedGridDots) {
+            target.moveTo(dot.x + 1.3, dot.y);
+            target.arc(dot.x, dot.y, 1.3, 0, Math.PI * 2);
+        }
+        target.fill();
+        layerColor = color;
+        isLayerStale = false;
     }
 
     function draw(): void {
-        if (!ctx) return;
-        ctx.clearRect(0, 0, width, height);
+        if (!ctx || !layerCtx || width === 0 || height === 0) return;
 
         const isLight = document.body.classList.contains('light-theme');
-        const isMobile = width <= 1250;
-        const baseColor = isLight ? 'rgba(0, 0, 0, ' : 'rgba(255, 255, 255, ';
-        const touchRadius = isMobile ? 100 : 140;
+        const touchRadius = width <= 1250 ? 100 : 140;
         const touchRadiusSq = touchRadius * touchRadius;
         const defaultAlpha = (isLight ? LIGHT_BASE_ALPHA : DARK_BASE_ALPHA) * 0.7;
+        const baseColor = `rgba(${isLight ? '0, 0, 0' : '255, 255, 255'}, ${defaultAlpha.toString()})`;
 
-        ctx.beginPath();
-        ctx.fillStyle = `${baseColor}${defaultAlpha.toString()})`;
+        if (isLayerStale || layerColor !== baseColor) renderLayer(layerCtx, baseColor);
 
-        const activeDots: ActiveDot[] = [];
+        ctx.clearRect(0, 0, width, height);
+        ctx.drawImage(layer, 0, 0);
+
+        const glowAlphaMax = isLight ? LIGHT_GLOW_ALPHA : DARK_GLOW_ALPHA;
 
         for (const dot of cachedGridDots) {
             const dx = mouseX - dot.x;
             const dy = mouseY - dot.y;
             const distSq = dx * dx + dy * dy;
+            if (distSq >= touchRadiusSq) continue;
 
-            if (distSq < touchRadiusSq) {
-                activeDots.push({ x: dot.x, y: dot.y, distSq, flankFade: dot.flankFade });
-            } else {
-                ctx.moveTo(dot.x + 1.3, dot.y);
-                ctx.arc(dot.x, dot.y, 1.3, 0, Math.PI * 2);
-            }
-        }
-        ctx.fill();
-
-        const glowAlphaMax = isLight ? LIGHT_GLOW_ALPHA : DARK_GLOW_ALPHA;
-
-        for (const dot of activeDots) {
-            const dist = Math.sqrt(dot.distSq);
-            const influence = 1 - dist / touchRadius;
+            const influence = 1 - Math.sqrt(distSq) / touchRadius;
             const radius = 1.3 + influence * 2.2;
             const alpha = (defaultAlpha + influence * (glowAlphaMax - defaultAlpha)) * dot.flankFade;
 
+            // Lift the resting dot out of the picture before drawing its glow
+            ctx.clearRect(dot.x - 2, dot.y - 2, 4, 4);
             ctx.beginPath();
             ctx.arc(dot.x, dot.y, radius, 0, Math.PI * 2);
             // A deeper blue on light: the bright one washes out against grey

@@ -12,6 +12,7 @@ import { initProfileMenu } from './features/profile-menu';
 import { initSkills } from './features/skills';
 import { initCardTilt } from './features/tilt';
 import { loadGitHubActivity } from './services/github';
+import { whenIdle } from './utils/dom';
 
 document.addEventListener('DOMContentLoaded', () => {
     // 1. Critical visual setup
@@ -26,15 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initPanels();
 
     // 2. Schedule secondary background widgets in an idle slice to prevent long-task TBT
-    const scheduleSecondary = (cb: () => void): void => {
-        if ('requestIdleCallback' in window) {
-            window.requestIdleCallback(cb, { timeout: 1500 });
-        } else {
-            setTimeout(cb, 100);
-        }
-    };
-
-    scheduleSecondary(() => {
+    whenIdle(() => {
         document.querySelectorAll('.footer-year').forEach(el => {
             el.textContent = String(new Date().getFullYear());
         });

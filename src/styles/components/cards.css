@@ -134,6 +134,10 @@
         mask-image: linear-gradient(to bottom, black 40%, transparent);
     }
 
+    .app-card:not(.fits) .desc-clamp {
+        cursor: pointer;
+    }
+
     .app-card.is-expanded .desc-clamp {
         max-height: var(--desc-height);
     }

@@ -29,8 +29,15 @@ export function initProjectText(): void {
         new ResizeObserver(measure).observe(paragraph);
         on(clamp, 'transitionend', measure);
 
-        on(button, 'click', () => {
+        const toggle = (): void => {
             setExpanded(!card.classList.contains('is-expanded'));
+        };
+
+        on(button, 'click', toggle);
+
+        // The text itself works too, like the bio. Selecting it must not fold it
+        on(clamp, 'click', () => {
+            if (!card.classList.contains('fits') && !window.getSelection()?.toString()) toggle();
         });
 
         // Single column: close once scrolled past, like the bio

@@ -94,28 +94,57 @@
         -webkit-user-select: text;
     }
 
+    /* Three lengths of project description: full, medium on phones, short on the smallest */
+    .desc-medium,
+    .desc-short {
+        display: none;
+    }
+
+    @media (max-width: 767px) {
+        .desc-full {
+            display: none;
+        }
+
+        .desc-medium {
+            display: inline;
+        }
+    }
+
+    @media (max-width: 374px) {
+        .desc-medium {
+            display: none;
+        }
+
+        .desc-short {
+            display: inline;
+        }
+    }
+
     .app-links {
         display: flex;
         gap: 10px;
         margin-top: auto;
     }
 
+    /* Buttons share the site's chip language: monospace, thin border, accent on interaction */
     .btn-primary,
     .btn-secondary {
         display: inline-flex;
+        flex: 1;
         align-items: center;
         justify-content: center;
         gap: 6px;
-        font-size: 0.82rem;
-        font-weight: 500;
-        text-decoration: none;
+        min-height: 38px;
         padding: 8px 14px;
+        border: 1px solid var(--border-color);
         border-radius: 6px;
-        flex: 1;
+        font-family: var(--font-mono), monospace;
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-decoration: none;
         cursor: pointer;
         user-select: none;
         -webkit-user-select: none;
-        transform: none;
         transition:
             background-color 0.18s ease,
             border-color 0.18s ease,
@@ -123,67 +152,30 @@
     }
 
     .btn-primary {
-        background-color: #27272a;
-        border: 1px solid #3f3f46;
-        color: #f4f4f5;
+        background-color: color-mix(in srgb, var(--accent) 10%, transparent);
+        border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+        color: var(--accent);
     }
 
     .btn-primary:hover {
-        background-color: #3f3f46;
-        border-color: #52525b;
-        color: #ffffff;
-    }
-
-    .btn-primary:active {
-        background-color: #202023;
+        background-color: var(--accent);
+        border-color: var(--accent);
+        color: var(--bg-color);
     }
 
     .btn-secondary {
-        background-color: #1a1b21;
-        border: 1px solid #2e303b;
-        color: #a1a1aa;
+        background-color: transparent;
+        color: var(--text-secondary);
     }
 
     .btn-secondary:hover {
-        background-color: #27272a;
-        border-color: #3f3f46;
-        color: #f4f4f5;
+        border-color: var(--accent);
+        color: var(--text-primary);
     }
 
+    .btn-primary:active,
     .btn-secondary:active {
-        background-color: #16171c;
-    }
-
-    body.light-theme .btn-primary {
-        background-color: #d8dae0;
-        border: 1px solid #c3c6cf;
-        color: #18181b;
-    }
-
-    body.light-theme .btn-primary:hover {
-        background-color: #cbced6;
-        border-color: #a1a1aa;
-        color: #09090b;
-    }
-
-    body.light-theme .btn-primary:active {
-        background-color: #bec2cc;
-    }
-
-    body.light-theme .btn-secondary {
-        background-color: #e2e4e9;
-        border: 1px solid #c9ccd5;
-        color: #52525b;
-    }
-
-    body.light-theme .btn-secondary:hover {
-        background-color: #d8dae0;
-        border-color: #b9bdc8;
-        color: #18181b;
-    }
-
-    body.light-theme .btn-secondary:active {
-        background-color: #ced1d8;
+        opacity: 0.8;
     }
 
     .app-status-badge {
@@ -309,7 +301,7 @@
         font-size: 0.75rem; /* 12px - uppfyller WCAG och Beavercheck */
     }
 
-    /* 3. Sökfältets styling intill kategoridropdownen */
+    /* Search and category filter */
     .search-input-wrapper {
         position: relative;
         display: inline-flex;
@@ -324,6 +316,7 @@
     }
 
     .project-search-field {
+        width: 190px;
         height: 38px;
         padding: 0 12px 0 32px;
         background: var(--card-bg);
@@ -332,18 +325,13 @@
         color: var(--text-primary);
         font-family: var(--font-mono), monospace;
         font-size: 0.78rem;
-        outline: none;
         transition:
             border-color 0.2s ease,
             box-shadow 0.2s ease;
-        width: 190px; /* Fixed width on desktop */
     }
 
-    /* Keep steady width on click / focus (no jumping or expanding) */
-    .project-search-field:focus,
-    .project-search-field:focus-visible {
-        width: 190px;
-        outline: none;
+    .project-search-field:focus {
+        outline: 2px solid transparent; /* still drawn in forced-colours mode */
         border-color: var(--accent);
         box-shadow: 0 0 0 1px var(--accent);
     }
@@ -352,16 +340,30 @@
         color: var(--text-muted);
     }
 
-    /* Filter mobile label visibility rules */
+    /* Below 16px, iOS zooms the page when the field is focused. The placeholder stays small */
+    @media (pointer: coarse) {
+        .project-search-field {
+            font-size: 1rem;
+        }
+
+        .project-search-field::placeholder {
+            font-size: 0.78rem;
+        }
+    }
+
     .filter-label-mobile {
         display: none;
     }
 
     @media (max-width: 768px) {
-        .header-actions {
-            flex-direction: column-reverse; /* Vänder ordningen så Category hamnar överst och Search rakt under */
-            align-items: flex-end; /* Håller båda snyggt kant-i-kant till höger */
-            gap: 8px;
+        /* One full width toolbar: search takes what the filter button leaves */
+        .search-input-wrapper {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .project-search-field {
+            width: 100%;
         }
     }
 
@@ -373,74 +375,11 @@
         .filter-label-mobile {
             display: inline;
         }
-
-        .filter-trigger {
-            padding: 0 10px;
-            gap: 5px;
-        }
     }
+
     @media (max-width: 480px) {
-        /* Balanced side-by-side row with safe container margins */
-        .header-actions {
-            display: flex;
-            flex-direction: row;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            padding: 2px 0;
-            box-sizing: border-box;
-        }
-
-        /* Search takes all remaining space smoothly without squeezing the button */
-        .search-input-wrapper {
-            flex: 1 1 auto;
-            min-width: 0;
-            width: auto;
-            margin-left: 0;
-        }
-
-        .project-search-field {
-            width: 100%;
-            max-width: none;
-            height: 38px;
-            box-sizing: border-box;
-        }
-
-        .project-search-field:focus,
-        .project-search-field:focus-visible {
-            width: 100%;
-        }
-
-        /* Category button stays stable on the right with comfortable internal padding */
-        .filter-dropdown {
-            flex: 0 0 auto;
-            flex-shrink: 0;
-            position: relative;
-        }
-
-        .filter-trigger {
-            height: 38px;
-            padding: 0 12px;
-            gap: 6px;
-            white-space: nowrap;
-        }
-
-        /* Clean focus glow that stays inside the container without spilling */
-        .filter-trigger:focus-visible,
-        .filter-dropdown.menu-open .filter-trigger {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 1px var(--accent);
-        }
-
-        /* Dropdown menu opens safely to the left */
-        .filter-menu {
-            right: 0;
-            left: auto;
-            min-width: 140px;
-            max-width: 200px;
-            width: max-content;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+        .filter-prefix {
+            display: none;
         }
     }
 }

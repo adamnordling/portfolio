@@ -41,7 +41,7 @@
   Content-Disposition: inline
   Cache-Control: public, max-age=0, must-revalidate
 
-  /favicon.ico
+/favicon.ico
   ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate
   Server-Timing: cfEdge;desc="Cloudflare Edge"

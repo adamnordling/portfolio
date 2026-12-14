@@ -16,16 +16,20 @@ export function initClipboard(): void {
         // Skapas i minnet direkt vid klick
         const email = String.fromCharCode(...EMAIL_BYTES);
 
-        void navigator.clipboard.writeText(email).catch(() => {
-            // Urklippsfel
-        });
+        // Only confirm a copy that actually happened
+        void navigator.clipboard
+            .writeText(email)
+            .then(() => {
+                emailToast?.classList.add('is-visible');
 
-        emailToast?.classList.add('is-visible');
-
-        if (toastTimeout) clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(() => {
-            emailToast?.classList.remove('is-visible');
-        }, 2200);
+                if (toastTimeout) clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    emailToast?.classList.remove('is-visible');
+                }, 2200);
+            })
+            .catch((err: unknown) => {
+                console.warn('Clipboard write failed:', err);
+            });
     }
 
     on(emailCopyBtn, 'click', e => {

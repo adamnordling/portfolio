@@ -28,9 +28,7 @@ export function openModal(): void {
     document.body.style.overflow = 'hidden';
 
     const focusables = getFocusableElements(cvModal);
-    if (focusables.length > 0) {
-        focusables[0].focus();
-    }
+    focusables[0]?.focus();
 }
 
 export function closeModal(): void {
@@ -81,10 +79,9 @@ export function initModal(): void {
 
             if (e.key === 'Tab') {
                 const focusables = getFocusableElements(cvModal);
-                if (focusables.length === 0) return;
-
                 const first = focusables[0];
-                const last = focusables[focusables.length - 1];
+                const last = focusables.at(-1);
+                if (!first || !last) return;
 
                 if (e.shiftKey && document.activeElement === first) {
                     e.preventDefault();

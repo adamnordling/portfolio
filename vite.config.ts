@@ -1,26 +1,26 @@
-import {defineConfig, type Plugin} from 'vite';
-import {minify} from 'html-minifier-terser';
+import { defineConfig, type Plugin } from 'vite';
+import { minify } from 'html-minifier-terser';
 
 function inlineAndMinifyHtml(): Plugin {
     return {
         name: 'inline-and-minify-html',
         apply: 'build',
         enforce: 'post',
-        async transformIndexHtml(html, ctx) {
+        async transformIndexHtml(html, ctx): Promise<string> {
             if (!ctx.bundle) return html;
             let inlinedHtml = html;
 
             for (const [fileName, asset] of Object.entries(ctx.bundle)) {
-                if (fileName.endsWith('.css') && asset.type === 'asset') {
-                    const cssContent = typeof asset.source === 'string' ? asset.source : asset.source.toString();
+                if (!fileName.endsWith('.css') || asset.type !== 'asset') continue;
 
-                    inlinedHtml = inlinedHtml.replace(
-                        new RegExp(`<link[^>]*href="[^"]*${fileName}"[^>]*>`, 'i'),
-                        `<style>${cssContent}</style>`
-                    );
+                const linkTag = new RegExp(`<link[^>]*href="[^"]*${fileName}"[^>]*>`, 'i');
+                // Keep stylesheets this page does not link: deleting them would break whatever does
+                if (!linkTag.test(inlinedHtml)) continue;
 
-                    delete ctx.bundle[fileName];
-                }
+                const css = typeof asset.source === 'string' ? asset.source : new TextDecoder().decode(asset.source);
+                // A replacer function keeps `$` sequences in the CSS literal
+                inlinedHtml = inlinedHtml.replace(linkTag, () => `<style>${css}</style>`);
+                Reflect.deleteProperty(ctx.bundle, fileName);
             }
 
             return await minify(inlinedHtml, {

@@ -189,8 +189,7 @@ export function initCanvasBackground(): void {
             try {
                 textRange.selectNodeContents(el);
                 const rects = textRange.getClientRects();
-                for (let i = 0; i < rects.length; i++) {
-                    const r = rects[i];
+                for (const r of rects) {
                     if (r.width > 0 && r.height > 0) {
                         cachedExclusionRects.push({
                             pageLeft: r.left,
@@ -264,8 +263,7 @@ export function initCanvasBackground(): void {
         const rightScrollY = isDesktop && rightPanelEl ? rightPanelEl.scrollTop : 0;
 
         activeViewportExclusions = [];
-        for (let i = 0; i < cachedExclusionRects.length; i++) {
-            const item = cachedExclusionRects[i];
+        for (const item of cachedExclusionRects) {
             const scrollOffset = item.isSticky
                 ? 0
                 : isDesktop
@@ -333,8 +331,7 @@ export function initCanvasBackground(): void {
                 if (activeViewportExclusions.length > 0) {
                     let minTextDistSq = 999999;
 
-                    for (let i = 0; i < activeViewportExclusions.length; i++) {
-                        const r = activeViewportExclusions[i];
+                    for (const r of activeViewportExclusions) {
                         // Fast early rejection: skip if dot is further than maxZone
                         if (x < r.left - maxZone || x > r.right + maxZone) continue;
                         if (y < r.top - maxZone || y > r.bottom + maxZone) continue;
@@ -548,9 +545,10 @@ export function initCanvasBackground(): void {
         window,
         'touchmove',
         (e: TouchEvent) => {
-            if (e.touches.length > 0) {
-                mouseX = e.touches[0].clientX;
-                mouseY = e.touches[0].clientY;
+            const touch = e.touches[0];
+            if (touch) {
+                mouseX = touch.clientX;
+                mouseY = touch.clientY;
                 wakeAnimation();
             }
         },
@@ -592,10 +590,8 @@ export function initCanvasBackground(): void {
         ctx.fillStyle = `${baseColor}${defaultAlpha.toString()})`;
 
         const activeDots: ActiveDot[] = [];
-        const dotsLen = cachedGridDots.length;
 
-        for (let i = 0; i < dotsLen; i++) {
-            const dot = cachedGridDots[i];
+        for (const dot of cachedGridDots) {
             const dx = mouseX - dot.x;
             const dy = mouseY - dot.y;
             const distSq = dx * dx + dy * dy;
@@ -610,10 +606,8 @@ export function initCanvasBackground(): void {
         ctx.fill();
 
         const glowAlphaMax = isLight ? LIGHT_GLOW_ALPHA : DARK_GLOW_ALPHA;
-        const activeLen = activeDots.length;
 
-        for (let i = 0; i < activeLen; i++) {
-            const dot = activeDots[i];
+        for (const dot of activeDots) {
             const dist = Math.sqrt(dot.distSq);
             const influence = 1 - dist / touchRadius;
             const radius = 1.3 + influence * 2.2;

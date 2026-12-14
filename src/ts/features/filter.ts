@@ -1,12 +1,14 @@
 import { qs, qsa, on } from '../utils/dom';
 
-const CATEGORY_MAP: Record<
-    string,
-    { en: { desktop: string; mobile: string }; sv: { desktop: string; mobile: string } }
-> = {
+interface CategoryLabel {
+    en: { desktop: string; mobile: string };
+    sv: { desktop: string; mobile: string };
+}
+
+const CATEGORY_MAP: Record<string, CategoryLabel> & { all: CategoryLabel } = {
     all: {
-        en: { desktop: 'All', mobile: 'All' },
-        sv: { desktop: 'Alla', mobile: 'Alla' }
+        en: { desktop: 'All Projects', mobile: 'All' },
+        sv: { desktop: 'Alla projekt', mobile: 'Alla' }
     },
     ai: {
         en: { desktop: 'AI & Machine Learning', mobile: 'AI & ML' },

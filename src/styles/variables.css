@@ -28,4 +28,11 @@
         --accent: #1d4ed8;
         color-scheme: light;
     }
+
+    /* Floor for small text on phones, used as max(<size>, var(--fs-min, 0px)) */
+    @media (max-width: 768px) {
+        :root {
+            --fs-min: 0.75rem;
+        }
+    }
 }

@@ -41,8 +41,8 @@ export function initPerformanceMonitoring(): void {
         // 1. Observe Largest Contentful Paint (LCP)
         const lcpObserver = new PerformanceObserver(entryList => {
             const entries = entryList.getEntries();
-            if (entries.length > 0) {
-                const lastEntry = entries[entries.length - 1];
+            const lastEntry = entries.at(-1);
+            if (lastEntry) {
                 const lcpMs = Math.round(lastEntry.startTime);
                 console.warn(`⚡ [Core Web Vitals] LCP: ${lcpMs.toString()}ms`);
 

@@ -248,7 +248,7 @@
     }
 
     .bubble-title {
-        font-size: 0.74rem;
+        font-size: max(0.74rem, var(--fs-min, 0px));
         font-weight: 700;
         font-family: var(--font-mono), monospace;
         color: #1d4ed8;

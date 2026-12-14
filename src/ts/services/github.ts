@@ -136,7 +136,7 @@ function renderActivity(items: CommitItem[], stats: { today: number; totalCommit
         .slice(0, 5)
         .map(item => {
             const rawMsg = item.commit.message || 'Code commit';
-            const commitMessage = escapeHTML(rawMsg.split('\n')[0].trim());
+            const commitMessage = escapeHTML((rawMsg.split('\n')[0] ?? '').trim());
             const repoName = escapeHTML(item.repository.name);
             const commitUrl = sanitizeGithubUrl(item.html_url, `https://github.com/${GITHUB_USERNAME}`);
             const commitDate = item.commit.author.date || new Date().toISOString();
@@ -219,39 +219,42 @@ export async function loadGitHubActivity(): Promise<void> {
             return;
         }
 
+        // Handled below: show the cache, or the "unavailable" message
+        if (reposRes.status !== 'fulfilled' || !reposRes.value.ok) {
+            throw new Error('GitHub repository request failed');
+        }
+
         const allCommits: CommitItem[] = [];
 
-        if (reposRes.status === 'fulfilled' && reposRes.value.ok) {
-            const reposData = (await reposRes.value.json()) as GitHubRepoItem[];
+        const reposData = (await reposRes.value.json()) as GitHubRepoItem[];
 
-            const commitPromises = reposData.slice(0, 3).map(async repo => {
-                try {
-                    const commitsRes = await fetch(
-                        `https://api.github.com/repos/${repo.owner.login}/${repo.name}/commits?per_page=5`,
-                        { headers, cache: 'no-store' }
-                    );
-                    if (commitsRes.ok) {
-                        const directCommits = (await commitsRes.json()) as GitHubDirectCommit[];
-                        return directCommits.map(c => ({
-                            commit: {
-                                message: c.commit.message,
-                                author: { date: c.commit.author.date }
-                            },
-                            repository: { name: repo.name },
-                            html_url: c.html_url,
-                            sha: c.sha
-                        }));
-                    }
-                } catch {
-                    return [];
+        const commitPromises = reposData.slice(0, 3).map(async repo => {
+            try {
+                const commitsRes = await fetch(
+                    `https://api.github.com/repos/${repo.owner.login}/${repo.name}/commits?per_page=30`,
+                    { headers, cache: 'no-store' }
+                );
+                if (commitsRes.ok) {
+                    const directCommits = (await commitsRes.json()) as GitHubDirectCommit[];
+                    return directCommits.map(c => ({
+                        commit: {
+                            message: c.commit.message,
+                            author: { date: c.commit.author.date }
+                        },
+                        repository: { name: repo.name },
+                        html_url: c.html_url,
+                        sha: c.sha
+                    }));
                 }
+            } catch {
                 return [];
-            });
-
-            const settledCommits = await Promise.all(commitPromises);
-            for (const repoCommits of settledCommits) {
-                allCommits.push(...repoCommits);
             }
+            return [];
+        });
+
+        const settledCommits = await Promise.all(commitPromises);
+        for (const repoCommits of settledCommits) {
+            allCommits.push(...repoCommits);
         }
 
         if (allCommits.length === 0 && fallbackCommits.length > 0) {
@@ -261,7 +264,8 @@ export async function loadGitHubActivity(): Promise<void> {
 
         allCommits.sort((a, b) => new Date(b.commit.author.date).getTime() - new Date(a.commit.author.date).getTime());
         const finalCommits = allCommits.slice(0, 5);
-        const commitsToday = finalCommits.filter(c => isToday(c.commit.author.date)).length;
+        // Counted before the list is cut to 5
+        const commitsToday = allCommits.filter(c => isToday(c.commit.author.date)).length;
 
         // Preserve previous total count if Search API hit the 10 req/min limit
         let exactTotalCommits = fallbackStats.totalCommits;
@@ -298,8 +302,8 @@ export async function loadGitHubActivity(): Promise<void> {
             localStorage.setItem(CACHE_COMMITS_KEY, JSON.stringify(finalCommits));
             localStorage.setItem(CACHE_STATS_KEY, JSON.stringify(stats));
             localStorage.setItem(CACHE_TIME_KEY, Date.now().toString());
-            renderActivity(finalCommits, stats);
         }
+        renderActivity(finalCommits, stats);
         return;
     } catch (err: unknown) {
         console.error('GitHub API Fetch Error:', err);

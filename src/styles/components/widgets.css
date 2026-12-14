@@ -711,7 +711,7 @@
     }
 
     .lh-title {
-        font-size: 0.7rem;
+        font-size: max(0.7rem, var(--fs-min, 0px));
         font-weight: 700;
         letter-spacing: 0.05em;
         color: var(--text-primary);
@@ -731,13 +731,13 @@
 
     .lh-val {
         color: #10b981;
-        font-size: 0.7rem;
+        font-size: max(0.7rem, var(--fs-min, 0px));
         font-weight: 700;
     }
 
     .lh-item small {
         color: var(--text-muted);
-        font-size: 0.68rem;
+        font-size: max(0.68rem, var(--fs-min, 0px));
     }
 
     .telemetry-pill {
@@ -812,7 +812,7 @@
     }
 
     .hotkey-pill {
-        font-size: 0.7rem;
+        font-size: max(0.7rem, var(--fs-min, 0px));
         color: var(--text-muted);
         display: inline-flex;
         align-items: center;
@@ -824,7 +824,7 @@
         border: 1px solid rgba(255, 255, 255, 0.1);
         border-radius: 3px;
         padding: 0 4px;
-        font-size: 0.7rem;
+        font-size: max(0.7rem, var(--fs-min, 0px));
         font-weight: 700;
         color: var(--text-primary);
     }
@@ -888,19 +888,19 @@
 
         .m-dock-meta-row {
             padding-bottom: 8px !important;
-            font-size: 0.72rem !important;
+            font-size: max(0.72rem, var(--fs-min, 0px)) !important;
         }
 
         .m-dock-meta-row .return-to-top {
             min-width: unset !important;
             padding: 2px 8px !important;
-            font-size: 0.72rem !important;
+            font-size: max(0.72rem, var(--fs-min, 0px)) !important;
             height: 22px !important;
         }
 
         .m-dock-meta-row .meta-status-label,
         .m-dock-meta-row .meta-copyright {
-            font-size: 0.72rem !important;
+            font-size: max(0.72rem, var(--fs-min, 0px)) !important;
         }
     }
 

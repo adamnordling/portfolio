@@ -4,16 +4,13 @@ import { setLanguage } from './i18n';
 import { openModal, closeModal, isModalOpen } from '../features/modal';
 
 const fontTypes = ['default', 'serif', 'monospace'] as const;
-let currentFontIndex = 0;
 let lastFocusedElement: HTMLElement | null = null;
 
 // Helper: Find first visible project card
 function getFirstVisibleProjectCard(): HTMLElement | null {
     const cards = qsa('.app-card');
     const visible = cards.find(card => card.style.display !== 'none' && card.offsetWidth > 0);
-    if (visible) return visible;
-    if (cards.length > 0) return cards[0];
-    return null;
+    return visible ?? cards[0] ?? null;
 }
 
 // Helper: Focusable elements in Top Header
@@ -167,12 +164,12 @@ export function initShortcuts(): void {
                 if (isForward) {
                     if (currentIndex < filterBtns.length - 1) {
                         e.preventDefault();
-                        filterBtns[currentIndex + 1].focus();
+                        filterBtns[currentIndex + 1]?.focus();
                         return;
                     } else {
                         e.preventDefault();
-                        if (!filterBtns[0].classList.contains('active')) {
-                            filterBtns[0].click();
+                        if (!filterBtns[0]?.classList.contains('active')) {
+                            filterBtns[0]?.click();
                         }
                         requestAnimationFrame(() => {
                             const firstProject = getFirstVisibleProjectCard();
@@ -183,12 +180,12 @@ export function initShortcuts(): void {
                 } else {
                     if (currentIndex > 0) {
                         e.preventDefault();
-                        filterBtns[currentIndex - 1].focus();
+                        filterBtns[currentIndex - 1]?.focus();
                         return;
                     } else {
                         e.preventDefault();
-                        if (!filterBtns[0].classList.contains('active')) {
-                            filterBtns[0].click();
+                        if (!filterBtns[0]?.classList.contains('active')) {
+                            filterBtns[0]?.click();
                         }
                         const lastActivityItem = qs('.activity-feed a:last-child');
                         if (lastActivityItem) {
@@ -214,7 +211,7 @@ export function initShortcuts(): void {
                 e.preventDefault();
                 const dropdown = qs('.filter-dropdown');
                 if (dropdown) dropdown.classList.add('menu-open');
-                filterBtns[filterBtns.length - 1].focus();
+                filterBtns.at(-1)?.focus();
                 return;
             }
         }
@@ -276,12 +273,12 @@ export function initShortcuts(): void {
             if (isForward) {
                 if (activeEl === skipLink && topCount > 0) {
                     e.preventDefault();
-                    topHeaderElements[0].focus();
+                    topHeaderElements[0]?.focus();
                     return;
                 }
                 if (topCount > 0 && activeEl === topHeaderElements[topCount - 1] && mainCount > 0) {
                     e.preventDefault();
-                    mainElements[0].focus();
+                    mainElements[0]?.focus();
                     return;
                 }
                 // Wrap around at the end of all projects
@@ -289,8 +286,8 @@ export function initShortcuts(): void {
                     e.preventDefault();
                     if (skipLink) {
                         skipLink.focus();
-                    } else if (topCount > 0) {
-                        topHeaderElements[0].focus();
+                    } else {
+                        topHeaderElements[0]?.focus();
                     }
                     return;
                 }
@@ -300,7 +297,7 @@ export function initShortcuts(): void {
             if (!isForward) {
                 if (activeEl === skipLink && mainCount > 0) {
                     e.preventDefault();
-                    mainElements[mainCount - 1].focus();
+                    mainElements[mainCount - 1]?.focus();
                     return;
                 }
                 if (topCount > 0 && activeEl === topHeaderElements[0] && skipLink) {
@@ -310,7 +307,7 @@ export function initShortcuts(): void {
                 }
                 if (mainCount > 0 && activeEl === mainElements[0] && topCount > 0) {
                     e.preventDefault();
-                    topHeaderElements[topCount - 1].focus();
+                    topHeaderElements[topCount - 1]?.focus();
                     return;
                 }
             }
@@ -327,20 +324,19 @@ export function initShortcuts(): void {
             openModal();
         }
         if (key === 'f') {
-            currentFontIndex = (currentFontIndex + 1) % fontTypes.length;
-            const fontName = fontTypes[currentFontIndex];
+            // Cycle from the active button so mouse and keyboard stay in sync
+            const activeFont = qs('.font-btn.active')?.dataset['font'];
+            const nextIndex = (fontTypes.findIndex(font => font === activeFont) + 1) % fontTypes.length;
+            const fontName = fontTypes[nextIndex] ?? 'default';
             const fontBtn = qs(`.font-btn[data-font="${fontName}"]`);
             if (fontBtn) fontBtn.click();
         }
         if (/^[1-3]$/.test(key)) {
             const visibleCards = qsa('.app-card').filter(card => card.style.display !== 'none');
             const targetIndex = parseInt(key, 10) - 1;
-            if (targetIndex >= 0 && targetIndex < visibleCards.length) {
-                const targetCard = visibleCards[targetIndex];
-                const link = targetCard.querySelector<HTMLAnchorElement>('a.btn-primary[href]');
-                if (link && link.href.length > 0) {
-                    window.open(link.href, '_blank', 'noopener,noreferrer');
-                }
+            const link = visibleCards[targetIndex]?.querySelector<HTMLAnchorElement>('a.btn-primary[href]');
+            if (link && link.href.length > 0) {
+                window.open(link.href, '_blank', 'noopener,noreferrer');
             }
         }
     });

@@ -98,6 +98,10 @@
         -webkit-user-select: none;
     }
 
+}
+
+/* Page layout: everything below styles this site rather than resetting the browser */
+@layer base {
     .portfolio-wrapper {
         width: 100%;
         max-width: 1350px;

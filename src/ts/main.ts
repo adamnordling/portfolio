@@ -152,7 +152,7 @@ function initLazyGitHubActivity(): void {
     if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(
             entries => {
-                if (entries[0].isIntersecting) {
+                if (entries[0]?.isIntersecting) {
                     observer.disconnect();
                     void loadGitHubActivity();
                 }
@@ -184,6 +184,7 @@ function initMobileMarqueeTelemetry(): void {
     const MARQUEE_DURATION = 22;
     let currentTrackX = 0;
     let activeMetricKey: string | null = null;
+    let desktopMetricKey: string | null = null;
     let resumeTimeout: ReturnType<typeof setTimeout> | null = null;
 
     const metricData: Record<string, MetricInfo> = {
@@ -225,8 +226,8 @@ function initMobileMarqueeTelemetry(): void {
         layer: {
             title: { en: 'CSS @layer Architecture', sv: 'CSS @layer Arkitektur' },
             desc: {
-                en: 'Architectural cascade layer organization (reset, base, components, utilities) eliminating specificity clashes.',
-                sv: 'Kaskad-lager (reset, base, components, utilities) som eliminerar CSS-konflikter och minimerar filstorlek.'
+                en: 'Architectural cascade layer organization (reset, base, components, utilities, responsive) eliminating specificity clashes.',
+                sv: 'Kaskad-lager (reset, base, components, utilities, responsive) som eliminerar CSS-konflikter och minimerar filstorlek.'
             }
         }
     };
@@ -241,6 +242,7 @@ function initMobileMarqueeTelemetry(): void {
 
     const closeDesktopInspector = (): void => {
         if (!dCard || !dTrack) return;
+        desktopMetricKey = null;
         dCard.classList.remove('is-open');
         dTrack.classList.remove('is-paused');
         dTrack.querySelectorAll('.m-pill').forEach(p => {
@@ -255,7 +257,8 @@ function initMobileMarqueeTelemetry(): void {
             pill.addEventListener('click', e => {
                 e.stopPropagation();
                 const metricKey = pill.getAttribute('data-metric');
-                if (!metricKey || !(metricKey in metricData)) return;
+                const data = metricKey ? metricData[metricKey] : undefined;
+                if (!metricKey || !data) return;
 
                 const isAlreadyActive = pill.classList.contains('is-active');
                 if (isAlreadyActive) {
@@ -272,8 +275,9 @@ function initMobileMarqueeTelemetry(): void {
                 });
 
                 const currentLang = document.documentElement.lang === 'sv' ? 'sv' : 'en';
-                dTitle.textContent = metricData[metricKey].title[currentLang];
-                dDesc.textContent = metricData[metricKey].desc[currentLang];
+                desktopMetricKey = metricKey;
+                dTitle.textContent = data.title[currentLang];
+                dDesc.textContent = data.desc[currentLang];
                 dCard.classList.add('is-open');
 
                 // Förhindra att vänsterpanelen hoppar uppåt när kortet expanderar
@@ -317,7 +321,7 @@ function initMobileMarqueeTelemetry(): void {
             return matrix.m41;
         } catch {
             const match = /matrix\([^,]+,[^,]+,[^,]+,[^,]+,\s*([^,]+)/.exec(transform);
-            return match ? parseFloat(match[1]) : 0;
+            return parseFloat(match?.[1] ?? '0');
         }
     }
 
@@ -455,7 +459,8 @@ function initMobileMarqueeTelemetry(): void {
             if (justSwiped) return;
 
             const metricKey = pill.getAttribute('data-metric');
-            if (!metricKey || !(metricKey in metricData)) return;
+            const data = metricKey ? metricData[metricKey] : undefined;
+            if (!metricKey || !data) return;
 
             const isAlreadyActive = pill.classList.contains('is-active');
             if (isAlreadyActive) {
@@ -475,7 +480,6 @@ function initMobileMarqueeTelemetry(): void {
             });
 
             const currentLang = document.documentElement.lang === 'sv' ? 'sv' : 'en';
-            const data = metricData[metricKey];
             inspectorTitle.textContent = data.title[currentLang];
             inspectorDesc.textContent = data.desc[currentLang];
             inspectorCard.classList.add('is-open');
@@ -517,15 +521,16 @@ function initMobileMarqueeTelemetry(): void {
     window.addEventListener('site:languagechange', (e: Event) => {
         const custom = e as CustomEvent<{ lang: 'en' | 'sv' }>;
         const lang = custom.detail.lang;
-        if (activeMetricKey !== null) {
-            const data = metricData[activeMetricKey];
-            inspectorTitle.textContent = data.title[lang];
-            inspectorDesc.textContent = data.desc[lang];
+        const mobileData = activeMetricKey ? metricData[activeMetricKey] : undefined;
+        if (mobileData) {
+            inspectorTitle.textContent = mobileData.title[lang];
+            inspectorDesc.textContent = mobileData.desc[lang];
+        }
 
-            if (dTitle && dDesc) {
-                dTitle.textContent = data.title[lang];
-                dDesc.textContent = data.desc[lang];
-            }
+        const desktopData = desktopMetricKey ? metricData[desktopMetricKey] : undefined;
+        if (desktopData && dTitle && dDesc) {
+            dTitle.textContent = desktopData.title[lang];
+            dDesc.textContent = desktopData.desc[lang];
         }
     });
 }

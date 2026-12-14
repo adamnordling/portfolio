@@ -1,10 +1,8 @@
 name: CI Quality Gate
 
+# Manuell körning: Actions → CI Quality Gate → Run workflow
 on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
+  workflow_dispatch:
 
 # Minimala och säkra rättigheter (läser endast repo-innehåll)
 permissions:

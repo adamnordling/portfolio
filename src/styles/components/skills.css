@@ -190,7 +190,7 @@
         bottom: calc(100% + 12px);
         left: 45px;
         width: 290px;
-        background-color: #ffffff; /* 100% ogenomskinlig */
+        background-color: #eef0f4; /* 100% ogenomskinlig */
         color: #0f172a;
         border-radius: 8px;
         padding: 14px 16px;
@@ -218,7 +218,7 @@
         left: 24px;
         border-width: 8px;
         border-style: solid;
-        border-color: #ffffff transparent transparent transparent;
+        border-color: #eef0f4 transparent transparent transparent;
     }
 
     /* Öppen bubbla */

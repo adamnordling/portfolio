@@ -231,7 +231,7 @@
         overflow-y: auto;
         scrollbar-width: thin;
         scrollbar-color: #cbd5e1 transparent;
-        background-color: #ffffff;
+        background-color: #eef0f4;
         color: #0f172a;
         border-radius: 8px;
         padding: 14px 16px;
@@ -273,7 +273,7 @@
         left: 24px;
         border-width: 8px;
         border-style: solid;
-        border-color: #ffffff transparent transparent transparent;
+        border-color: #eef0f4 transparent transparent transparent;
     }
 
     .course-item.has-bubble-open .white-talk-bubble {

@@ -1,11 +1,11 @@
 @layer base {
     :root {
-        --bg-color: #131418;
-        --card-bg: #1c1d23;
-        --border-color: #2e303b;
-        --text-primary: #f8fafc;
-        --text-secondary: #cbd5e1;
-        --text-muted: #94a3b8;
+        --bg-color: #16181d;
+        --card-bg: #1f2128;
+        --border-color: #31343f;
+        --text-primary: #e3e6ed;
+        --text-secondary: #c2c8d3;
+        --text-muted: #949db0;
         --accent: #60a5fa;
         color-scheme: dark;
 
@@ -19,12 +19,12 @@
     }
 
     body.light-theme {
-        --bg-color: #f4f4f5;
-        --card-bg: #ffffff;
-        --border-color: #e4e4e7;
-        --text-primary: #09090b;
-        --text-secondary: #27272a;
-        --text-muted: #52525b;
+        --bg-color: #e8e9ed;
+        --card-bg: #f2f3f5;
+        --border-color: #d3d6dd;
+        --text-primary: #20222b;
+        --text-secondary: #3a3d48;
+        --text-muted: #535766;
         --accent: #1d4ed8;
         color-scheme: light;
     }

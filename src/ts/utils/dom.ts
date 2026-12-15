@@ -57,15 +57,40 @@ export function scrollBehavior(): ScrollBehavior {
     return prefersReducedMotion() ? 'instant' : 'smooth';
 }
 
-/** Runs when the element leaves view, whether the page or a desktop panel scrolls. */
+/** Clearance for the fixed site header, and breathing room at the bottom edge. */
+const VIEW_TOP_INSET = 72;
+const VIEW_BOTTOM_INSET = 16;
+
+/** True once a rect has scrolled out of the usable part of the screen. */
+export function isScrolledOut({ top, bottom }: { top: number; bottom: number }): boolean {
+    return bottom < VIEW_TOP_INSET || top > window.innerHeight - VIEW_BOTTOM_INSET;
+}
+
+/** Nudges the single column page just enough that a rect is fully visible; taller ones get their top shown. */
+export function scrollIntoView({ top, bottom }: { top: number; bottom: number }): void {
+    if (isTwoPanel()) return;
+
+    const bottomEdge = window.innerHeight - VIEW_BOTTOM_INSET;
+    const fits = bottom - top <= bottomEdge - VIEW_TOP_INSET;
+    let delta = top - VIEW_TOP_INSET;
+    if (fits && top >= VIEW_TOP_INSET) delta = Math.max(bottom - bottomEdge, 0);
+    if (Math.abs(delta) < 1) return;
+
+    window.scrollBy({ top: delta, behavior: scrollBehavior() });
+}
+
+/** Runs when the element leaves view, whether the page or a desktop panel scrolls. Fires a little early, as it passes under the header. */
 export function onScrolledOut(element: HTMLElement, callback: (entry: IntersectionObserverEntry) => void): void {
     if (typeof IntersectionObserver === 'undefined') return;
 
-    new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) callback(entry);
-        });
-    }).observe(element);
+    new IntersectionObserver(
+        entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) callback(entry);
+            });
+        },
+        { rootMargin: `-${String(VIEW_TOP_INSET)}px 0px -${String(VIEW_BOTTOM_INSET)}px 0px` }
+    ).observe(element);
 }
 
 /** Closes the language, filter and portrait menus. */

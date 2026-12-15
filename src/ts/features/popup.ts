@@ -1,5 +1,5 @@
 import { currentLanguage, type Language } from '../core/i18n';
-import { qs, whenIdle } from '../utils/dom';
+import { isScrolledOut, qs, scrollIntoView, whenIdle } from '../utils/dom';
 
 interface PopupOptions<T> {
     /** Fetches the texts, which are kept out of the first download. */
@@ -19,6 +19,8 @@ export interface Popup {
     /** Keeps a previewed bubble open. */
     pin: () => void;
     close: () => void;
+    /** Closes only once the open bubble and its item have scrolled out of view. */
+    closeIfHidden: () => void;
 }
 
 /** One speech bubble shared by many items: it moves to whichever item is open. */
@@ -72,6 +74,19 @@ export function createPopup<T>({ load, keyAttribute, render, onToggle }: PopupOp
         activeItem = null;
     };
 
+    /** Opens by a click: also scrolls so the bubble, which sits above its item, is fully visible. */
+    const showAndReveal = (item: HTMLElement): void => {
+        show(item);
+        requestAnimationFrame(() => {
+            const itemRect = item.getBoundingClientRect();
+            const bubbleRect = bubble.getBoundingClientRect();
+            scrollIntoView({
+                top: Math.min(itemRect.top, bubbleRect.top),
+                bottom: Math.max(itemRect.bottom, bubbleRect.bottom)
+            });
+        });
+    };
+
     window.addEventListener('site:languagechange', () => {
         if (activeItem) show(activeItem);
     });
@@ -83,6 +98,12 @@ export function createPopup<T>({ load, keyAttribute, render, onToggle }: PopupOp
 
     return {
         close,
+        closeIfHidden: (): void => {
+            if (!activeItem) return;
+            const itemRect = activeItem.getBoundingClientRect();
+            const bubbleRect = bubble.getBoundingClientRect();
+            if (isScrolledOut({ top: Math.min(itemRect.top, bubbleRect.top), bottom: itemRect.bottom })) close();
+        },
         preview: (item: HTMLElement): void => {
             if (pinned || pendingItem || item === activeItem) return;
             close();
@@ -104,7 +125,7 @@ export function createPopup<T>({ load, keyAttribute, render, onToggle }: PopupOp
             if (wasOpen) return;
             pinned = true;
             if (data) {
-                show(item);
+                showAndReveal(item);
                 return;
             }
             pendingItem = item;
@@ -117,7 +138,7 @@ export function createPopup<T>({ load, keyAttribute, render, onToggle }: PopupOp
                     pinned = false;
                     return;
                 }
-                show(item);
+                showAndReveal(item);
             });
         }
     };

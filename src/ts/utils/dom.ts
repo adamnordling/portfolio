@@ -66,14 +66,30 @@ export function isScrolledOut({ top, bottom }: { top: number; bottom: number }):
     return bottom < VIEW_TOP_INSET || top > window.innerHeight - VIEW_BOTTOM_INSET;
 }
 
-/** Nudges the single column page just enough that a rect is fully visible; taller ones get their top shown. */
-export function scrollIntoView({ top, bottom }: { top: number; bottom: number }): void {
+/** How close to a screen edge a rect may sit before it counts as cropped. */
+const CROP_TOLERANCE = 8;
+
+/**
+ * Scrolls the single column page only when a rect is cropped by the screen, and only as far as needed.
+ * One taller than the screen is moved only if its start is cropped or so far down that little of it shows,
+ * or, with `pinTop`, whenever its end is cropped so the start (an image) stays fully in view.
+ */
+export function scrollIntoView(
+    { top, bottom }: { top: number; bottom: number },
+    { pinTop = false }: { pinTop?: boolean } = {}
+): void {
     if (isTwoPanel()) return;
 
-    const bottomEdge = window.innerHeight - VIEW_BOTTOM_INSET;
-    const fits = bottom - top <= bottomEdge - VIEW_TOP_INSET;
-    let delta = top - VIEW_TOP_INSET;
-    if (fits && top >= VIEW_TOP_INSET) delta = Math.max(bottom - bottomEdge, 0);
+    const screen = window.innerHeight;
+    const fits = bottom - top <= screen - VIEW_TOP_INSET - VIEW_BOTTOM_INSET;
+    let delta = 0;
+
+    if (fits) {
+        if (top < CROP_TOLERANCE) delta = top - VIEW_TOP_INSET;
+        else if (bottom > screen - CROP_TOLERANCE) delta = bottom - (screen - VIEW_BOTTOM_INSET);
+    } else if (top < CROP_TOLERANCE || top > screen * 0.75 || (pinTop && bottom > screen - CROP_TOLERANCE)) {
+        delta = top - VIEW_TOP_INSET;
+    }
     if (Math.abs(delta) < 1) return;
 
     window.scrollBy({ top: delta, behavior: scrollBehavior() });

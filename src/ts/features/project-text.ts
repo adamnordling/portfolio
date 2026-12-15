@@ -50,7 +50,7 @@ export function initProjectText(): void {
                 return;
             }
             setTimeout(() => {
-                scrollIntoView(card.getBoundingClientRect());
+                scrollIntoView(card.getBoundingClientRect(), { pinTop: true });
             }, EXPAND_SETTLE_MS);
         };
 

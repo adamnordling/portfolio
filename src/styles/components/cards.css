@@ -57,6 +57,8 @@
         overflow: hidden;
         border-bottom: 1px solid var(--border-color);
         position: relative;
+        /* Inherited by the image link, so tapping it shows no flash */
+        -webkit-tap-highlight-color: transparent;
     }
 
     .app-img-container img,

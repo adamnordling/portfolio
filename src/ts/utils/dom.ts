@@ -61,38 +61,69 @@ export function scrollBehavior(): ScrollBehavior {
 const VIEW_TOP_INSET = 72;
 const VIEW_BOTTOM_INSET = 16;
 
-/** True once a rect has scrolled out of the usable part of the screen. */
-export function isScrolledOut({ top, bottom }: { top: number; bottom: number }): boolean {
-    return bottom < VIEW_TOP_INSET || top > window.innerHeight - VIEW_BOTTOM_INSET;
+/**
+ * How far from the edges of what scrolls a rect counts as cropped (`topTolerance`, `bottomTolerance`),
+ * and where it is placed when moved (`topInset`, `bottomInset`). The desktop panels fade out at their
+ * edges and have more room, so they are less strict.
+ */
+const SINGLE_COLUMN = { topInset: VIEW_TOP_INSET, bottomInset: VIEW_BOTTOM_INSET, topTolerance: 8, bottomTolerance: 8 };
+const PANEL = { topInset: 80, bottomInset: 40, topTolerance: 24, bottomTolerance: 0 };
+
+/** Set while a scroll from `scrollIntoView` is under way, so scroll listeners do not mistake it for the user. */
+let autoScrollUntil = 0;
+const AUTO_SCROLL_MS = 900;
+
+export function isAutoScrolling(): boolean {
+    return performance.now() < autoScrollUntil;
 }
 
-/** How close to a screen edge a rect may sit before it counts as cropped. */
-const CROP_TOLERANCE = 8;
+/** What scrolls for an element: the page on one column, or the desktop panel it sits in. */
+function scrollArea(element: HTMLElement): { panel: HTMLElement | null; view: { top: number; bottom: number } } | null {
+    const panel = isTwoPanel() ? element.closest<HTMLElement>('.left-panel, #projects-view') : null;
+    if (isTwoPanel() && !panel) return null;
+    return { panel, view: panel?.getBoundingClientRect() ?? { top: 0, bottom: window.innerHeight } };
+}
+
+/** True once a rect has scrolled out of the usable part of its page or panel. */
+export function isScrolledOut(element: HTMLElement, { top, bottom }: { top: number; bottom: number }): boolean {
+    const area = scrollArea(element);
+    if (!area) return false;
+    const { topInset, bottomInset } = area.panel ? PANEL : SINGLE_COLUMN;
+    return bottom < area.view.top + topInset || top > area.view.bottom - bottomInset;
+}
 
 /**
- * Scrolls the single column page only when a rect is cropped by the screen, and only as far as needed.
- * One taller than the screen is moved only if its start is cropped or so far down that little of it shows,
+ * Scrolls only when the element, or `rect` if given, is cropped, and only as far as needed. That is the page
+ * on one column, or the desktop panel the element sits in.
+ * One taller than the view is moved only if its start is cropped or so far down that little of it shows,
  * or, with `pinTop`, whenever its end is cropped so the start (an image) stays fully in view.
  */
 export function scrollIntoView(
-    { top, bottom }: { top: number; bottom: number },
-    { pinTop = false }: { pinTop?: boolean } = {}
+    element: HTMLElement,
+    { rect = element.getBoundingClientRect(), pinTop = false }: { rect?: { top: number; bottom: number }; pinTop?: boolean } = {}
 ): void {
-    if (isTwoPanel()) return;
+    const area = scrollArea(element);
+    if (!area) return;
 
-    const screen = window.innerHeight;
-    const fits = bottom - top <= screen - VIEW_TOP_INSET - VIEW_BOTTOM_INSET;
+    const { panel, view } = area;
+    const { topInset, bottomInset, topTolerance, bottomTolerance } = panel ? PANEL : SINGLE_COLUMN;
+    const top = rect.top - view.top;
+    const bottom = rect.bottom - view.top;
+    const height = view.bottom - view.top;
+    const topCropped = top < topTolerance;
+    const bottomCropped = bottom > height - bottomTolerance;
     let delta = 0;
 
-    if (fits) {
-        if (top < CROP_TOLERANCE) delta = top - VIEW_TOP_INSET;
-        else if (bottom > screen - CROP_TOLERANCE) delta = bottom - (screen - VIEW_BOTTOM_INSET);
-    } else if (top < CROP_TOLERANCE || top > screen * 0.75 || (pinTop && bottom > screen - CROP_TOLERANCE)) {
-        delta = top - VIEW_TOP_INSET;
+    if (bottom - top <= height - topInset - bottomInset) {
+        if (topCropped) delta = top - topInset;
+        else if (bottomCropped) delta = bottom - (height - bottomInset);
+    } else if (topCropped || top > height * 0.75 || (pinTop && bottomCropped)) {
+        delta = top - topInset;
     }
     if (Math.abs(delta) < 1) return;
 
-    window.scrollBy({ top: delta, behavior: scrollBehavior() });
+    autoScrollUntil = performance.now() + AUTO_SCROLL_MS;
+    (panel ?? window).scrollBy({ top: delta, behavior: scrollBehavior() });
 }
 
 /** Runs when the element leaves view, whether the page or a desktop panel scrolls. Fires a little early, as it passes under the header. */

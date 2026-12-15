@@ -80,9 +80,8 @@ export function createPopup<T>({ load, keyAttribute, render, onToggle }: PopupOp
         requestAnimationFrame(() => {
             const itemRect = item.getBoundingClientRect();
             const bubbleRect = bubble.getBoundingClientRect();
-            scrollIntoView({
-                top: Math.min(itemRect.top, bubbleRect.top),
-                bottom: Math.max(itemRect.bottom, bubbleRect.bottom)
+            scrollIntoView(item, {
+                rect: { top: Math.min(itemRect.top, bubbleRect.top), bottom: Math.max(itemRect.bottom, bubbleRect.bottom) }
             });
         });
     };
@@ -102,7 +101,7 @@ export function createPopup<T>({ load, keyAttribute, render, onToggle }: PopupOp
             if (!activeItem) return;
             const itemRect = activeItem.getBoundingClientRect();
             const bubbleRect = bubble.getBoundingClientRect();
-            if (isScrolledOut({ top: Math.min(itemRect.top, bubbleRect.top), bottom: itemRect.bottom })) close();
+            if (isScrolledOut(activeItem, { top: Math.min(itemRect.top, bubbleRect.top), bottom: itemRect.bottom })) close();
         },
         preview: (item: HTMLElement): void => {
             if (pinned || pendingItem || item === activeItem) return;

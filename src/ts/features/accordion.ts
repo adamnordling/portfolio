@@ -1,4 +1,4 @@
-import { qs, qsa, on, isTwoPanel, onScrolledOut, scrollIntoView } from '../utils/dom';
+import { qs, qsa, on, isTwoPanel, isAutoScrolling, onScrolledOut, scrollIntoView } from '../utils/dom';
 import type { Popup } from './popup';
 
 interface AccordionOptions {
@@ -58,7 +58,7 @@ export function initAccordion({ section, groupSelector, headerSelector, itemSele
                 header.setAttribute('aria-expanded', 'true');
                 section.dispatchEvent(new Event(ACCORDION_OPEN_EVENT, { bubbles: true }));
                 setTimeout(() => {
-                    scrollIntoView(group.getBoundingClientRect());
+                    scrollIntoView(group);
                 }, EXPAND_SETTLE_MS);
             }
             return;
@@ -129,7 +129,7 @@ export function initAccordion({ section, groupSelector, headerSelector, itemSele
     window.addEventListener(
         'scroll',
         () => {
-            if (isTwoPanel()) return;
+            if (isTwoPanel() || isAutoScrolling()) return;
             popup.closeIfHidden();
             collapseAtBottom(document.documentElement);
         },
@@ -140,7 +140,9 @@ export function initAccordion({ section, groupSelector, headerSelector, itemSele
     panel?.addEventListener(
         'scroll',
         () => {
-            popup.close();
+            // Our own reveal scroll must not close what it just revealed
+            if (isAutoScrolling()) return;
+            popup.closeIfHidden();
             collapseAtBottom(panel);
         },
         { passive: true }

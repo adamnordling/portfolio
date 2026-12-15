@@ -24,7 +24,7 @@ export function initBio(): void {
         setExpanded(bioCard, expanded);
         if (expanded) {
             setTimeout(() => {
-                scrollIntoView(bioCard.getBoundingClientRect());
+                scrollIntoView(bioCard);
             }, EXPAND_SETTLE_MS);
         }
     });

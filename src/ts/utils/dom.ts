@@ -100,7 +100,10 @@ export function isScrolledOut(element: HTMLElement, { top, bottom }: { top: numb
  */
 export function scrollIntoView(
     element: HTMLElement,
-    { rect = element.getBoundingClientRect(), pinTop = false }: { rect?: { top: number; bottom: number }; pinTop?: boolean } = {}
+    {
+        rect = element.getBoundingClientRect(),
+        pinTop = false
+    }: { rect?: { top: number; bottom: number }; pinTop?: boolean } = {}
 ): void {
     const area = scrollArea(element);
     if (!area) return;

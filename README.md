@@ -11,12 +11,11 @@ No framework, no analytics, no tracking.
 [![Cloudflare Pages](https://img.shields.io/badge/Cloudflare-Pages-F38020?style=flat-square&logo=cloudflare&logoColor=white)](https://pages.cloudflare.com/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
-[![Node.js](https://img.shields.io/badge/Node.js-22.13%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-24.24%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![Last commit](https://img.shields.io/github/last-commit/adamnordling/portfolio?style=flat-square)](https://github.com/adamnordling/portfolio/commits)
 [![License](https://img.shields.io/badge/License-MIT-emerald?style=flat-square)](LICENSE)
 
 ### [Open adamnordling.se →](https://adamnordling.se/)
-
 
 <a href="https://adamnordling.se/">
   <img src="public/assets/og-image.png" alt="Adam Nordling: portfolio" width="720">
@@ -30,13 +29,13 @@ My portfolio on a single page: what I have studied, what I work with, what I hav
 
 It is written in plain TypeScript, with no framework and nothing to download at runtime beyond the site itself.
 
-| | |
-| --- | --- |
-| **Fast** | Prerendered HTML, inlined CSS, no runtime dependencies |
-| **Personal** | English and Swedish, light and dark, three typefaces |
-| **Keyboard friendly** | Full navigation and shortcuts on desktop |
-| **Private** | No analytics or tracking in the site's code |
-| **Secure** | Strict Content Security Policy, hosted on Cloudflare Pages |
+|                       |                                                            |
+| --------------------- | ---------------------------------------------------------- |
+| **Fast**              | Prerendered HTML, inlined CSS, no runtime dependencies     |
+| **Personal**          | English and Swedish, light and dark, three typefaces       |
+| **Keyboard friendly** | Full navigation and shortcuts on desktop                   |
+| **Private**           | No analytics or tracking in the site's code                |
+| **Secure**            | Strict Content Security Policy, hosted on Cloudflare Pages |
 
 ## Run it
 

@@ -1,4 +1,4 @@
-import { qs, qsa, on, isTwoPanel, onScrolledOut } from '../utils/dom';
+import { qs, qsa, on, isTwoPanel, onScrolledOut, scrollBehavior } from '../utils/dom';
 import type { Popup } from './popup';
 
 interface AccordionOptions {
@@ -13,9 +13,31 @@ interface AccordionOptions {
 const HOVER_OPEN_MS = 300;
 const HOVER_CLOSE_MS = 250;
 
+/** Matches the groups' 280ms expand transition, so the final height can be measured. */
+const EXPAND_SETTLE_MS = 300;
+/** Clearance for the fixed site header, and breathing room at the bottom edge. */
+const VIEW_TOP_INSET = 72;
+const VIEW_BOTTOM_INSET = 16;
+const ACCORDION_OPEN_EVENT = 'accordion:open';
+
+/** Nudges the page just enough that an opened group is visible, single column only. */
+function revealGroup(group: HTMLElement): void {
+    if (isTwoPanel()) return;
+
+    const { top, bottom, height } = group.getBoundingClientRect();
+    const bottomEdge = window.innerHeight - VIEW_BOTTOM_INSET;
+    const fits = height <= bottomEdge - VIEW_TOP_INSET;
+    let delta = top - VIEW_TOP_INSET;
+    // A group that fits is only moved if it is clipped; a tall one gets its header placed at the top
+    if (fits && top >= VIEW_TOP_INSET) delta = Math.max(bottom - bottomEdge, 0);
+    if (Math.abs(delta) < 1) return;
+
+    window.scrollBy({ top: delta, behavior: scrollBehavior() });
+}
+
 /**
  * A list of collapsible groups, one open at a time, whose items open a popup.
- * Closes on Escape, outside clicks, and when scrolled off a single column layout.
+ * Closes on Escape, outside clicks, when another accordion opens, and when scrolled off a single column layout.
  */
 export function initAccordion({ section, groupSelector, headerSelector, itemSelector, popup }: AccordionOptions): void {
     const collapse = (): void => {
@@ -25,6 +47,10 @@ export function initAccordion({ section, groupSelector, headerSelector, itemSele
             qs(headerSelector, group)?.setAttribute('aria-expanded', 'false');
         });
     };
+
+    document.addEventListener(ACCORDION_OPEN_EVENT, e => {
+        if (e.target !== section) collapse();
+    });
 
     on(section, 'click', (e: MouseEvent) => {
         const target = e.target as HTMLElement;
@@ -48,6 +74,10 @@ export function initAccordion({ section, groupSelector, headerSelector, itemSele
             if (!wasExpanded) {
                 group.classList.add('is-expanded');
                 header.setAttribute('aria-expanded', 'true');
+                section.dispatchEvent(new Event(ACCORDION_OPEN_EVENT, { bubbles: true }));
+                setTimeout(() => {
+                    revealGroup(group);
+                }, EXPAND_SETTLE_MS);
             }
             return;
         }

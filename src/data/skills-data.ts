@@ -676,17 +676,17 @@ export const SKILLS_DATA = {
     linux: {
         title: { en: 'Linux & Unix', sv: 'Linux & Unix' },
         summary: {
-            en: 'My daily environment, on both desktop and server.',
-            sv: 'Min vardagsmiljö, både på datorn och på servrar.'
+            en: "I've used it a fair bit, on both desktop and server.",
+            sv: 'Jag har använt det en hel del, både på datorn och på servrar.'
         },
         points: {
             en: [
-                'Use Ubuntu, Arch/CachyOS and FreeBSD',
+                'Used Ubuntu, CachyOS (Arch-based) and FreeBSD, and tried WSL on Windows',
                 'Configured Apache2 and MariaDB servers',
                 'Managed permissions, systemd services and storage'
             ],
             sv: [
-                'Använder Ubuntu, Arch/CachyOS och FreeBSD',
+                'Har använt Ubuntu, CachyOS (Arch-baserat) och FreeBSD, samt testat WSL i Windows',
                 'Konfigurerade Apache2- och MariaDB-servrar',
                 'Hanterade behörigheter, systemd-tjänster och lagring'
             ]

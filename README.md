@@ -6,11 +6,17 @@
 No framework, no analytics, no tracking.
 
 [![Lighthouse](https://img.shields.io/badge/Lighthouse-100%2F100-success?style=flat-square&logo=lighthouse&logoColor=white)](https://adamnordling.se/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![License](https://img.shields.io/badge/License-MIT-emerald?style=flat-square)](LICENSE)
 [![BeaverCheck](https://beavercheck.com/badge?url=https%3A%2F%2Fadamnordling.se)](https://beavercheck.com/sites/adamnordling.se)
+[![Website](https://img.shields.io/website?url=https%3A%2F%2Fadamnordling.se&style=flat-square&label=adamnordling.se)](https://adamnordling.se/)
+[![Cloudflare Pages](https://img.shields.io/badge/Cloudflare-Pages-F38020?style=flat-square&logo=cloudflare&logoColor=white)](https://pages.cloudflare.com/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
+[![Node.js](https://img.shields.io/badge/Node.js-22.13%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Last commit](https://img.shields.io/github/last-commit/adamnordling/portfolio?style=flat-square)](https://github.com/adamnordling/portfolio/commits)
+[![License](https://img.shields.io/badge/License-MIT-emerald?style=flat-square)](LICENSE)
 
 ### [Open adamnordling.se →](https://adamnordling.se/)
+
 
 <a href="https://adamnordling.se/">
   <img src="public/assets/og-image.png" alt="Adam Nordling: portfolio" width="720">

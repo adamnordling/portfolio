@@ -20,9 +20,15 @@ export function initTooltips(): void {
     let heldTitle: string | null = null;
     let timer: ReturnType<typeof setTimeout> | undefined;
 
-    const hide = (): void => {
+    /** Hides the tooltip but keeps the native title held, as the pointer may still be over the element. */
+    const dismiss = (): void => {
         clearTimeout(timer);
         tooltip.hidden = true;
+    };
+
+    /** Done with the element: puts its native title back. */
+    const hide = (): void => {
+        dismiss();
         // A language switch may have written a new title in the meantime
         if (owner && heldTitle !== null && !owner.hasAttribute('title')) owner.setAttribute('title', heldTitle);
         owner = null;
@@ -69,11 +75,12 @@ export function initTooltips(): void {
         if (e.target instanceof Element && e.target.matches(':focus-visible')) enter(e.target, false);
     });
     on(document, 'focusout', hide);
-    on(document, 'pointerdown', hide);
+    // Restoring the title here would let the browser draw its own tooltip over a still hovered element
+    on(document, 'pointerdown', dismiss);
     on(document, 'keydown', e => {
-        if (e.key === 'Escape') hide();
+        if (e.key === 'Escape') dismiss();
     });
     document.documentElement.addEventListener('pointerleave', hide);
-    window.addEventListener('scroll', hide, { capture: true, passive: true });
+    window.addEventListener('scroll', dismiss, { capture: true, passive: true });
     window.addEventListener('site:languagechange', hide);
 }

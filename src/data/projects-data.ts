@@ -12,6 +12,8 @@ export interface Project {
     name: Translated;
     title: Label;
     badge: Translated;
+    /** Shows a yellow dot in the badge instead of the green live one. */
+    isInDevelopment?: boolean;
     /** Where the image leads. */
     url: string;
     tooltip?: Translated;
@@ -127,7 +129,8 @@ export const PROJECTS: Project[] = [
         category: 'web',
         name: { en: 'Open Nutrition', sv: 'Open Nutrition' },
         title: 'Open Nutrition',
-        badge: { en: 'Live Web App', sv: 'Live applikation' },
+        badge: { en: 'Under development', sv: 'Under utveckling' },
+        isInDevelopment: true,
         url: 'https://opennutrition.adamnordling.se/',
         tooltip: {
             en: 'Open Nutrition, the free nutrition tracker (opens in new tab)',

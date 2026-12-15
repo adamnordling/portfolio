@@ -33,6 +33,11 @@
     .profile-card-container {
         /* Quick taps must not zoom the page */
         touch-action: manipulation;
+        /* No tap flash, selection or callout over the square around the round photo (all inherited) */
+        -webkit-tap-highlight-color: transparent;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
         flex: 0 0 220px;
         width: 220px;
         height: 220px;
@@ -72,11 +77,14 @@
             0 16px 32px -4px rgba(0, 0, 0, 0.08);
     }
 
-    .profile-card-inner:hover,
-    body.light-theme .profile-card-inner:hover {
-        box-shadow:
-            0 0 0 2px var(--accent),
-            0 14px 34px -2px rgba(59, 130, 246, 0.35);
+    /* Mouse only: on touch, :hover sticks after a tap. The tilt script draws the ring while a finger presses */
+    @media (hover: hover) and (pointer: fine) {
+        .profile-card-inner:hover,
+        body.light-theme .profile-card-inner:hover {
+            box-shadow:
+                0 0 0 2px var(--accent),
+                0 14px 34px -2px rgba(59, 130, 246, 0.35);
+        }
     }
 
     /* Circular Tab Targeting (100% Round Halo without Outline Clipping) */
@@ -99,6 +107,8 @@
         border-radius: 50%;
         background: transparent;
         cursor: pointer;
+        /* The browser's tap flash is a square, which ignores the circle */
+        -webkit-tap-highlight-color: transparent;
     }
 
     .profile-trigger:focus-visible {

@@ -111,7 +111,7 @@ const READ_MORE = `<span class="when-closed">${text({ en: 'Read more', sv: 'Läs
     <svg class="bio-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
 
 function renderProject(project: Project, index: number): string {
-    const { category, name, title, badge, url, tooltip, linkLabel, alt, description, links } = project;
+    const { category, name, title, badge, isInDevelopment, url, tooltip, linkLabel, alt, description, links } = project;
     const href = (value: string): string => `href="${escapeHTML(value)}" target="_blank" rel="noopener noreferrer"`;
     const translated = (attribute: string, value: { en: string; sv: string }): string =>
         `${attribute}="${escapeHTML(value.en)}" data-sv-${attribute}="${escapeHTML(value.sv)}"`;
@@ -125,7 +125,7 @@ function renderProject(project: Project, index: number): string {
 
     return `<article class="app-card" data-category="${category}" tabindex="0" ${translated('aria-label', cardName)}>
         <div class="app-img-container">
-            <div class="app-status-badge is-live">
+            <div class="app-status-badge${isInDevelopment ? '' : ' is-live'}">
                 <span class="status-dot"></span>
                 <span>${text(badge)}</span>
             </div>

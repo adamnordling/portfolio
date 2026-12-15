@@ -1,4 +1,7 @@
-import { on, qs, qsa, isTwoPanel, onScrolledOut, scrollBehavior } from '../utils/dom';
+import { on, qs, qsa, isTwoPanel, onScrolledOut, scrollBehavior, scrollIntoView } from '../utils/dom';
+
+/** Matches the description's 450ms expand transition, so the final height can be measured. */
+const EXPAND_SETTLE_MS = 460;
 
 /** On desktop, a pointer this far from an open card means it is no longer being read. */
 const LEAVE_DISTANCE = 500;
@@ -40,8 +43,15 @@ export function initProjectText(): void {
         on(clamp, 'transitionend', measure);
 
         const toggle = (): void => {
-            setExpanded(!card.classList.contains('is-expanded'));
-            revealTitle(card);
+            const expanded = !card.classList.contains('is-expanded');
+            setExpanded(expanded);
+            if (!expanded) {
+                revealTitle(card);
+                return;
+            }
+            setTimeout(() => {
+                scrollIntoView(card.getBoundingClientRect());
+            }, EXPAND_SETTLE_MS);
         };
 
         // Anywhere from the title to "Read more" works. Selecting text must not fold it

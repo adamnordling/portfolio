@@ -1,4 +1,7 @@
-import { qs, on, onScrolledOut } from '../utils/dom';
+import { qs, on, onScrolledOut, scrollIntoView } from '../utils/dom';
+
+/** Matches the bio's 450ms expand transition, so the final height can be measured. */
+const EXPAND_SETTLE_MS = 460;
 
 function setExpanded(bioCard: HTMLElement, expanded: boolean): void {
     bioCard.classList.toggle('is-expanded', expanded);
@@ -17,7 +20,13 @@ export function initBio(): void {
     // Clicks on the hint button bubble up here, so keyboard and pointer share one path
     on(bioCard, 'click', () => {
         if (window.getSelection()?.toString()) return;
-        setExpanded(bioCard, !bioCard.classList.contains('is-expanded'));
+        const expanded = !bioCard.classList.contains('is-expanded');
+        setExpanded(bioCard, expanded);
+        if (expanded) {
+            setTimeout(() => {
+                scrollIntoView(bioCard.getBoundingClientRect());
+            }, EXPAND_SETTLE_MS);
+        }
     });
 
     // Collapse once scrolled out of view, in either direction

@@ -238,12 +238,11 @@
         }
     }
 
-    .skills-column.has-active-bubble,
+    /* Lifts the column and group so the bubble paints above its neighbours */
     .skills-column:has(.has-bubble-open) {
         z-index: 500;
     }
 
-    .skill-group.has-active-bubble,
     .skill-group:has(.has-bubble-open) {
         z-index: 600;
     }

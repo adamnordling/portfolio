@@ -7,7 +7,6 @@ interface PopupOptions<T> {
     /** Attribute on the item that holds its key in `data`. */
     keyAttribute: string;
     render: (entry: T, lang: Language) => string;
-    onToggle?: (item: HTMLElement, open: boolean) => void;
 }
 
 export interface Popup {
@@ -24,7 +23,7 @@ export interface Popup {
 }
 
 /** One speech bubble shared by many items: it moves to whichever item is open. */
-export function createPopup<T>({ load, keyAttribute, render, onToggle }: PopupOptions<T>): Popup {
+export function createPopup<T>({ load, keyAttribute, render }: PopupOptions<T>): Popup {
     const bubble = document.createElement('div');
     bubble.className = 'white-talk-bubble dynamic-bubble';
     let activeItem: HTMLElement | null = null;
@@ -50,7 +49,6 @@ export function createPopup<T>({ load, keyAttribute, render, onToggle }: PopupOp
         item.classList.toggle('has-bubble-open', open);
         item.classList.toggle('is-selected', open);
         qs('.item-trigger', item)?.setAttribute('aria-expanded', String(open));
-        onToggle?.(item, open);
     };
 
     const show = (item: HTMLElement): void => {

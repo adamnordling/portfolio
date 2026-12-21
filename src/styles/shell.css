@@ -74,7 +74,8 @@
         top: 0;
         left: 0;
         width: 100vw;
-        height: 100vh;
+        /* Matches innerHeight, which the dots are drawn at, also while a phone shows its address bar */
+        height: 100dvh;
         z-index: -1;
         pointer-events: none;
     }

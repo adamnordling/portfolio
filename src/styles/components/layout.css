@@ -18,7 +18,10 @@
 
         .left-panel,
         #projects-view {
-            /* TOP FADE, pick one:  48px = subtle  |  80px = medium  |  120px = strong */
+            /* Keeps hidden screen reader text inside the panel. Otherwise it stretches the page and the window scrolls */
+            position: relative;
+
+            /* TOP FADE, pick one:  48px = subtle  |  80px = medium  |  120px = strong (the most panels.ts allows) */
             --top-fade: 120px;
             /* Grows with the first pixels scrolled, so it never pops in. Set in panels.ts */
             --mask: linear-gradient(
@@ -162,10 +165,11 @@
         }
     }
 
+    /* `auto` remembers the real height once shown, so scrolling back up does not jump */
     @media (max-width: 1250px) {
         .section-edu {
             content-visibility: auto;
-            contain-intrinsic-size: 0 450px;
+            contain-intrinsic-size: 0 auto 450px;
         }
 
         .section-edu:has(.has-bubble-open) {
@@ -176,7 +180,7 @@
 
         .section-skills {
             content-visibility: auto;
-            contain-intrinsic-size: 0 500px;
+            contain-intrinsic-size: 0 auto 500px;
         }
 
         .section-skills:has(.has-bubble-open) {
@@ -187,7 +191,7 @@
 
         .right-panel {
             content-visibility: auto;
-            contain-intrinsic-size: 0 800px;
+            contain-intrinsic-size: 0 auto 800px;
         }
     }
 }

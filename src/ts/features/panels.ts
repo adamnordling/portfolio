@@ -6,13 +6,21 @@ export function initPanels(): void {
     initZoneScrolling();
 }
 
+/** The fade is full size here. At least `--top-fade` in layout.css. */
+const MAX_FADE_PX = 120;
+
 /** Tells the top-edge fade how far each panel has scrolled. */
 function initTopEdgeMask(): void {
     document.querySelectorAll<HTMLElement>('.left-panel, #projects-view').forEach(panel => {
+        let lastScrolled = 0;
         panel.addEventListener(
             'scroll',
             () => {
-                panel.style.setProperty('--scrolled', `${String(panel.scrollTop)}px`);
+                // Every write restyles the whole panel, so stop once the fade no longer changes
+                const scrolled = Math.min(panel.scrollTop, MAX_FADE_PX);
+                if (scrolled === lastScrolled) return;
+                lastScrolled = scrolled;
+                panel.style.setProperty('--scrolled', `${String(scrolled)}px`);
             },
             { passive: true }
         );
@@ -34,6 +42,8 @@ function initZoneScrolling(): void {
     let frameLeft = 0;
     let frameRight = 0;
     const updateDividerX = (): void => {
+        // One column has no divider, and measuring would force a layout while the page starts
+        if (!isTwoPanel()) return;
         cachedDividerX = divider
             ? divider.getBoundingClientRect().left + divider.offsetWidth / 2
             : window.innerWidth / 2;

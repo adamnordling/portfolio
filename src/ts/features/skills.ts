@@ -25,12 +25,7 @@ export function initSkills(): void {
     const popup = createPopup<SkillData>({
         load: async () => (await import('../../data/skills-data')).SKILLS_DATA,
         keyAttribute: 'data-skill-key',
-        render: renderSkill,
-        // Lifts the column and group so the bubble paints above its neighbours
-        onToggle: (item, open) => {
-            item.closest('.skills-column')?.classList.toggle('has-active-bubble', open);
-            item.closest('.skill-group')?.classList.toggle('has-active-bubble', open);
-        }
+        render: renderSkill
     });
 
     initAccordion({

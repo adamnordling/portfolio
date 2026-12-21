@@ -98,7 +98,6 @@ export function initCanvasBackground(): void {
         '.no-projects',
         '.breadcrumb-link',
         '.page-meta',
-        '.page-section li',
         '.page-card p',
         '.error-code',
         '.activity-title',
@@ -168,9 +167,9 @@ export function initCanvasBackground(): void {
             return { inRightPanel, scrollY: inLeftPanel ? leftPanelEl.scrollTop : window.scrollY };
         };
 
-        /** Text cut off by the privacy page's box, or the bio must not clear dots. */
+        /** Text cut off by the bio must not clear dots. */
         const isClipped = (el: Element, box: DOMRect): boolean => {
-            const clip = el.closest('.scroll-box, .bio-expandable')?.getBoundingClientRect();
+            const clip = el.closest('.bio-expandable')?.getBoundingClientRect();
             return !!clip && (box.bottom < clip.top || box.top > clip.bottom);
         };
 
@@ -180,8 +179,9 @@ export function initCanvasBackground(): void {
         };
 
         const add = (box: DOMRect, el: Element, isCircle: boolean): void => {
-            // Project cards are solid and hide their own dots. Clearing around their contents only emptied the gaps
-            if (el.closest('.app-card')) return;
+            // Project cards and the privacy page's box are solid and hide their own dots.
+            // Clearing around their contents only emptied the gaps
+            if (el.closest('.app-card, .scroll-frame')) return;
             if (box.width <= 0 || box.height <= 0 || isClipped(el, box)) return;
             const { inRightPanel, scrollY } = scrollContext(el);
             const isFixed = isDesktop && !inRightPanel && !el.closest('.left-panel');
@@ -267,6 +267,10 @@ export function initCanvasBackground(): void {
             const isRightFlank = x > wrapperRight;
             const lineFade =
                 dividerX === null ? 1 : Math.min(1, Math.max(0, (Math.abs(x - dividerX) - LINE_CLEARANCE) / LINE_FADE));
+            // Only what this column can reach, so each dot checks a few boxes rather than all of them
+            const columnExclusions = activeViewportExclusions.filter(
+                r => x >= r.left - maxZone && x <= r.right + maxZone
+            );
 
             for (let y = DOT_SPACING / 2; y < height; y += DOT_SPACING) {
                 let dotFade: number;
@@ -288,12 +292,11 @@ export function initCanvasBackground(): void {
                 if (dotFade <= 0) continue;
                 let textFade = 1;
 
-                if (activeViewportExclusions.length > 0) {
+                if (columnExclusions.length > 0) {
                     let minTextDistSq = 999999;
 
-                    for (const r of activeViewportExclusions) {
+                    for (const r of columnExclusions) {
                         // Fast early rejection: skip if dot is further than maxZone
-                        if (x < r.left - maxZone || x > r.right + maxZone) continue;
                         if (y < r.top - maxZone || y > r.bottom + maxZone) continue;
 
                         let dSq: number;
@@ -453,22 +456,6 @@ export function initCanvasBackground(): void {
     new MutationObserver(scheduleMeasure).observe(document.documentElement, { attributeFilter: ['lang', 'style'] });
     contentContainer.addEventListener('transitionend', scheduleMeasure);
 
-    // The privacy page scrolls inside its own box
-    const scrollBox = qs('.scroll-box');
-    on(
-        scrollBox,
-        'scroll',
-        () => {
-            if (!followsContent() || scrollRafId !== null) return;
-            scrollRafId = requestAnimationFrame(() => {
-                scrollRafId = null;
-                cacheDocumentExclusions();
-                draw();
-            });
-        },
-        { passive: true }
-    );
-
     window.addEventListener('site:themechange', () => {
         draw();
     });
@@ -496,7 +483,8 @@ export function initCanvasBackground(): void {
         { passive: true }
     );
 
-    on(window, 'mouseleave', () => {
+    // Not on window: mouseleave does not bubble, so it would never fire there
+    on(document.documentElement, 'mouseleave', () => {
         mouseX = -1000;
         mouseY = -1000;
         requestDraw();

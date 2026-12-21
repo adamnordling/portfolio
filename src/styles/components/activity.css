@@ -4,7 +4,7 @@
        ========================================================================== */
     .section-activity {
         content-visibility: auto;
-        contain-intrinsic-size: 0 400px;
+        contain-intrinsic-size: 0 auto 400px;
     }
 
     .activity-stats-bar {

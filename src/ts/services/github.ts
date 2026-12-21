@@ -92,8 +92,10 @@ async function requestOptional<T>(path: string): Promise<T | undefined> {
     }
 }
 
-async function fetchCommits({ owner, name }: GitHubRepoItem): Promise<CommitItem[]> {
-    const res = await request(`/repos/${owner.login}/${name}/commits?author=${GITHUB_USERNAME}&per_page=100`);
+async function fetchCommits({ owner, name, pushed_at }: GitHubRepoItem): Promise<CommitItem[]> {
+    // Only a repo pushed today adds to today's count. The others just need enough for the list of five
+    const perPage = isToday(pushed_at) ? '100' : '10';
+    const res = await request(`/repos/${owner.login}/${name}/commits?author=${GITHUB_USERNAME}&per_page=${perPage}`);
     if (res.status === 409) return []; // Empty repository
     if (!res.ok) throw new Error(`GitHub commits request failed (${res.status.toString()})`);
 

@@ -24,8 +24,8 @@ export interface Project {
      * so the build names each file by its content: a replaced screenshot shows at once, no version to bump.
      */
     isScreenshot?: boolean;
-    /** The screenshot comes in two files: `<image>-light-<width>` and `<image>-dark-<width>`. */
-    hasThemes?: boolean;
+    /** Set when there is one screenshot per theme, as `<image>-<suffix>-<width>`: [light theme, dark theme]. */
+    themeSuffixes?: [light: string, dark: string];
     alt: Translated;
     /** Trusted HTML. Cards show the first lines, so open with a sentence that stands on its own. */
     description: Translated;
@@ -57,7 +57,7 @@ export const PROJECTS: Project[] = [
         },
         image: '/src/assets/projects/everything',
         isScreenshot: true,
-        hasThemes: true,
+        themeSuffixes: ['white', 'black'],
         alt: { en: 'The Everything dashboard', sv: 'Startsidan i Everything' },
         description: {
             en: 'A dashboard for the day and 32 focused tools for everyday life and development, with no accounts, analytics or ads, and files processed on your own device. The dashboard brings together a precise clock, time zone converter, live weather, network telemetry with a speed test, a calendar, tasks and tech news. Around it are brain training with ten drills, coding flashcards, a job tracker that builds CVs, a salary calculator, an image and PDF converter, a hash calculator, a social preview image maker and setup guides for Windows, Linux, phones and TVs, all in one place.',
@@ -98,7 +98,7 @@ export const PROJECTS: Project[] = [
         },
         image: '/src/assets/projects/thesis-portfolio-cover',
         isScreenshot: true,
-        hasThemes: true,
+        themeSuffixes: ['light', 'dark'],
         alt: {
             en: 'Thesis summary with UMAP decision boundaries and a results table',
             sv: 'Sammanfattning av examensarbetet med UMAP-beslutsgränser och resultattabell'

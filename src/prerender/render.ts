@@ -89,7 +89,7 @@ const SCREENSHOT_WIDTHS = [400, 800, 1200];
 const SCREENSHOT_SIZES = '(max-width: 520px) calc(100vw - 30px), (max-width: 956px) calc(50vw - 30px), 400px';
 
 /** One image, or a light and a dark one of which CSS shows the one matching the theme. */
-function renderImages({ image, isScreenshot, hasThemes }: Project, attributes: string): string {
+function renderImages({ image, isScreenshot, themeSuffixes }: Project, attributes: string): string {
     const img = (source: string): string =>
         `<img ${source} ${attributes} width="400" height="213" loading="lazy" decoding="async" />`;
     if (!isScreenshot) return img(`src="${image}"`);
@@ -101,9 +101,9 @@ function renderImages({ image, isScreenshot, hasThemes }: Project, attributes: s
     };
 
     // A lazy image that is not displayed is not downloaded, so only the shown theme costs anything
-    return hasThemes
-        ? screenshot(`${image}-light`, 'is-screenshot for-light') +
-              screenshot(`${image}-dark`, 'is-screenshot for-dark')
+    return themeSuffixes
+        ? screenshot(`${image}-${themeSuffixes[0]}`, 'is-screenshot for-light') +
+              screenshot(`${image}-${themeSuffixes[1]}`, 'is-screenshot for-dark')
         : screenshot(image, 'is-screenshot');
 }
 

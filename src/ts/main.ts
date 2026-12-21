@@ -62,15 +62,12 @@ function initLazyGitHubActivity(): void {
     if ('IntersectionObserver' in window) {
         // rootMargin covers the page on one column, scrollMargin the desktop panel that scrolls by itself
         const margins = { rootMargin: '300px', scrollMargin: '300px' };
-        const observer = new IntersectionObserver(
-            entries => {
-                if (entries[0]?.isIntersecting) {
-                    observer.disconnect();
-                    void loadGitHubActivity();
-                }
-            },
-            margins
-        );
+        const observer = new IntersectionObserver(entries => {
+            if (entries[0]?.isIntersecting) {
+                observer.disconnect();
+                void loadGitHubActivity();
+            }
+        }, margins);
         // The section, as content-visibility can hide the feed inside it from the observer
         observer.observe(activityFeed.closest('.section-activity') ?? activityFeed);
     } else {

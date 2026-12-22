@@ -18,12 +18,11 @@ export interface Project {
     url: string;
     tooltip?: Translated;
     linkLabel: Translated;
-    image: string;
     /**
-     * `image` is then a path without `-<width>.webp`, exported at 400, 800 and 1200px wide. Kept in src/assets
+     * A path without `-<width>.webp`, exported at 400, 800 and 1200px wide. Kept in src/assets
      * so the build names each file by its content: a replaced screenshot shows at once, no version to bump.
      */
-    isScreenshot?: boolean;
+    image: string;
     /** Set when there is one screenshot per theme, as `<image>-<suffix>-<width>`: [light theme, dark theme]. */
     themeSuffixes?: [light: string, dark: string];
     alt: Translated;
@@ -56,7 +55,6 @@ export const PROJECTS: Project[] = [
             sv: 'Öppna Everything (öppnas i ny flik)'
         },
         image: '/src/assets/projects/everything',
-        isScreenshot: true,
         themeSuffixes: ['white', 'black'],
         alt: { en: 'The Everything dashboard', sv: 'Startsidan i Everything' },
         description: {
@@ -97,7 +95,6 @@ export const PROJECTS: Project[] = [
             sv: 'Trajektorieaugmentering på GitHub (öppnas i ny flik)'
         },
         image: '/src/assets/projects/thesis-portfolio-cover',
-        isScreenshot: true,
         themeSuffixes: ['light', 'dark'],
         alt: {
             en: 'Thesis summary with UMAP decision boundaries and a results table',
@@ -142,7 +139,6 @@ export const PROJECTS: Project[] = [
             sv: 'Öppna webbappen Open Nutrition (öppnas i ny flik)'
         },
         image: '/src/assets/projects/opennutrition',
-        isScreenshot: true,
         alt: {
             en: 'Open Nutrition food tracker with a nutrient breakdown',
             sv: 'Open Nutritions matdagbok med näringsöversikt'

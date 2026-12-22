@@ -16,7 +16,7 @@ function initTopEdgeMask(): void {
         panel.addEventListener(
             'scroll',
             () => {
-                // Every write restyles the whole panel, so stop once the fade no longer changes
+                // Every write repaints the panel, so stop once the fade no longer changes
                 const scrolled = Math.min(panel.scrollTop, MAX_FADE_PX);
                 if (scrolled === lastScrolled) return;
                 lastScrolled = scrolled;

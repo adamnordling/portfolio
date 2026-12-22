@@ -123,14 +123,20 @@ async function refresh(cached: Activity | null): Promise<Activity> {
 
     // The three latest, plus any other pushed today so the count stays complete
     const active = repos.filter((repo, index) => index < 3 || isToday(repo.pushed_at));
-    const [commitLists, user, search] = await Promise.all([
-        Promise.all(active.map(fetchCommits)),
+    const [results, user, search] = await Promise.all([
+        Promise.allSettled(active.map(fetchCommits)),
         requestOptional<GitHubUserResponse>(`/users/${GITHUB_USERNAME}`),
         requestOptional<GitHubSearchCommitResponse>(`/search/commits?q=author:${GITHUB_USERNAME}&per_page=1`)
     ]);
 
-    const commits = commitLists
-        .flat()
+    // A complete saved copy beats a partial new one, but on a first visit some commits beat none
+    const failure = results.find(result => result.status === 'rejected');
+    if (failure && (cached || results.every(result => result.status === 'rejected'))) {
+        throw new Error('GitHub commits request failed', { cause: failure.reason });
+    }
+
+    const commits = results
+        .flatMap(result => (result.status === 'fulfilled' ? result.value : []))
         .sort((a, b) => Date.parse(b.commit.author.date) - Date.parse(a.commit.author.date));
 
     return {
@@ -140,8 +146,8 @@ async function refresh(cached: Activity | null): Promise<Activity> {
         totalRepos: user?.public_repos ?? cached?.totalRepos ?? 0,
         signature,
         checkedAt: now,
-        // A missing figure makes the next check fetch everything again
-        fullAt: user && search ? now : 0
+        // A missing figure or repo makes the next check fetch everything again
+        fullAt: user && search && !failure ? now : 0
     };
 }
 

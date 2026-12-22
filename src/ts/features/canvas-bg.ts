@@ -63,6 +63,11 @@ export function initCanvasBackground(): void {
     let layerColor = '';
     let isLayerStale = true;
 
+    // One resting dot, copied into the layer: far cheaper than a path of thousands on every scrolled frame
+    const stamp = document.createElement('canvas');
+    stamp.width = stamp.height = 4;
+    const stampCtx = stamp.getContext('2d');
+
     const DARK_BASE_ALPHA = 0.075;
     const DARK_GLOW_ALPHA = 0.9;
     const LIGHT_BASE_ALPHA = 0.12;
@@ -519,6 +524,15 @@ export function initCanvasBackground(): void {
     on(window, 'touchend', endTouch, { passive: true });
     on(window, 'touchcancel', endTouch, { passive: true });
 
+    function renderStamp(color: string): void {
+        if (!stampCtx) return;
+        stampCtx.clearRect(0, 0, 4, 4);
+        stampCtx.fillStyle = color;
+        stampCtx.beginPath();
+        stampCtx.arc(2, 2, 1.3, 0, Math.PI * 2);
+        stampCtx.fill();
+    }
+
     function renderLayer(target: CanvasRenderingContext2D, color: string): void {
         if (layer.width !== width || layer.height !== height) {
             // Assigning a size also clears the layer, but allocates it anew
@@ -527,13 +541,8 @@ export function initCanvasBackground(): void {
         } else {
             target.clearRect(0, 0, width, height);
         }
-        target.fillStyle = color;
-        target.beginPath();
-        for (const dot of cachedGridDots) {
-            target.moveTo(dot.x + 1.3, dot.y);
-            target.arc(dot.x, dot.y, 1.3, 0, Math.PI * 2);
-        }
-        target.fill();
+        if (layerColor !== color) renderStamp(color);
+        for (const dot of cachedGridDots) target.drawImage(stamp, dot.x - 2, dot.y - 2);
         layerColor = color;
         isLayerStale = false;
     }

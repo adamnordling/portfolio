@@ -646,6 +646,16 @@
         transform: translateX(-50%) translateY(0);
     }
 
+    /* Hidden from screen readers until something is copied. Not on the toast itself: a live region must stay exposed */
+    .email-toast > span {
+        visibility: hidden;
+        transition: visibility 0.2s;
+    }
+
+    .email-toast.is-visible > span {
+        visibility: visible;
+    }
+
     .toast-checkmark {
         color: #10b981;
         font-weight: bold;

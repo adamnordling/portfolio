@@ -89,15 +89,11 @@ const SCREENSHOT_WIDTHS = [400, 800, 1200];
 const SCREENSHOT_SIZES = '(max-width: 520px) calc(100vw - 30px), (max-width: 956px) calc(50vw - 30px), 400px';
 
 /** One image, or a light and a dark one of which CSS shows the one matching the theme. */
-function renderImages({ image, isScreenshot, themeSuffixes }: Project, attributes: string): string {
-    const img = (source: string): string =>
-        `<img ${source} ${attributes} width="400" height="213" loading="lazy" decoding="async" />`;
-    if (!isScreenshot) return img(`src="${image}"`);
-
+function renderImages({ image, themeSuffixes }: Project, attributes: string): string {
     const screenshot = (name: string, className: string): string => {
         const file = (width: number): string => `${name}-${width.toString()}.webp`;
         const srcset = SCREENSHOT_WIDTHS.map(width => `${file(width)} ${width.toString()}w`).join(', ');
-        return img(`class="${className}" src="${file(800)}" srcset="${srcset}" sizes="${SCREENSHOT_SIZES}"`);
+        return `<img class="${className}" src="${file(800)}" srcset="${srcset}" sizes="${SCREENSHOT_SIZES}" ${attributes} width="400" height="213" loading="lazy" decoding="async" />`;
     };
 
     // A lazy image that is not displayed is not downloaded, so only the shown theme costs anything

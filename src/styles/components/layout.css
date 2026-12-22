@@ -1,5 +1,18 @@
 /* The rule misreads variables built from other variables, which the panel sizes and fade rely on */
 /* eslint-disable css/no-invalid-properties */
+
+/* Not inherited, so scrolling restyles only the panel itself and not everything inside it */
+@property --scrolled {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+}
+
+@property --mask {
+    syntax: '*';
+    inherits: false;
+}
+
 @layer components {
     /* ==========================================================================
        8. RESPONSIVE BREAKPOINTS (Desktop vs Mobile)

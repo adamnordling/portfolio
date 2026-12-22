@@ -228,36 +228,9 @@
     }
 
     .course-item .white-talk-bubble {
-        position: absolute;
         bottom: calc(100% + 10px);
         left: 15px;
         width: 340px;
-        z-index: 99999;
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-        transform: translateY(6px) scale(0.97);
-        transition:
-            opacity 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-            transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-            visibility 0.18s;
-    }
-
-    .course-item .white-talk-bubble::after {
-        content: '';
-        position: absolute;
-        top: 100%;
-        left: 24px;
-        border-width: 8px;
-        border-style: solid;
-        border-color: var(--accent) transparent transparent transparent;
-    }
-
-    .course-item.has-bubble-open .white-talk-bubble {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-        transform: translateY(0) scale(1);
     }
 
     /* Flip inward on the right column */
@@ -273,19 +246,9 @@
         }
     }
 
-    /* Scrolling a bubble to its end must not scroll the page behind it */
-    .course-item .white-talk-bubble,
-    .sub-skill-item .white-talk-bubble {
-        overscroll-behavior: contain;
-    }
-
     @media (max-width: 900px) {
         .course-item .white-talk-bubble {
             left: 10px;
-        }
-
-        .course-item .white-talk-bubble::after {
-            left: 20px;
         }
     }
 
@@ -302,10 +265,6 @@
         .course-item .white-talk-bubble {
             width: 86vw;
             left: 0;
-        }
-
-        .course-item .white-talk-bubble::after {
-            left: 20px;
         }
     }
 }

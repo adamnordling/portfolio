@@ -40,6 +40,7 @@ export default defineConfig(
             'css/use-baseline': [
                 'error',
                 {
+                    allowAtRules: ['property'],
                     allowProperties: [
                         'backdrop-filter',
                         'content-visibility',

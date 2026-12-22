@@ -53,8 +53,7 @@ function inlineAndMinifyHtml(): Plugin {
                 collapseWhitespace: true,
                 removeComments: true,
                 removeRedundantAttributes: true,
-                useShortDoctype: true,
-                minifyCSS: true
+                useShortDoctype: true
             });
         }
     };

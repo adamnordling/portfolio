@@ -187,44 +187,6 @@
         background: rgba(59, 130, 246, 0.1);
     }
 
-    /* ==========================================================================
-       WHITE TALK BUBBLE (Perfekt balanserad bredd och placering)
-       ========================================================================== */
-    .white-talk-bubble {
-        position: absolute;
-        bottom: calc(100% + 12px);
-        left: 45px;
-        width: 320px;
-        z-index: 99999;
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-        transform: translateY(6px) scale(0.97);
-        transition:
-            opacity 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-            transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-            visibility 0.18s;
-    }
-
-    /* White triangle pointer, pointing down */
-    .white-talk-bubble::after {
-        content: '';
-        position: absolute;
-        top: 100%;
-        left: 24px;
-        border-width: 8px;
-        border-style: solid;
-        border-color: var(--accent) transparent transparent transparent;
-    }
-
-    /* Open bubble */
-    .sub-skill-item.has-bubble-open .white-talk-bubble {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-        transform: translateY(0) scale(1);
-    }
-
     /* Flip inward on the right column so bubbles never leave the screen */
     @media (min-width: 901px) {
         .skills-column:last-child .white-talk-bubble {
@@ -266,24 +228,5 @@
         outline-offset: 2px;
         background: rgba(59, 130, 246, 0.1);
         color: var(--accent);
-    }
-
-    /* Responsive */
-    @media (max-width: 900px) {
-        .white-talk-bubble {
-            width: 270px;
-            left: 10px;
-        }
-
-        .white-talk-bubble::after {
-            left: 20px;
-        }
-    }
-
-    @media (max-width: 480px) {
-        .white-talk-bubble {
-            width: 88vw;
-            left: 0;
-        }
     }
 }

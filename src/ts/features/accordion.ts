@@ -11,10 +11,6 @@ interface AccordionOptions {
     closeAtBottom?: boolean;
 }
 
-/** Long enough to cross other items on the way into a bubble without opening theirs. */
-const HOVER_OPEN_MS = 300;
-const HOVER_CLOSE_MS = 250;
-
 /** Matches the groups' 280ms expand transition, so the final height can be measured. */
 const EXPAND_SETTLE_MS = 300;
 const ACCORDION_OPEN_EVENT = 'accordion:open';
@@ -55,10 +51,7 @@ export function initAccordion({
             popup.close();
             return;
         }
-        if (target.closest('.white-talk-bubble')) {
-            popup.pin();
-            return;
-        }
+        if (target.closest('.white-talk-bubble')) return;
 
         const header = target.closest<HTMLElement>(headerSelector);
         const group = header?.closest<HTMLElement>(groupSelector);
@@ -82,37 +75,6 @@ export function initAccordion({
             e.stopPropagation();
             popup.toggle(item);
         }
-    });
-
-    let hovered: Element | null = null;
-    let openTimer: ReturnType<typeof setTimeout> | undefined;
-    let closeTimer: ReturnType<typeof setTimeout> | undefined;
-
-    const leaveItems = (): void => {
-        clearTimeout(openTimer);
-        clearTimeout(closeTimer);
-        hovered = null;
-        closeTimer = setTimeout(popup.endPreview, HOVER_CLOSE_MS);
-    };
-
-    // Mouse only: a tap is a click. The bubble sits inside its item, so hovering it counts as the item
-    on(section, 'pointerover', (e: PointerEvent) => {
-        if (e.pointerType !== 'mouse') return;
-        const item = (e.target as HTMLElement).closest<HTMLElement>(itemSelector);
-        if (!item) {
-            leaveItems();
-            return;
-        }
-        clearTimeout(closeTimer);
-        if (item === hovered) return;
-        hovered = item;
-        clearTimeout(openTimer);
-        openTimer = setTimeout(() => {
-            popup.preview(item);
-        }, HOVER_OPEN_MS);
-    });
-    on(section, 'pointerleave', (e: PointerEvent) => {
-        if (e.pointerType === 'mouse') leaveItems();
     });
 
     on(document, 'click', (e: MouseEvent) => {

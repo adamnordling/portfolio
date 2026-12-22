@@ -1,4 +1,4 @@
-import { qs, on, isTwoPanel, prefersReducedMotion } from '../utils/dom';
+import { qs, on, isTwoPanel, prefersReducedMotion, whenIdle } from '../utils/dom';
 
 interface CachedRect {
     pageLeft: number;
@@ -119,6 +119,21 @@ const PULL_FAR = 0.01;
 const NEAR_ZONE = 350;
 const FRAME_MS = 1000 / 60;
 
+/** A multiple of both themes' spacing, so the sand repeats without a seam. */
+const BOX_SAND_SIZE = 192;
+const BOX_SAND_SHARE = 0.75;
+
+/** Popups and tooltips lie on top of the canvas, so the stylesheet gets a fainter piece of the sand for them. */
+function shareSand(tile: HTMLCanvasElement): void {
+    const piece = document.createElement('canvas');
+    piece.width = piece.height = BOX_SAND_SIZE;
+    const pieceCtx = piece.getContext('2d');
+    if (!pieceCtx) return;
+    pieceCtx.globalAlpha = BOX_SAND_SHARE;
+    pieceCtx.drawImage(tile, 0, 0);
+    document.body.style.setProperty('--sand', `url(${piece.toDataURL()})`);
+}
+
 /** Scatters new sand in the colours of the current theme. */
 function scatterSand(): Sand | null {
     const look = document.body.classList.contains('light-theme') ? LIGHT_SAND : DARK_SAND;
@@ -161,6 +176,9 @@ function scatterSand(): Sand | null {
     }
 
     tileCtx.putImageData(image, 0, 0);
+    whenIdle(() => {
+        shareSand(tile);
+    });
     const pattern = tileCtx.createPattern(tile, 'repeat');
     return pattern && { ...look, pattern, offsetX, offsetY, shine };
 }

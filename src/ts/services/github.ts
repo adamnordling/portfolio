@@ -211,7 +211,7 @@ function renderActivity({ commits, dates, totalCommits, totalRepos }: Activity):
                 </small>
             </div>
 
-            <div class="stat-pill" title="Total public repositories" data-sv-title="Publika repon totalt">
+            <div class="stat-pill">
                 <svg class="stat-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
                     <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
@@ -236,10 +236,10 @@ function renderActivity({ commits, dates, totalCommits, totalRepos }: Activity):
             const shortSha = escapeHTML(rawSha);
 
             return `
-                <a href="${commitUrl}" target="_blank" rel="noopener noreferrer" class="activity-item" title="See what changed in this commit (opens in new tab)" data-sv-title="Se vad som ändrades i committen (öppnas i ny flik)">
+                <a href="${commitUrl}" target="_blank" rel="noopener noreferrer" class="activity-item">
                     <div class="activity-node" aria-hidden="true"></div>
                     <div class="activity-body">
-                        <div class="activity-title">${commitMessage} <span style="font-size: 0.75rem; color: var(--accent);">↗</span></div>
+                        <div class="activity-title">${commitMessage} <span style="font-size: 0.75rem; color: var(--accent);">↗</span><span class="sr-only"><span lang="en"> (opens in new tab)</span><span lang="sv"> (öppnas i ny flik)</span></span></div>
                         <div class="activity-meta">
                             <div class="activity-desc">
                                 <span>${repoName}</span>

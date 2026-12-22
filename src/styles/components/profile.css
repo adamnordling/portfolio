@@ -162,8 +162,6 @@
         right: auto;
         transform: translateX(-50%) translateY(6px);
         width: 180px;
-        background: color-mix(in srgb, var(--card-bg) 96%, transparent);
-        backdrop-filter: blur(10px);
         border: 1px solid var(--border-color);
         padding: 6px;
         display: flex;
@@ -614,7 +612,6 @@
         bottom: calc(100% + 8px);
         left: 50%;
         transform: translateX(-50%) translateY(4px);
-        background: var(--card-bg);
         border: 1px solid var(--border-color);
         color: var(--text-primary);
         padding: 4px 10px;

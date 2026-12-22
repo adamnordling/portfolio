@@ -87,6 +87,16 @@
         pointer-events: none;
     }
 
+    /* Boxes that open on top of the page and its sand, with a little sand of their own from canvas-bg.ts */
+    .white-talk-bubble,
+    .tooltip,
+    .filter-menu,
+    .profile-img-menu,
+    .email-toast {
+        background: var(--card-bg) var(--sand, none);
+        image-rendering: pixelated;
+    }
+
     /* Fades out softly at the top and bottom */
     .panel-divider {
         width: 1px;

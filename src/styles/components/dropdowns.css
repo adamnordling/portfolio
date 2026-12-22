@@ -33,7 +33,6 @@
         position: absolute;
         top: calc(100% + 6px);
         right: 0;
-        background: var(--card-bg);
         border: 1px solid var(--border-color);
         padding: 6px;
         display: flex;

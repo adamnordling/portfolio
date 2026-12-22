@@ -26,7 +26,7 @@
     /* The same beach in daylight. The ground is nearly neutral, like the black: a beige one turns everything yellow */
     body.light-theme {
         --bg-color: #f5f4f1;
-        --card-bg: #ffffff;
+        --card-bg: #f9f8f5;
         --border-color: #d6d3cc;
         --text-primary: #151412;
         --text-secondary: #383632;

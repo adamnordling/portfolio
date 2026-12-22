@@ -12,13 +12,8 @@ interface PopupOptions<T> {
 export interface Popup {
     /** Fetches the texts ahead of time, so the first click opens at once. */
     prefetch: () => void;
-    /** A click: opens and keeps it open, or closes the one already kept. */
+    /** Opens the item's bubble, or closes it if it is open. */
     toggle: (item: HTMLElement) => void;
-    /** Hover: shows it until the pointer leaves, unless another is kept open. */
-    preview: (item: HTMLElement) => void;
-    endPreview: () => void;
-    /** Keeps a previewed bubble open. */
-    pin: () => void;
     close: () => void;
     /** Closes only once the open bubble and its item have scrolled out of view. */
     closeIfHidden: () => void;
@@ -31,8 +26,6 @@ export function createPopup<T>({ load, keyAttribute, render }: PopupOptions<T>):
     let activeItem: HTMLElement | null = null;
     /** Clicked, but its text has not arrived yet. */
     let pendingItem: HTMLElement | null = null;
-    /** Opened by a click, so moving the pointer away leaves it. */
-    let pinned = false;
     let data: Record<string, T | undefined> | null = null;
     let request: Promise<void> | null = null;
 
@@ -65,7 +58,6 @@ export function createPopup<T>({ load, keyAttribute, render }: PopupOptions<T>):
 
     const close = (): void => {
         pendingItem = null;
-        pinned = false;
         if (!activeItem) return;
         // Removing the focused close button would drop keyboard users back to the top of the page
         if (bubble.contains(document.activeElement)) qs('.item-trigger', activeItem)?.focus();
@@ -74,7 +66,7 @@ export function createPopup<T>({ load, keyAttribute, render }: PopupOptions<T>):
         activeItem = null;
     };
 
-    /** Opens by a click: also scrolls so the bubble, which sits above its item, is fully visible. */
+    /** Also scrolls so the bubble, which sits above its item, is fully visible. */
     const showAndReveal = (item: HTMLElement): void => {
         show(item);
         requestAnimationFrame(() => {
@@ -105,26 +97,10 @@ export function createPopup<T>({ load, keyAttribute, render }: PopupOptions<T>):
             if (isScrolledOut(activeItem, { top: Math.min(itemRect.top, bubbleRect.top), bottom: itemRect.bottom }))
                 close();
         },
-        preview: (item: HTMLElement): void => {
-            if (pinned || pendingItem || item === activeItem) return;
-            close();
-            show(item);
-        },
-        endPreview: (): void => {
-            if (!pinned && !pendingItem) close();
-        },
-        pin: (): void => {
-            pinned = activeItem !== null;
-        },
         toggle: (item: HTMLElement): void => {
-            if (item === activeItem && !pinned) {
-                pinned = true;
-                return;
-            }
             const wasOpen = item === activeItem || item === pendingItem;
             close();
             if (wasOpen) return;
-            pinned = true;
             if (data) {
                 showAndReveal(item);
                 return;
@@ -134,12 +110,7 @@ export function createPopup<T>({ load, keyAttribute, render }: PopupOptions<T>):
                 // Unless something else was clicked or closed while waiting
                 if (pendingItem !== item) return;
                 pendingItem = null;
-                // A failed load opened nothing, so hovering must preview again
-                if (!data) {
-                    pinned = false;
-                    return;
-                }
-                showAndReveal(item);
+                if (data) showAndReveal(item);
             });
         }
     };

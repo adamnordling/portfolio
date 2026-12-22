@@ -41,7 +41,6 @@
 
     .white-talk-bubble.dynamic-bubble {
         padding: 12px 14px;
-        background: var(--card-bg);
         border: 1px solid var(--accent);
         box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
         color: var(--text-secondary);

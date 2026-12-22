@@ -1,45 +1,48 @@
-<div align="center">
+<a href="https://adamnordling.se/"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/banner-dark.svg"><img src=".github/readme/banner-light.svg" alt="Portfolio | Adam Nordling" width="100%"></picture></a>
 
-# Adam Nordling
+<p align="center">
+<a href="https://adamnordling.se/"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/link-site-dark.svg"><img src=".github/readme/link-site-light.svg" alt="Open site" width="150" height="52"></picture></a>&nbsp;
+<a href="#run-it"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/link-run-dark.svg"><img src=".github/readme/link-run-light.svg" alt="Run it" width="150" height="52"></picture></a>&nbsp;
+<a href="#structure"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/link-structure-dark.svg"><img src=".github/readme/link-structure-light.svg" alt="Structure" width="150" height="52"></picture></a>&nbsp;
+<a href="https://github.com/adamnordling"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/link-github-dark.svg"><img src=".github/readme/link-github-light.svg" alt="My GitHub" width="150" height="52"></picture></a>
+</p>
 
-**Education, skills and projects on one page.**<br>
-No framework, no analytics, no tracking.
+<p align="center">
+<b>My education, skills and projects on one page.</b><br>
+Plain TypeScript, with no framework and no tracking.
+</p>
 
-[![Lighthouse](https://img.shields.io/badge/Lighthouse-100%2F100-success?style=flat-square&logo=lighthouse&logoColor=white)](https://adamnordling.se/)
-[![BeaverCheck](https://beavercheck.com/badge?url=https%3A%2F%2Fadamnordling.se)](https://beavercheck.com/sites/adamnordling.se)
-[![Website](https://img.shields.io/website?url=https%3A%2F%2Fadamnordling.se&style=flat-square&label=adamnordling.se)](https://adamnordling.se/)
-[![Cloudflare Pages](https://img.shields.io/badge/Cloudflare-Pages-F38020?style=flat-square&logo=cloudflare&logoColor=white)](https://pages.cloudflare.com/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
-[![Node.js](https://img.shields.io/badge/Node.js-24.24%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
-[![Last commit](https://img.shields.io/github/last-commit/adamnordling/portfolio?style=flat-square)](https://github.com/adamnordling/portfolio/commits)
-[![License](https://img.shields.io/badge/License-MIT-emerald?style=flat-square)](LICENSE)
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/lighthouse-dark.svg"><img src=".github/readme/lighthouse-light.svg" alt="Lighthouse: Performance 100, Accessibility 100, Best practices 100, SEO 100" width="400"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/numbers-dark.svg"><img src=".github/readme/numbers-light.svg" alt="In numbers: HTML and CSS 23 KB, JavaScript 15 KB, Runtime deps 0, Languages 2, Typefaces 3, Trackers 0" width="400"></picture>
+</p>
 
-### [Open adamnordling.se →](https://adamnordling.se/)
+<p align="center">
+<sub>Measured on 22 December 2026, as sent to the browser and without images. Test it yourself on <a href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fadamnordling.se%2F">PageSpeed Insights</a> or <a href="https://beavercheck.com/sites/adamnordling.se">BeaverCheck</a>.</sub>
+</p>
 
-<a href="https://adamnordling.se/">
-  <img src="public/assets/og-image.png" alt="Portfolio | Adam Nordling" width="720">
-</a>
+<h3 align="center"><a id="features"></a><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/title-features-dark.svg"><img src=".github/readme/title-features-light.svg" alt="Features" width="400"></picture></h3>
 
-</div>
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/feature-fast-dark.svg"><img src=".github/readme/feature-fast-light.svg" alt="Fast: Finished HTML with the CSS inside it. Everything decorative waits until the browser is idle." width="400"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/feature-sand-dark.svg"><img src=".github/readme/feature-sand-light.svg" alt="Living sand: The background is sand that scatters from the pointer and settles back into place." width="400"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/feature-personal-dark.svg"><img src=".github/readme/feature-personal-light.svg" alt="Personal: English and Swedish, light and dark, three typefaces. Follows your system until you choose." width="400"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/feature-current-dark.svg"><img src=".github/readme/feature-current-light.svg" alt="Always current: Shows my latest commits straight from GitHub, loaded only when you get near them." width="400"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/feature-keyboard-dark.svg"><img src=".github/readme/feature-keyboard-light.svg" alt="Keyboard friendly: Everything can be reached without a mouse, and reduced motion is respected." width="400"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/feature-private-dark.svg"><img src=".github/readme/feature-private-light.svg" alt="Private and secure: No analytics, cookies or tracking in the code, and a strict Content Security Policy." width="400"></picture>
+</p>
 
-## About
+<h3 align="center"><a id="how-it-works"></a><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/title-how-it-works-dark.svg"><img src=".github/readme/title-how-it-works-light.svg" alt="How it works" width="400"></picture></h3>
 
-My portfolio on a single page: what I have studied, what I work with, what I have built and what I am committing right now.
+<p align="center">
+<a href="src/data"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/step-write-dark.svg"><img src=".github/readme/step-write-light.svg" alt="1. Write: Projects, courses and skills are typed data in two languages, kept apart from the markup. See src/data" width="265" height="188"></picture></a>
+<a href="vite.config.ts"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/step-build-dark.svg"><img src=".github/readme/step-build-light.svg" alt="2. Build: Vite writes the finished HTML and stops if an inline script does not match its security hash. See vite.config.ts" width="265" height="188"></picture></a>
+<a href="public/_headers"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/step-serve-dark.svg"><img src=".github/readme/step-serve-light.svg" alt="3. Serve: Cloudflare Pages sends static files with strict headers, and hashed files are cached for a year. See public/_headers" width="265" height="188"></picture></a>
+</p>
 
-It is written in plain TypeScript, with no framework and nothing to download at runtime beyond the site itself.
+<h3 align="center"><a id="run-it"></a><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/title-run-it-dark.svg"><img src=".github/readme/title-run-it-light.svg" alt="Run it" width="400"></picture></h3>
 
-|                       |                                                            |
-| --------------------- | ---------------------------------------------------------- |
-| **Fast**              | Prerendered HTML, inlined CSS, no runtime dependencies     |
-| **Personal**          | English and Swedish, light and dark, three typefaces       |
-| **Keyboard friendly** | Everything can be reached and used without a mouse         |
-| **Private**           | No analytics or tracking in the site's code                |
-| **Secure**            | Strict Content Security Policy, hosted on Cloudflare Pages |
-
-## Run it
-
-Requires Node.js 22.13+ or 24+ (`.node-version` pins the 24 release used for development).
+Needs Node.js 22.13+ or 24+. The version used for development is in [`.node-version`](.node-version).
 
 ```bash
 git clone https://github.com/adamnordling/portfolio.git
@@ -48,24 +51,35 @@ npm install
 npm run dev
 ```
 
-| Command            | What it does                      |
-| ------------------ | --------------------------------- |
-| `npm run validate` | Type check, lint and format check |
-| `npm run fix`      | Auto-fix, then build              |
-| `npm run build`    | Production build to `dist/`       |
-| `npm run preview`  | Serve the production build        |
-
-## Structure
-
-```text
-src/
-├── data/        Projects, courses and skills
-├── prerender/   Build-time HTML
-├── styles/      CSS cascade layers and components
-└── ts/          core, features, services, utils
-public/          Static assets and _headers
+```bash
+npm run validate   # Type check, lint and format check
+npm run fix        # Auto-fix, then build
+npm run build      # Production build to dist/
+npm run preview    # Serve the production build
 ```
 
-## License
+<h3 align="center"><a id="structure"></a><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/title-structure-dark.svg"><img src=".github/readme/title-structure-light.svg" alt="Structure" width="400"></picture></h3>
 
-The code is [MIT licensed](LICENSE). My photo, CV and written content are not: © Adam Nordling, all rights reserved.
+```text
+index.html          The page, with markers that the build fills in
+privacy.html        Privacy page, with 404.html beside it
+vite.config.ts      Prerendering, inlined CSS and the script hash check
+public/             CV, icons and _headers, served as they are
+src/
+├── assets/         Portrait and project images
+├── data/           Projects, courses and skills, in English and Swedish
+├── prerender/      Turns the data into HTML at build time
+├── styles/         CSS cascade layers and components
+└── ts/
+    ├── core/       Language, theme and keyboard
+    ├── features/   Sand, popups, filters and everything else you can touch
+    ├── services/   Latest commits from GitHub
+    └── utils/      DOM, storage and HTML escaping
+```
+
+<h3 align="center"><a id="license"></a><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/title-license-dark.svg"><img src=".github/readme/title-license-light.svg" alt="License" width="400"></picture></h3>
+
+<p align="center">
+The code is <a href="LICENSE">MIT licensed</a>, so feel free to build on it.<br>
+My photo, CV and written content are not included: © Adam Nordling, all rights reserved.
+</p>

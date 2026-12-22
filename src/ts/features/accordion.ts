@@ -7,6 +7,8 @@ interface AccordionOptions {
     headerSelector: string;
     itemSelector: string;
     popup: Popup;
+    /** For a list that ends up partly in view at the bottom, though the visitor has scrolled past it. */
+    closeAtBottom?: boolean;
 }
 
 /** Long enough to cross other items on the way into a bubble without opening theirs. */
@@ -21,7 +23,14 @@ const ACCORDION_OPEN_EVENT = 'accordion:open';
  * A list of collapsible groups, one open at a time, whose items open a popup.
  * Closes on Escape, outside clicks, when another accordion opens, and when scrolled off a single column layout.
  */
-export function initAccordion({ section, groupSelector, headerSelector, itemSelector, popup }: AccordionOptions): void {
+export function initAccordion({
+    section,
+    groupSelector,
+    headerSelector,
+    itemSelector,
+    popup,
+    closeAtBottom = false
+}: AccordionOptions): void {
     const collapse = (): void => {
         popup.close();
         qsa(`${groupSelector}.is-expanded`, section).forEach(group => {
@@ -127,7 +136,7 @@ export function initAccordion({ section, groupSelector, headerSelector, itemSele
 
     // At the very bottom the list can still be partly in view, so the observer below would not fire
     const collapseAtBottom = ({ scrollTop, clientHeight, scrollHeight }: Element): void => {
-        if (scrollTop > 0 && scrollTop + clientHeight >= scrollHeight - 2) collapse();
+        if (closeAtBottom && scrollTop > 0 && scrollTop + clientHeight >= scrollHeight - 2) collapse();
     };
 
     window.addEventListener(

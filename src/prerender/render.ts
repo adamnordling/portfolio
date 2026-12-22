@@ -86,7 +86,7 @@ const SCREENSHOT_WIDTHS = [400, 800, 1200];
  * the grid never draws a card much wider than 400px. A far larger file would be shrunk several times
  * over on the GPU (the cards are composited layers), which makes thin lines and text jagged.
  */
-const SCREENSHOT_SIZES = '(max-width: 520px) calc(100vw - 30px), (max-width: 956px) calc(50vw - 30px), 400px';
+const SCREENSHOT_SIZES = '(max-width: 640px) calc(100vw - 30px), (max-width: 956px) calc(50vw - 30px), 400px';
 
 /** One image, or a light and a dark one of which CSS shows the one matching the theme. */
 function renderImages({ image, themeSuffixes }: Project, attributes: string): string {

@@ -41,7 +41,6 @@
         min-width: 170px;
         box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
         z-index: 1000;
-        backdrop-filter: blur(12px);
         opacity: 0;
         visibility: hidden;
         pointer-events: none;

@@ -1,4 +1,5 @@
 import { qs, on, isTwoPanel, prefersReducedMotion, whenIdle } from '../utils/dom';
+import { isModalOpen } from './modal';
 
 interface CachedRect {
     pageLeft: number;
@@ -122,6 +123,13 @@ const FRAME_MS = 1000 / 60;
 /** A multiple of both themes' spacing, so the sand repeats without a seam. */
 const BOX_SAND_SIZE = 192;
 const BOX_SAND_SHARE = 0.75;
+/** The look the stylesheet last got its piece in. */
+let sharedLook: SandLook | null = null;
+
+/** Math.hypot is several times slower, which shows when it runs for every grain. */
+function lengthOf(x: number, y: number): number {
+    return Math.sqrt(x * x + y * y);
+}
 
 /** Popups and tooltips lie on top of the canvas, so the stylesheet gets a fainter piece of the sand for them. */
 function shareSand(tile: HTMLCanvasElement): void {
@@ -176,9 +184,13 @@ function scatterSand(): Sand | null {
     }
 
     tileCtx.putImageData(image, 0, 0);
-    whenIdle(() => {
-        shareSand(tile);
-    });
+    // The stylesheet keeps its piece, so only a change of theme calls for a new one
+    if (look !== sharedLook) {
+        sharedLook = look;
+        whenIdle(() => {
+            shareSand(tile);
+        });
+    }
     const pattern = tileCtx.createPattern(tile, 'repeat');
     return pattern && { ...look, pattern, offsetX, offsetY, shine };
 }
@@ -643,7 +655,9 @@ export function initCanvasBackground(): void {
                 const passed = Math.min(1, Math.max(0, along));
                 const sideX = homeX - from.x - passed * moveX;
                 const sideY = homeY - from.y - passed * moveY;
-                const distance = Math.hypot(sideX, sideY);
+                // Most grains in the box around a fast, slanted movement are out of reach
+                if (sideX * sideX + sideY * sideY >= pushReach * pushReach) continue;
+                const distance = lengthOf(sideX, sideY);
                 const force = 1 - distance / pushReach;
                 // By chance, so the trail gets loose edges
                 if (Math.random() > force) continue;
@@ -668,15 +682,15 @@ export function initCanvasBackground(): void {
     function settleSand(frames: number): void {
         const drag = DRAG ** frames;
         for (const [cell, grain] of moving) {
-            const distance = Math.hypot(grain.x - trailHead.x, grain.y - trailHead.y);
+            const distance = lengthOf(grain.x - trailHead.x, grain.y - trailHead.y);
             const pull = (PULL_NEAR + (PULL_FAR - PULL_NEAR) * Math.min(1, distance / NEAR_ZONE)) * frames;
             grain.speedX = grain.speedX * drag + (grain.homeX - grain.x) * pull;
             grain.speedY = grain.speedY * drag + (grain.homeY - grain.y) * pull;
             grain.x += grain.speedX * frames;
             grain.y += grain.speedY * frames;
 
-            const isHome = Math.hypot(grain.x - grain.homeX, grain.y - grain.homeY) < 0.6;
-            if (isHome && Math.hypot(grain.speedX, grain.speedY) < 0.1) moving.delete(cell);
+            const isHome = lengthOf(grain.x - grain.homeX, grain.y - grain.homeY) < 0.6;
+            if (isHome && lengthOf(grain.speedX, grain.speedY) < 0.1) moving.delete(cell);
         }
     }
 
@@ -739,7 +753,7 @@ export function initCanvasBackground(): void {
             const taken = (maskPixels[maskCell * 4 + 3] ?? 0) / 255;
 
             // From its look at rest to full light as it leaves its place, and back
-            const lift = Math.min(1, Math.hypot(exactX - homeX, exactY - homeY) / 14);
+            const lift = Math.min(1, lengthOf(exactX - homeX, exactY - homeY) / 14);
             const alpha = shine * strength * (1 - lift) + (movingAlpha + movingShine * shine) * lift;
             // Squared: bright grains disturb reading more than resting ones
             target.globalAlpha = alpha * overall * (1 - taken) ** 2;
@@ -776,6 +790,11 @@ export function initCanvasBackground(): void {
     if (prefersReducedMotion()) return;
 
     const movePointer = ({ clientX, clientY }: MouseEvent | Touch, reach: number): void => {
+        // Behind the open CV, every frame would also redraw the blur over the whole window
+        if (isModalOpen()) {
+            liftPointer();
+            return;
+        }
         pointer = trailHead = { x: clientX, y: clientY };
         pushReach = reach;
         requestFrame();

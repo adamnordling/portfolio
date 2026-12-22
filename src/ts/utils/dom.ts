@@ -136,7 +136,11 @@ export function onScrolledOut(element: HTMLElement, callback: (entry: Intersecti
     new IntersectionObserver(
         entries => {
             entries.forEach(entry => {
-                if (!entry.isIntersecting) callback(entry);
+                if (entry.isIntersecting) return;
+                // Safari before 27 lets the text being read jump when something above it folds, so there it stays open
+                const isAbove = entry.boundingClientRect.top < (entry.rootBounds?.top ?? 0);
+                if (isAbove && !CSS.supports('overflow-anchor', 'auto')) return;
+                callback(entry);
             });
         },
         { rootMargin: `-${String(VIEW_TOP_INSET)}px 0px -${String(VIEW_BOTTOM_INSET)}px 0px` }

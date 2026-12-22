@@ -169,8 +169,8 @@
         max-height: var(--desc-height);
     }
 
-    /* An opened card grows alone instead of stretching its neighbour */
-    .apps-grid:has(.app-card.is-expanded) {
+    /* An opened card grows alone instead of stretching its neighbour. Set in project-text.ts */
+    .apps-grid.is-held {
         align-items: start;
     }
 

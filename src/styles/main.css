@@ -153,8 +153,8 @@
         }
     }
 
-    /* 5. PROJECT CARDS BETWEEN 521px AND 956px (2 balanced columns) */
-    @media (min-width: 521px) and (max-width: 956px) {
+    /* 5. PROJECT CARDS BETWEEN 641px AND 956px (2 balanced columns) */
+    @media (min-width: 641px) and (max-width: 956px) {
         .apps-grid {
             grid-template-columns: repeat(2, 1fr);
             gap: 20px;
@@ -194,8 +194,8 @@
         }
     }
 
-    /* 7. PROJECT CARDS IN 1 COLUMN UNDER 520px (portrait phones) */
-    @media (max-width: 520px) {
+    /* 7. PROJECT CARDS IN 1 COLUMN UP TO 640px (two would be too narrow for the buttons side by side) */
+    @media (max-width: 640px) {
         .apps-grid {
             grid-template-columns: 1fr;
             gap: 20px;

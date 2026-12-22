@@ -79,7 +79,7 @@ export const PROJECTS: Project[] = [
         links: [
             {
                 href: 'https://github.com/adamnordling/master-thesis-trajectory-data-augmentation',
-                label: { en: 'GitHub Repository ↗', sv: 'GitHub-källkod ↗' }
+                label: { en: 'GitHub ↗', sv: 'Källkod ↗' }
             },
             {
                 href: 'https://arxiv.org/abs/2606.10938',

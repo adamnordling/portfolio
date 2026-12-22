@@ -1,5 +1,5 @@
 import { qs, qsa, on, closeMenus } from '../utils/dom';
-import { writeStorage } from '../utils/storage';
+import { readStorage, writeStorage } from '../utils/storage';
 
 export type Language = 'en' | 'sv';
 
@@ -31,6 +31,12 @@ export function initI18n(): void {
 
     setLanguage(currentLanguage());
 
+    // Back and Forward can show this page as it was left, before another page changed the language
+    on(window, 'pageshow', e => {
+        const saved = readStorage('site_lang');
+        if (e.persisted && (saved === 'en' || saved === 'sv') && saved !== currentLanguage()) setLanguage(saved);
+    });
+
     initDropdownInteractions();
 }
 
@@ -39,7 +45,7 @@ function setLanguage(lang: Language): void {
 
     translateAttributes(lang);
 
-    window.dispatchEvent(new CustomEvent('site:languagechange', { detail: { lang } }));
+    window.dispatchEvent(new Event('site:languagechange'));
 }
 
 function toggleLanguage(): void {

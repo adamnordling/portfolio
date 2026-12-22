@@ -17,6 +17,31 @@ function revealTitle(card: HTMLElement): void {
 /** "Read more" on the project cards. */
 export function initProjectText(): void {
     const cards: { card: HTMLElement; setExpanded: (expanded: boolean) => void }[] = [];
+    const grid = qs('.apps-grid');
+    let releaseTimer: ReturnType<typeof setTimeout> | undefined;
+
+    /** Cards in a row share its height. While one is open or folding they keep what they had, or their buttons jump. */
+    const holdHeights = (): void => {
+        clearTimeout(releaseTimer);
+        if (!grid || grid.classList.contains('is-held')) return;
+        const heights = cards.map(({ card }) => card.getBoundingClientRect().height);
+        cards.forEach(({ card }, index) => {
+            card.style.minHeight = `${(heights[index] ?? 0).toString()}px`;
+        });
+        grid.classList.add('is-held');
+    };
+
+    /** Waits for the fold to finish: until then the row is still as tall as the open card. */
+    const releaseHeights = (): void => {
+        clearTimeout(releaseTimer);
+        releaseTimer = setTimeout(() => {
+            if (cards.some(({ card }) => card.classList.contains('is-expanded'))) return;
+            grid?.classList.remove('is-held');
+            cards.forEach(({ card }) => {
+                card.style.minHeight = '';
+            });
+        }, EXPAND_SETTLE_MS);
+    };
 
     qsa('.app-card').forEach(card => {
         const clamp = qs('.desc-clamp', card);
@@ -26,6 +51,9 @@ export function initProjectText(): void {
         if (!clamp || !paragraph || !button || !text) return;
 
         const setExpanded = (expanded: boolean): void => {
+            if (card.classList.contains('is-expanded') === expanded) return;
+            if (expanded) holdHeights();
+            else releaseHeights();
             card.classList.toggle('is-expanded', expanded);
             button.setAttribute('aria-expanded', String(expanded));
         };

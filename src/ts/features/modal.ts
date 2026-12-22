@@ -31,9 +31,10 @@ function openModal(): void {
 
     // Only where it is displayed: a phone would download the file instead
     const cvIframe = cvModal.querySelector('iframe');
-    if (cvIframe && !cvIframe.getAttribute('src') && cvIframe.getClientRects().length > 0) {
+    if (cvIframe && cvIframe.getClientRects().length > 0) {
+        // Differs on the first opening, and after a language switch
         const dataSrc = cvIframe.getAttribute('data-src');
-        if (dataSrc) cvIframe.setAttribute('src', dataSrc);
+        if (dataSrc && dataSrc !== cvIframe.getAttribute('src')) cvIframe.setAttribute('src', dataSrc);
     }
 
     const focusables = getFocusableElements(cvModal);

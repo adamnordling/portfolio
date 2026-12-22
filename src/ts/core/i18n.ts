@@ -3,7 +3,7 @@ import { writeStorage } from '../utils/storage';
 
 export type Language = 'en' | 'sv';
 
-const TRANSLATED_ATTRIBUTES = ['aria-label', 'title', 'alt', 'placeholder'] as const;
+const TRANSLATED_ATTRIBUTES = ['aria-label', 'title', 'alt', 'placeholder', 'href', 'data-src'] as const;
 
 export function currentLanguage(): Language {
     return document.documentElement.lang === 'sv' ? 'sv' : 'en';

@@ -134,7 +134,7 @@ export function initCanvasBackground(): void {
         '.btn-primary',
         '.btn-secondary',
         '.stat-pill',
-        '.activity-item',
+        '.activity-icon',
         '.header-cli-repo-link',
         '.desktop-metacard .return-to-top'
     ];

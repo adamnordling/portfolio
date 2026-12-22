@@ -93,6 +93,27 @@
         filter: grayscale(0%) opacity(1);
     }
 
+    /* Says where the image leads. Dark in both themes, so the text reads on any screenshot */
+    .app-img-hint {
+        position: absolute;
+        inset: auto 0 0;
+        padding: 32px 14px 10px;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.6) 50%, transparent);
+        font-family: var(--font-mono), monospace;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #f4f4f5;
+        opacity: 0;
+        transition: opacity 0.25s ease;
+    }
+
+    /* Over the image only: a click elsewhere on the card does not open it */
+    @media (hover: hover) {
+        .app-img-link:hover .app-img-hint {
+            opacity: 1;
+        }
+    }
+
     .app-content {
         padding: 20px;
         display: flex;
@@ -141,6 +162,12 @@
 
     .app-card:not(.fits) .app-text {
         cursor: pointer;
+    }
+
+    /* While folded, quick clicks must open the text rather than select a word */
+    .app-card:not(.fits, .is-expanded) .app-text :is(h3, p) {
+        user-select: none;
+        -webkit-user-select: none;
     }
 
     .app-card.is-expanded .desc-clamp {

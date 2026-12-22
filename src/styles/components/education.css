@@ -18,27 +18,29 @@
         margin: 0;
     }
 
+    /* Same side line and tint as the bio. The line turns blue on hover, keyboard focus and while open */
     .edu-group {
         position: relative;
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        padding: 12px 0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 8px 0 8px 16px;
+        border-left: 2px solid var(--border-color);
+        border-radius: 0 6px 6px 0;
         transition:
-            transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-            border-color 0.2s ease;
+            border-color 0.25s ease,
+            background 0.25s ease;
     }
 
-    body.light-theme .edu-group {
-        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    .edu-group + .edu-group {
+        margin-top: 8px;
     }
 
     /* Hover applies ONLY on computers with a mouse, never on phones or touch screens */
     @media (hover: hover) and (pointer: fine) {
         .edu-group:hover {
-            transform: translateX(4px);
-            border-bottom-color: var(--accent);
+            border-left-color: var(--accent);
+            background: color-mix(in srgb, var(--text-primary) 1.5%, transparent);
         }
 
         .edu-group:hover .edu-degree-title {
@@ -46,10 +48,13 @@
         }
     }
 
-    /* On phones and computers: only blue AND shifted while actually open (.is-expanded) */
+    .edu-group:has(> .edu-group-header:focus-visible),
     .edu-group.is-expanded {
-        transform: translateX(4px);
-        border-bottom-color: var(--accent);
+        border-left-color: var(--accent);
+        background: color-mix(in srgb, var(--text-primary) 1.5%, transparent);
+    }
+
+    .edu-group.is-expanded {
         z-index: 60;
     }
 
@@ -58,6 +63,7 @@
     }
 
     .edu-group-header {
+        position: relative;
         width: 100%;
         background: transparent;
         border: none;
@@ -71,6 +77,13 @@
         color: inherit;
         user-select: none;
         -webkit-user-select: none;
+    }
+
+    /* Makes the indent beside the line clickable too */
+    .edu-group-header::before {
+        content: '';
+        position: absolute;
+        inset: 0 100% 0 -18px;
     }
 
     .edu-header-top {
@@ -173,8 +186,7 @@
         line-height: 1.4;
         transition:
             color 0.15s ease,
-            background 0.15s ease,
-            transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            background 0.15s ease;
     }
 
     .course-item > .item-trigger::before {
@@ -184,7 +196,6 @@
 
     .course-item:hover {
         color: var(--accent);
-        transform: translateX(4px);
         background: rgba(255, 255, 255, 0.04);
     }
 
@@ -196,7 +207,6 @@
         color: var(--accent);
         font-weight: 700;
         background: rgba(59, 130, 246, 0.1);
-        transform: translateX(4px);
         z-index: 100;
     }
 

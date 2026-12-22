@@ -54,10 +54,13 @@ export function initProjectText(): void {
             }, EXPAND_SETTLE_MS);
         };
 
-        // Anywhere from the title to "Read more" works. Selecting text must not fold it
+        // Anywhere from the title to "Read more" works
         on(text, 'click', (e: MouseEvent) => {
             if (card.classList.contains('fits')) return;
-            if (button.contains(e.target as Node) || !window.getSelection()?.toString()) toggle();
+            const isOpen = card.classList.contains('is-expanded');
+            // Only the open text can be selected, and doing so must not fold it. The button always works
+            if (isOpen && !button.contains(e.target as Node) && window.getSelection()?.toString()) return;
+            toggle();
         });
 
         // Close once scrolled out of view, in either direction, like the bio

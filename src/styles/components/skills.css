@@ -11,47 +11,47 @@
         z-index: 130;
     }
 
-    /* 2 clean columns with thin lines */
+    /* 2 clean columns */
     .skills-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        column-gap: 40px;
-        row-gap: 0;
+        /* The rows' own indent adds the rest of the space between the columns */
+        column-gap: 22px;
+        /* Between the columns when phones stack them, as between the rows */
+        row-gap: 8px;
         overflow: visible;
     }
 
     .skills-column {
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        /* Keeps the columns equal: a long preview is cut off rather than widening its own */
+        min-width: 0;
         overflow: visible;
         position: relative;
     }
 
-    body.light-theme .skills-column {
-        border-top: 1px solid rgba(0, 0, 0, 0.08);
-    }
-
-    /* The category row (e.g. Programming Languages) */
+    /* The category row (e.g. Programming Languages). Side line and tint as in education.css */
     .skill-group {
         position: relative;
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        padding: 10px 0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 6px 0 6px 16px;
+        border-left: 2px solid var(--border-color);
+        border-radius: 0 6px 6px 0;
         transition:
-            transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-            border-color 0.2s ease;
+            border-color 0.25s ease,
+            background 0.25s ease;
     }
 
-    body.light-theme .skill-group {
-        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    .skill-group + .skill-group {
+        margin-top: 8px;
     }
 
     /* Hover applies ONLY on computers with a mouse */
     @media (hover: hover) and (pointer: fine) {
         .skill-group:hover {
-            transform: translateX(4px);
-            border-bottom-color: var(--accent);
+            border-left-color: var(--accent);
+            background: color-mix(in srgb, var(--text-primary) 1.5%, transparent);
         }
 
         .skill-group:hover .skill-group-name {
@@ -59,10 +59,13 @@
         }
     }
 
-    /* Only active while actually expanded */
+    .skill-group:has(> .skill-group-header:focus-visible),
     .skill-group.is-expanded {
-        transform: translateX(4px);
-        border-bottom-color: var(--accent);
+        border-left-color: var(--accent);
+        background: color-mix(in srgb, var(--text-primary) 1.5%, transparent);
+    }
+
+    .skill-group.is-expanded {
         z-index: 80;
     }
 
@@ -71,6 +74,7 @@
     }
 
     .skill-group-header {
+        position: relative;
         width: 100%;
         display: flex;
         flex-direction: column;
@@ -78,6 +82,13 @@
         cursor: pointer;
         user-select: none;
         -webkit-user-select: none;
+    }
+
+    /* Makes the indent beside the line clickable too */
+    .skill-group-header::before {
+        content: '';
+        position: absolute;
+        inset: 0 100% 0 -18px;
     }
 
     .skill-group-name {
@@ -155,8 +166,7 @@
         cursor: pointer;
         transition:
             color 0.15s ease,
-            background 0.15s ease,
-            transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            background 0.15s ease;
     }
 
     .sub-skill-item > .item-trigger::before {
@@ -166,7 +176,6 @@
 
     .sub-skill-item:hover {
         color: var(--accent);
-        transform: translateX(4px);
         background: rgba(255, 255, 255, 0.04);
     }
 
@@ -174,12 +183,10 @@
         background: rgba(0, 0, 0, 0.04);
     }
 
-    /* Stays at 4px while the language is selected */
     .sub-skill-item.is-selected {
         color: var(--accent);
         font-weight: 700;
         background: rgba(59, 130, 246, 0.1);
-        transform: translateX(4px);
         z-index: 100;
     }
 

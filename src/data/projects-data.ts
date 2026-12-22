@@ -16,7 +16,6 @@ export interface Project {
     isInDevelopment?: boolean;
     /** Where the image leads. */
     url: string;
-    tooltip?: Translated;
     linkLabel: Translated;
     /**
      * A path without `-<width>.webp`, exported at 400, 800 and 1200px wide. Kept in src/assets
@@ -35,8 +34,6 @@ export interface Project {
 interface ProjectLink {
     href: string;
     label: Label;
-    /** Shown on hover. */
-    hint: Translated;
 }
 
 export const PROJECTS: Project[] = [
@@ -46,10 +43,6 @@ export const PROJECTS: Project[] = [
         title: 'Everything',
         badge: { en: 'Live Web App', sv: 'Live applikation' },
         url: 'https://everything.adamnordling.se/',
-        tooltip: {
-            en: 'Open the Everything app (opens in new tab)',
-            sv: 'Öppna Everything (öppnas i ny flik)'
-        },
         linkLabel: {
             en: 'Open the Everything app (opens in new tab)',
             sv: 'Öppna Everything (öppnas i ny flik)'
@@ -64,19 +57,11 @@ export const PROJECTS: Project[] = [
         links: [
             {
                 href: 'https://everything.adamnordling.se/',
-                label: { en: 'Live App ↗', sv: 'Öppna App ↗' },
-                hint: {
-                    en: 'Try all the tools in your browser, no account needed (opens in new tab)',
-                    sv: 'Testa verktygen direkt i webbläsaren, utan konto (öppnas i ny flik)'
-                }
+                label: { en: 'Live App ↗', sv: 'Öppna App ↗' }
             },
             {
                 href: 'https://github.com/adamnordling/everything',
-                label: { en: 'GitHub', sv: 'Källkod' },
-                hint: {
-                    en: 'Source code for Everything on GitHub (opens in new tab)',
-                    sv: 'Källkoden till Everything på GitHub (öppnas i ny flik)'
-                }
+                label: { en: 'GitHub', sv: 'Källkod' }
             }
         ]
     },
@@ -86,10 +71,6 @@ export const PROJECTS: Project[] = [
         title: { en: 'Trajectory ML Augmentation', sv: 'Trajektorieaugmentering (ML)' },
         badge: { en: 'M.Sc. Research · Open Science', sv: 'M.Sc. Forskning · Open Science' },
         url: 'https://github.com/adamnordling/master-thesis-trajectory-data-augmentation',
-        tooltip: {
-            en: 'Trajectory ML Augmentation GitHub Repository (opens in new tab)',
-            sv: 'Trajektorieaugmentering på GitHub (öppnas i ny flik)'
-        },
         linkLabel: {
             en: 'Trajectory ML Augmentation GitHub Repository (opens in new tab)',
             sv: 'Trajektorieaugmentering på GitHub (öppnas i ny flik)'
@@ -107,19 +88,11 @@ export const PROJECTS: Project[] = [
         links: [
             {
                 href: 'https://github.com/adamnordling/master-thesis-trajectory-data-augmentation',
-                label: { en: 'GitHub Repository', sv: 'GitHub-källkod' },
-                hint: {
-                    en: 'Code and experiments behind the thesis (opens in new tab)',
-                    sv: 'Koden och experimenten bakom arbetet (öppnas i ny flik)'
-                }
+                label: { en: 'GitHub Repository', sv: 'GitHub-källkod' }
             },
             {
                 href: 'https://arxiv.org/abs/2606.10938',
-                label: 'arXiv Paper ↗',
-                hint: {
-                    en: 'Read the paper on arXiv (opens in new tab)',
-                    sv: 'Läs artikeln på arXiv (öppnas i ny flik)'
-                }
+                label: 'arXiv Paper ↗'
             }
         ]
     },
@@ -130,10 +103,6 @@ export const PROJECTS: Project[] = [
         badge: { en: 'Under development', sv: 'Under utveckling' },
         isInDevelopment: true,
         url: 'https://opennutrition.adamnordling.se/',
-        tooltip: {
-            en: 'Open Nutrition, the free nutrition tracker (opens in new tab)',
-            sv: 'Öppna Nutrition, den fria näringsspåraren (öppnas i ny flik)'
-        },
         linkLabel: {
             en: 'Open Nutrition live web application (opens in new tab)',
             sv: 'Öppna webbappen Open Nutrition (öppnas i ny flik)'
@@ -150,19 +119,11 @@ export const PROJECTS: Project[] = [
         links: [
             {
                 href: 'https://opennutrition.adamnordling.se/',
-                label: { en: 'Live App ↗', sv: 'Öppna App ↗' },
-                hint: {
-                    en: 'Track a day of food, free and without an account (opens in new tab)',
-                    sv: 'Logga en dags mat, gratis och utan konto (öppnas i ny flik)'
-                }
+                label: { en: 'Live App ↗', sv: 'Öppna App ↗' }
             },
             {
                 href: 'https://github.com/adamnordling/open_nutrition/',
-                label: { en: 'GitHub', sv: 'Källkod' },
-                hint: {
-                    en: 'Source code for Open Nutrition on GitHub (opens in new tab)',
-                    sv: 'Källkoden till Open Nutrition på GitHub (öppnas i ny flik)'
-                }
+                label: { en: 'GitHub', sv: 'Källkod' }
             }
         ]
     }

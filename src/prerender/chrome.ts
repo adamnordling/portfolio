@@ -42,6 +42,8 @@ export const HEADER = `<header class="site-header" role="banner" aria-label="Sit
                     class="header-btn theme-toggle"
                     aria-label="Toggle Light/Dark Theme"
                     data-sv-aria-label="Byt mellan ljust och mörkt tema"
+                    title="Theme"
+                    data-sv-title="Tema"
                     type="button"
                 >
                     <svg

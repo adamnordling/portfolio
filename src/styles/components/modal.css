@@ -64,7 +64,7 @@
         display: none;
         align-items: center;
         justify-content: center;
-        padding: 30px;
+        padding: 20px;
     }
 
     .cv-modal-overlay.is-open {
@@ -76,13 +76,15 @@
         overflow: hidden;
     }
 
+    /* Shaped like the CV's single A4 page, so all of it shows at once. The header and borders take 61px */
     .cv-modal-window {
+        --cv-height: min(100dvh - 40px, 1000px);
         overscroll-behavior: contain;
         background: var(--card-bg);
         border: 1px solid var(--border-color);
-        width: 100%;
-        max-width: 900px;
-        height: 90dvh;
+        width: max(480px, (var(--cv-height) - 61px) * 210 / 297);
+        max-width: 100%;
+        height: var(--cv-height);
         max-height: 100%;
         overflow: hidden;
         display: flex;
@@ -203,6 +205,7 @@
         }
 
         .cv-modal-window {
+            width: 100%;
             height: auto;
             max-width: 420px;
             max-height: 90dvh;

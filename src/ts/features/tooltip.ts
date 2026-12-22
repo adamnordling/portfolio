@@ -2,6 +2,8 @@ import { on } from '../utils/dom';
 
 const DELAY_MS = 350;
 const GAP = 8;
+/** Below these the tooltip would cover the name, so theirs goes above. */
+const PLACED_ABOVE = '.profile-links';
 
 /** Draws `title` texts in the site's style. The attribute stays the source, so translations still work. */
 export function initTooltips(): void {
@@ -39,8 +41,10 @@ export function initTooltips(): void {
         const box = target.getBoundingClientRect();
         const { offsetWidth: width, offsetHeight: height } = tooltip;
         const left = Math.min(Math.max(box.left + (box.width - width) / 2, GAP), window.innerWidth - width - GAP);
+        const above = box.top - height - GAP;
         const below = box.bottom + GAP;
-        const top = below + height > window.innerHeight ? box.top - height - GAP : below;
+        const prefersAbove = target.closest(PLACED_ABOVE) !== null && above >= 0;
+        const top = prefersAbove || below + height > window.innerHeight ? above : below;
         tooltip.style.left = `${left.toString()}px`;
         tooltip.style.top = `${top.toString()}px`;
     };

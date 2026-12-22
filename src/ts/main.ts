@@ -44,17 +44,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     initLazyGitHubActivity();
-
-    if ('serviceWorker' in navigator) {
-        navigator.serviceWorker
-            .getRegistrations()
-            .then(regs => {
-                for (const r of regs) {
-                    void r.unregister();
-                }
-            })
-            .catch(() => {});
-    }
 });
 
 function initLazyGitHubActivity(): void {

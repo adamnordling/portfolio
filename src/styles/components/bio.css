@@ -34,6 +34,12 @@
         -webkit-user-select: text;
     }
 
+    /* While folded, quick clicks must open the bio rather than select a word */
+    .intro-quote.bio-card:not(.is-expanded) :is(.bio-teaser, p) {
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
     .bio-hint {
         display: flex;
         align-items: center;

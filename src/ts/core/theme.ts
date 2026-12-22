@@ -12,17 +12,9 @@ const FONTS: Record<FontType, string> = {
     monospace: 'var(--font-mono)'
 };
 
+/** The inline theme script has already set the theme to start with, before the first paint. */
 export function initTheme(): void {
-    const themeToggle = qs('.theme-toggle');
-    const savedTheme = readStorage('site_theme');
-
-    if (savedTheme === 'dark') {
-        document.body.classList.remove('light-theme');
-    } else {
-        document.body.classList.add('light-theme');
-    }
-
-    on(themeToggle, 'click', () => {
+    on(qs('.theme-toggle'), 'click', () => {
         toggleTheme();
     });
 
@@ -32,6 +24,7 @@ export function initTheme(): void {
 function toggleTheme(): void {
     const isLight = document.body.classList.toggle('light-theme');
     const theme = isLight ? 'light' : 'dark';
+    // Saved only when chosen: until then the site keeps following the system
     writeStorage('site_theme', theme);
     qsa('meta[name="theme-color"]').forEach(meta => {
         meta.setAttribute('content', isLight ? THEME_COLOR.light : THEME_COLOR.dark);

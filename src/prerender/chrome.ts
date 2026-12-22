@@ -17,21 +17,26 @@ export const LANG_SCRIPT = `<script>
                     navigator.languages && navigator.languages.length
                         ? navigator.languages
                         : [navigator.language || ''];
-                const sv = s ? s === 'sv' : b.some(l => l.toLowerCase().startsWith('sv'));
-                if (sv) document.documentElement.lang = 'sv';
+                // Without a saved choice: whichever of the two the browser ranks first
+                const l = s || b.find(l => /^(sv|en)(-|$)/i.test(l)) || 'en';
+                if (/^sv/i.test(l)) document.documentElement.lang = 'sv';
             })();
         </script>`;
 
 export const THEME_SCRIPT = `<script>
             (function () {
+                let t = null;
                 try {
-                    if (localStorage.getItem('site_theme') === 'dark') document.body.classList.remove('light-theme');
+                    t = localStorage.getItem('site_theme');
                     const f = localStorage.getItem('site_font');
                     const v = f === 'serif' ? '--font-serif' : f === 'monospace' ? '--font-mono' : '';
                     if (v) document.documentElement.style.setProperty('--font-stack', 'var(' + v + ')');
                 } catch {}
+                // Without a saved choice: the system's theme
+                const dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (dark) document.body.classList.remove('light-theme');
                 // The browser's own bar follows the site's theme, not the system's
-                const c = document.body.classList.contains('light-theme') ? '${THEME_COLOR.light}' : '${THEME_COLOR.dark}';
+                const c = dark ? '${THEME_COLOR.dark}' : '${THEME_COLOR.light}';
                 document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', c));
             })();
         </script>`;

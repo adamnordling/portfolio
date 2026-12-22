@@ -6,8 +6,12 @@ let previousActiveElement: HTMLElement | null = null;
 const BEHIND_MODAL = '.portfolio-wrapper, .site-header, .mobile-footer, .skip-link';
 
 function getFocusableElements(element: HTMLElement): HTMLElement[] {
-    return qsa('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', element).filter(
-        el => !el.hasAttribute('disabled') && el.getAttribute('aria-hidden') !== 'true'
+    return qsa('button, [href], iframe, input, select, textarea, [tabindex]:not([tabindex="-1"])', element).filter(
+        // The viewer and its phone version are both in the page, and only one of them is displayed
+        el =>
+            !el.hasAttribute('disabled') &&
+            el.getAttribute('aria-hidden') !== 'true' &&
+            el.getClientRects().length > 0
     );
 }
 
@@ -20,16 +24,17 @@ export function openModal(): void {
     qsa(BEHIND_MODAL).forEach(el => {
         el.setAttribute('inert', '');
     });
-    const cvIframe = cvModal.querySelector('iframe');
-
-    if (cvIframe && !cvIframe.getAttribute('src')) {
-        const dataSrc = cvIframe.getAttribute('data-src');
-        if (dataSrc) cvIframe.setAttribute('src', dataSrc);
-    }
 
     cvModal.classList.add('is-open');
     cvModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+
+    // Only where it is displayed: a phone would download the file instead
+    const cvIframe = cvModal.querySelector('iframe');
+    if (cvIframe && !cvIframe.getAttribute('src') && cvIframe.getClientRects().length > 0) {
+        const dataSrc = cvIframe.getAttribute('data-src');
+        if (dataSrc) cvIframe.setAttribute('src', dataSrc);
+    }
 
     const focusables = getFocusableElements(cvModal);
     focusables[0]?.focus();

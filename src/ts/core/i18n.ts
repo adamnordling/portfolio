@@ -1,4 +1,4 @@
-import { qs, qsa, on } from '../utils/dom';
+import { qs, qsa, on, closeMenus } from '../utils/dom';
 import { writeStorage } from '../utils/storage';
 
 export type Language = 'en' | 'sv';
@@ -74,9 +74,7 @@ function initDropdownInteractions(): void {
     });
 
     on(document, 'click', () => {
-        qsa('.menu-open').forEach(el => {
-            el.classList.remove('menu-open');
-            el.querySelector('[aria-expanded]')?.setAttribute('aria-expanded', 'false');
-        });
+        // The portrait menu handles its own outside clicks
+        closeMenus('.menu-open');
     });
 }

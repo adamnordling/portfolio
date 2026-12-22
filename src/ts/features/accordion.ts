@@ -24,7 +24,7 @@ const ACCORDION_OPEN_EVENT = 'accordion:open';
 export function initAccordion({ section, groupSelector, headerSelector, itemSelector, popup }: AccordionOptions): void {
     const collapse = (): void => {
         popup.close();
-        qsa(groupSelector, section).forEach(group => {
+        qsa(`${groupSelector}.is-expanded`, section).forEach(group => {
             group.classList.remove('is-expanded');
             qs(headerSelector, group)?.setAttribute('aria-expanded', 'false');
         });

@@ -443,18 +443,24 @@ export function initCanvasBackground(): void {
     }
 
     new MutationObserver(records => {
-        // The panels' own style and class only drive the fade and scrollbar, which move nothing
-        const isPanelState = ({ attributeName, target }: MutationRecord): boolean =>
-            (attributeName === 'style' || attributeName === 'class') &&
-            (target as Element).matches('.left-panel, #projects-view');
-        if (!records.every(isPanelState)) scheduleMeasure();
+        // The panels' own style and class only drive the fade and scrollbar, and the portrait's style its tilt
+        const movesNothing = ({ attributeName, target }: MutationRecord): boolean => {
+            const el = target as Element;
+            if (attributeName !== 'style' && attributeName !== 'class') return false;
+            if (el.matches('.left-panel, #projects-view')) return true;
+            return attributeName === 'style' && el.matches('.profile-card-inner, .spotlight');
+        };
+        if (!records.every(movesNothing)) scheduleMeasure();
     }).observe(contentContainer, {
         subtree: true,
         childList: true,
         attributeFilter: ['class', 'style', 'hidden']
     });
     new MutationObserver(scheduleMeasure).observe(document.documentElement, { attributeFilter: ['lang', 'style'] });
-    contentContainer.addEventListener('transitionend', scheduleMeasure);
+    contentContainer.addEventListener('transitionend', e => {
+        // Hover fades repaint without moving anything
+        if (!/color$|^(box-shadow|opacity|filter)$/.test(e.propertyName)) scheduleMeasure();
+    });
 
     window.addEventListener('site:themechange', () => {
         draw();
@@ -504,23 +510,24 @@ export function initCanvasBackground(): void {
         { passive: true }
     );
 
-    on(
-        window,
-        'touchend',
-        () => {
-            setTimeout(() => {
-                mouseX = -1000;
-                mouseY = -1000;
-                requestDraw();
-            }, 200);
-        },
-        { passive: true }
-    );
+    const endTouch = (): void => {
+        setTimeout(() => {
+            mouseX = -1000;
+            mouseY = -1000;
+            requestDraw();
+        }, 200);
+    };
+    on(window, 'touchend', endTouch, { passive: true });
+    on(window, 'touchcancel', endTouch, { passive: true });
 
     function renderLayer(target: CanvasRenderingContext2D, color: string): void {
-        // Assigning a size also clears the layer
-        layer.width = width;
-        layer.height = height;
+        if (layer.width !== width || layer.height !== height) {
+            // Assigning a size also clears the layer, but allocates it anew
+            layer.width = width;
+            layer.height = height;
+        } else {
+            target.clearRect(0, 0, width, height);
+        }
         target.fillStyle = color;
         target.beginPath();
         for (const dot of cachedGridDots) {

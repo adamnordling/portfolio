@@ -129,15 +129,4 @@
         right: -12px;
         height: 18px;
     }
-
-    /* Keep open during mouse transit */
-    @media (hover: hover) and (pointer: fine) {
-        .filter-dropdown:hover .filter-menu,
-        .filter-menu:hover {
-            opacity: 1;
-            visibility: visible;
-            pointer-events: auto;
-            transform: translateY(0);
-        }
-    }
 }

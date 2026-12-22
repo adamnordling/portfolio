@@ -20,7 +20,7 @@
             rel="preload"
             as="image"
             type="image/webp"
-            imagesrcset="./assets/profile-200.webp 200w, ./assets/profile-300.webp 300w, ./assets/profile-400.webp 400w, ./assets/profile-600.webp 600w"
+            imagesrcset="./src/assets/profile/profile-200.webp 200w, ./src/assets/profile/profile-300.webp 300w, ./src/assets/profile/profile-400.webp 400w, ./src/assets/profile/profile-600.webp 600w"
             imagesizes="(max-width: 956px) 175px, 220px"
             fetchpriority="high"
         />
@@ -258,12 +258,12 @@
                             <div class="profile-card-inner" id="profile-card">
                                 <picture>
                                     <img
-                                        src="./assets/profile-300.webp"
+                                        src="./src/assets/profile/profile-300.webp"
                                         srcset="
-                                            ./assets/profile-200.webp 200w,
-                                            ./assets/profile-300.webp 300w,
-                                            ./assets/profile-400.webp 400w,
-                                            ./assets/profile-600.webp 600w
+                                            ./src/assets/profile/profile-200.webp 200w,
+                                            ./src/assets/profile/profile-300.webp 300w,
+                                            ./src/assets/profile/profile-400.webp 400w,
+                                            ./src/assets/profile/profile-600.webp 600w
                                         "
                                         sizes="(max-width: 956px) 175px, 220px"
                                         alt="Adam Nordling Profile Portrait"
@@ -484,6 +484,11 @@
                                         <span lang="en">View</span>
                                         <span lang="sv">Visa</span>
                                     </button>
+                                    <span class="cv-divider" aria-hidden="true">/</span>
+                                    <a href="./assets/resume.pdf" download="Adam_Nordling_CV.pdf" class="cv-btn">
+                                        <span lang="en">Download</span>
+                                        <span lang="sv">Ladda ner</span>
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -910,6 +915,27 @@
                         <span lang="sv">Adam Nordling — CV</span>
                     </div>
                     <div class="cv-modal-actions">
+                        <a
+                            href="./assets/resume.pdf"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn-secondary cv-modal-download-btn"
+                        >
+                            <span lang="en">Open tab ↗</span>
+                            <span lang="sv">Öppna flik ↗</span>
+                            <span class="sr-only"
+                                ><span lang="en"> (opens in new tab)</span
+                                ><span lang="sv"> (öppnas i ny flik)</span></span
+                            >
+                        </a>
+                        <a
+                            href="./assets/resume.pdf"
+                            download="Adam_Nordling_CV.pdf"
+                            class="btn-primary cv-modal-download-btn"
+                        >
+                            <span lang="en">Download</span>
+                            <span lang="sv">Ladda ner</span>
+                        </a>
                         <button
                             title="Close (Esc)"
                             data-sv-title="Stäng (Esc)"
@@ -924,10 +950,60 @@
                     </div>
                 </div>
                 <div class="cv-modal-body">
-                    <p class="cv-notice">
-                        <span lang="en">My CV is being updated and will be back shortly.</span>
-                        <span lang="sv">Mitt CV uppdateras och kommer snart tillbaka.</span>
-                    </p>
+                    <!-- The file is fetched when the CV is first opened. FitH fits the page to the window's width -->
+                    <iframe
+                        data-src="./assets/resume.pdf#toolbar=0&amp;navpanes=0&amp;view=FitH"
+                        title="Adam Nordling's CV"
+                        data-sv-title="Adam Nordlings CV"
+                    ></iframe>
+
+                    <!-- Phones and tablets cannot show a PDF inside a page -->
+                    <div class="cv-mobile-fallback">
+                        <div class="cv-fallback-icon" aria-hidden="true">
+                            <svg
+                                width="36"
+                                height="36"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                            </svg>
+                        </div>
+                        <p>
+                            <span lang="en">Open my CV in a new tab, or download it as a PDF.</span>
+                            <span lang="sv">Öppna mitt CV i en ny flik, eller ladda ner det som PDF.</span>
+                        </p>
+                        <div class="cv-fallback-buttons">
+                            <a
+                                href="./assets/resume.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn-primary cv-fallback-btn"
+                            >
+                                <span lang="en">Open CV ↗</span>
+                                <span lang="sv">Öppna CV ↗</span>
+                                <span class="sr-only"
+                                    ><span lang="en"> (opens in new tab)</span
+                                    ><span lang="sv"> (öppnas i ny flik)</span></span
+                                >
+                            </a>
+                            <a
+                                href="./assets/resume.pdf"
+                                download="Adam_Nordling_CV.pdf"
+                                class="btn-secondary cv-fallback-btn"
+                            >
+                                <span lang="en">Download PDF</span>
+                                <span lang="sv">Ladda ner PDF</span>
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

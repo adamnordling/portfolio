@@ -87,18 +87,6 @@
         pointer-events: auto;
     }
 
-    /* While there is no CV file the window only needs room for a sentence */
-    .cv-modal-window:has(.cv-notice) {
-        height: auto;
-        max-width: 420px;
-    }
-
-    .cv-notice {
-        padding: 32px 24px;
-        text-align: center;
-        color: var(--text-secondary);
-    }
-
     .cv-modal-window {
         overscroll-behavior: contain;
         background: var(--card-bg);
@@ -106,7 +94,9 @@
         border-radius: 12px;
         width: 100%;
         max-width: 900px;
-        height: 85vh;
+        height: 90dvh;
+        max-height: 100%;
+        overflow: hidden;
         display: flex;
         flex-direction: column;
         box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
@@ -122,7 +112,8 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 14px 20px;
+        gap: 12px;
+        padding: 10px 12px 10px 20px;
         border-bottom: 1px solid var(--border-color);
     }
 
@@ -166,13 +157,14 @@
 
     .cv-modal-body {
         flex: 1;
+        min-height: 0;
         width: 100%;
-        background: #111;
-        border-radius: 0 0 12px 12px;
-        overflow: hidden;
+        background: var(--bg-color);
+        overflow-y: auto;
     }
 
     .cv-modal-body iframe {
+        display: block;
         width: 100%;
         height: 100%;
         border: none;
@@ -184,11 +176,10 @@
     .cv-mobile-fallback {
         display: none; /* Hidden by default on desktop */
         width: 100%;
-        height: 100%;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding: 32px 24px;
+        padding: 28px 24px;
         text-align: center;
         background: var(--card-bg);
     }
@@ -202,13 +193,6 @@
         display: flex;
         align-items: center;
         justify-content: center;
-    }
-
-    .cv-mobile-fallback h3 {
-        font-size: 1.15rem;
-        font-weight: 600;
-        color: var(--text-primary);
-        margin-bottom: 8px;
     }
 
     .cv-mobile-fallback p {
@@ -232,8 +216,8 @@
         font-size: 0.9rem;
     }
 
-    /* ON PHONES / TABLETS (<= 768px): hide the blocked iframe entirely */
-    @media (max-width: 768px) {
+    /* Phones and tablets, also in landscape: links instead of the iframe */
+    @media (max-width: 768px), (hover: none) and (pointer: coarse) {
         .cv-modal-body iframe {
             display: none;
         }
@@ -244,7 +228,8 @@
 
         .cv-modal-window {
             height: auto;
-            max-height: 85vh;
+            max-width: 420px;
+            max-height: 90dvh;
         }
 
         .cv-modal-actions a {

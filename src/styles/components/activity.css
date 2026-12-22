@@ -7,22 +7,27 @@
         contain-intrinsic-size: 0 auto 400px;
     }
 
+    /* One card, like the projects: the figures are its header and the commits its body */
+    .activity-feed {
+        margin-top: 4px;
+        overflow: hidden;
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+    }
+
     .activity-stats-bar {
         display: flex;
         align-items: center;
-        gap: 8px;
-        margin-top: 6px;
-        margin-bottom: 12px;
+        background: color-mix(in srgb, var(--text-primary) 3%, transparent);
+        border-bottom: 1px solid var(--border-color);
     }
 
     .stat-pill {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        padding: 5px 10px;
-        border-radius: 6px;
-        background: var(--card-bg);
-        border: 1px solid var(--border-color);
+        padding: 9px 8px;
         font-family: var(--font-mono), monospace;
         font-size: 0.75rem;
         color: var(--text-secondary);
@@ -34,13 +39,9 @@
 
     /* Smallest phones: drop the icons so all three figures fit */
     @media (max-width: 374px) {
-        .activity-stats-bar {
-            gap: 4px;
-        }
-
         .stat-pill {
             gap: 4px;
-            padding: 5px 4px;
+            padding: 9px 4px;
         }
 
         .stat-icon {
@@ -64,11 +65,6 @@
         letter-spacing: 0.05em;
     }
 
-    .stat-pill.highlight-today {
-        border-color: rgba(16, 185, 129, 0.35);
-        background: rgba(16, 185, 129, 0.04);
-    }
-
     .stat-pill.highlight-today .stat-num {
         color: #10b981;
     }
@@ -86,59 +82,98 @@
         flex-shrink: 0;
     }
 
-    .activity-feed {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        margin-top: 4px;
-        padding-right: 4px;
-    }
-
-    /* Side line and tint as in education.css */
+    /* Drawn like a git graph: a ring per commit, joined by a line */
     .activity-item {
+        position: relative;
         display: flex;
         align-items: flex-start;
         gap: 12px;
-        padding: 8px 0 8px 16px;
-        border-left: 2px solid var(--border-color);
-        border-radius: 0 6px 6px 0;
+        padding: 9px 14px;
         font-size: 0.84rem;
         text-decoration: none;
         color: inherit;
         cursor: pointer;
-        box-sizing: border-box;
-        width: 100%;
-        transition:
-            border-color 0.25s ease,
-            background 0.25s ease;
+        transition: background 0.25s ease;
     }
 
     .activity-item:hover,
     .activity-item:focus-visible {
-        border-left-color: var(--accent);
-        background: color-mix(in srgb, var(--text-primary) 1.5%, transparent);
+        background: color-mix(in srgb, var(--accent) 7%, transparent);
+    }
+
+    /* Inside the row, as the card cuts off what sticks out */
+    .activity-item:focus-visible {
+        outline-offset: -2px;
     }
 
     .activity-item:hover .activity-title {
         color: var(--accent);
     }
 
-    .activity-icon {
+    /* Runs through the middle of the rings, 19px in and 19px down */
+    .activity-item::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 19px;
+        width: 1px;
+        background: var(--border-color);
+    }
+
+    .activity-item:first-of-type::before {
+        top: 19px;
+    }
+
+    .activity-item:last-of-type::before {
+        bottom: calc(100% - 19px);
+    }
+
+    .activity-node {
+        position: relative;
         flex-shrink: 0;
-        color: var(--text-muted);
-        margin-top: 2px;
+        width: 11px;
+        height: 11px;
+        margin-top: 5px;
+        border: 2px solid var(--text-muted);
+        border-radius: 50%;
+        background: var(--card-bg);
+        transition:
+            border-color 0.25s ease,
+            background 0.25s ease;
+    }
+
+    /* The latest commit */
+    .activity-item:first-of-type .activity-node {
+        border-color: var(--accent);
+    }
+
+    .activity-item:hover .activity-node,
+    .activity-item:focus-visible .activity-node {
+        border-color: var(--accent);
+        background: var(--accent);
     }
 
     .activity-body {
         display: flex;
+        flex: 1;
         flex-direction: column;
         gap: 2px;
         min-width: 0;
     }
 
+    /* Repository and commit to the left, age to the right */
+    .activity-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+    }
+
     .activity-title {
         color: var(--text-primary);
         font-weight: 500;
+        transition: color 0.25s ease;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -156,6 +191,7 @@
     }
 
     .activity-time {
+        flex-shrink: 0;
         font-size: 0.75rem;
         color: var(--text-muted);
         font-family: var(--font-mono), monospace;
@@ -168,7 +204,7 @@
         font-size: 0.82rem;
         color: var(--text-muted);
         font-family: var(--font-mono), monospace;
-        padding: 10px 0;
+        padding: 12px 14px;
     }
 
     .activity-pulse {

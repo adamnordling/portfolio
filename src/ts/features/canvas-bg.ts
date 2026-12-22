@@ -114,9 +114,6 @@ export function initCanvasBackground(): void {
         '.page-meta',
         '.page-card p',
         '.error-code',
-        '.activity-title',
-        '.activity-desc',
-        '.activity-time',
         '.footer-links a',
         '.meta-row-bottom > span'
     ];
@@ -133,8 +130,6 @@ export function initCanvasBackground(): void {
         '.sub-skill-item > .item-trigger',
         '.btn-primary',
         '.btn-secondary',
-        '.stat-pill',
-        '.activity-icon',
         '.header-cli-repo-link',
         '.desktop-metacard .return-to-top'
     ];

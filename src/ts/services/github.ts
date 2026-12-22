@@ -225,14 +225,6 @@ function renderActivity({ commits, dates, totalCommits, totalRepos }: Activity):
         </div>
     `;
 
-    const commitIconSvg = `
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4"></circle>
-            <line x1="1.05" y1="12" x2="7" y2="12"></line>
-            <line x1="17" y1="12" x2="22.95" y2="12"></line>
-        </svg>
-    `;
-
     const commitsHtml = commits
         .map(item => {
             const rawMsg = item.commit.message || 'Code commit';
@@ -245,14 +237,16 @@ function renderActivity({ commits, dates, totalCommits, totalRepos }: Activity):
 
             return `
                 <a href="${commitUrl}" target="_blank" rel="noopener noreferrer" class="activity-item" title="See what changed in this commit (opens in new tab)" data-sv-title="Se vad som ändrades i committen (öppnas i ny flik)">
-                    <div class="activity-icon" aria-hidden="true">${commitIconSvg}</div>
+                    <div class="activity-node" aria-hidden="true"></div>
                     <div class="activity-body">
                         <div class="activity-title">${commitMessage} <span style="font-size: 0.75rem; color: var(--accent);">↗</span></div>
-                        <div class="activity-desc">
-                            <span>${repoName}</span>
-                            ${shortSha.length > 0 ? `<span>· <code>${shortSha}</code></span>` : ''}
+                        <div class="activity-meta">
+                            <div class="activity-desc">
+                                <span>${repoName}</span>
+                                ${shortSha.length > 0 ? `<span>· <code>${shortSha}</code></span>` : ''}
+                            </div>
+                            <div class="activity-time">${timeAgo(commitDate)}</div>
                         </div>
-                        <div class="activity-time">${timeAgo(commitDate)}</div>
                     </div>
                 </a>
             `;

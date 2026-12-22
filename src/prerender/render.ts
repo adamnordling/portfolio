@@ -107,18 +107,24 @@ const READ_MORE = `<span class="when-closed">${text({ en: 'Read more', sv: 'Läs
     <svg class="bio-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
 
 function renderProject(project: Project, index: number): string {
-    const { category, name, title, badge, isInDevelopment, url, linkLabel, alt, description, links } = project;
+    const { category, name, title, badge, isInDevelopment, url, alt, description, links } = project;
     const href = (value: string): string => `href="${escapeHTML(value)}" target="_blank" rel="noopener noreferrer"`;
     const translated = (attribute: string, value: { en: string; sv: string }): string =>
         `${attribute}="${escapeHTML(value.en)}" data-sv-${attribute}="${escapeHTML(value.sv)}"`;
     const cardName = { en: `Project: ${name.en}`, sv: `Projekt: ${name.sv}` };
     const imageHint = url.startsWith('https://github.com/')
-        ? { en: 'View on GitHub ↗', sv: 'Visa på GitHub ↗' }
-        : { en: 'Open app ↗', sv: 'Öppna appen ↗' };
+        ? { en: 'View on GitHub', sv: 'Visa på GitHub' }
+        : { en: 'Open app', sv: 'Öppna appen' };
+    // Starts with the visible hint, so voice control finds the link by it
+    const imageLabel = {
+        en: `${imageHint.en}: ${name.en} (opens in new tab)`,
+        sv: `${imageHint.sv}: ${name.sv} (öppnas i ny flik)`
+    };
+    // "Live App" and "GitHub" repeat between cards, so screen readers also get the project's name
     const buttons = links
         .map(
             (link, index) =>
-                `<a ${href(link.href)} class="${index === 0 ? 'btn-primary' : 'btn-secondary'}">${text(link.label)}${NEW_TAB}</a>`
+                `<a ${href(link.href)} class="${index === 0 ? 'btn-primary' : 'btn-secondary'}">${text(link.label)}<span class="sr-only">: ${text(name)}</span>${NEW_TAB}</a>`
         )
         .join('\n');
 
@@ -128,9 +134,9 @@ function renderProject(project: Project, index: number): string {
                 <span class="status-dot"></span>
                 <span>${text(badge)}</span>
             </div>
-            <a ${href(url)} class="app-img-link" tabindex="-1" ${translated('aria-label', linkLabel)}>
+            <a ${href(url)} class="app-img-link" tabindex="-1" ${translated('aria-label', imageLabel)}>
                 ${renderImages(project, translated('alt', alt))}
-                <span class="app-img-hint" aria-hidden="true">${text(imageHint)}</span>
+                <span class="app-img-hint" aria-hidden="true">${text(imageHint)} ↗</span>
             </a>
         </div>
         <div class="app-content">
@@ -161,6 +167,7 @@ const SECTIONS: Record<string, () => string> = {
     'lang-script': () => LANG_SCRIPT,
     'theme-script': () => THEME_SCRIPT,
     header: () => HEADER,
+    'new-tab': () => NEW_TAB,
     education: () => DEGREES.map(renderDegree).join('\n'),
     skills: () =>
         SKILL_COLUMNS.map(column => `<div class="skills-column">${column.map(renderSkillGroup).join('\n')}</div>`).join(

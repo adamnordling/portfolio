@@ -18,7 +18,7 @@ No framework, no analytics, no tracking.
 ### [Open adamnordling.se →](https://adamnordling.se/)
 
 <a href="https://adamnordling.se/">
-  <img src="public/assets/og-image.png" alt="Adam Nordling: portfolio" width="720">
+  <img src="public/assets/og-image.png" alt="Portfolio | Adam Nordling" width="720">
 </a>
 
 </div>

@@ -20,11 +20,18 @@ export function initClipboard(): void {
         void navigator.clipboard
             .writeText(email)
             .then(() => {
-                emailToast?.classList.add('is-visible');
+                if (!emailToast) return;
+                // Written here and not in index.html, where search engines took it for page text
+                emailToast.innerHTML = `
+                    <span class="toast-checkmark" aria-hidden="true">✓</span>
+                    <span lang="en">Copied to clipboard</span>
+                    <span lang="sv">Kopierat till urklipp</span>
+                `;
+                emailToast.classList.add('is-visible');
 
                 if (toastTimeout) clearTimeout(toastTimeout);
                 toastTimeout = setTimeout(() => {
-                    emailToast?.classList.remove('is-visible');
+                    emailToast.classList.remove('is-visible');
                 }, 2200);
             })
             .catch((err: unknown) => {

@@ -157,6 +157,8 @@
     }
 
     .scroll-box {
+        /* Keeps the links' hidden "opens in new tab" texts scrolling with it, not sticking out of the frame */
+        position: relative;
         flex: 1;
         min-height: 0;
         overflow-y: auto;

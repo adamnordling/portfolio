@@ -8,7 +8,7 @@ interface Translated {
 export interface Project {
     /** Matches a `data-filter` button above the cards. */
     category: 'web' | 'ai';
-    /** Used in the card's accessible name. */
+    /** Used in the accessible names of the card and its links. */
     name: Translated;
     title: Label;
     badge: Translated;
@@ -16,7 +16,6 @@ export interface Project {
     isInDevelopment?: boolean;
     /** Where the image leads. */
     url: string;
-    linkLabel: Translated;
     /**
      * A path without `-<width>.webp`, exported at 400, 800 and 1200px wide. Kept in src/assets
      * so the build names each file by its content: a replaced screenshot shows at once, no version to bump.
@@ -43,10 +42,6 @@ export const PROJECTS: Project[] = [
         title: 'Everything',
         badge: { en: 'Live Web App', sv: 'Live applikation' },
         url: 'https://everything.adamnordling.se/',
-        linkLabel: {
-            en: 'Open the Everything app (opens in new tab)',
-            sv: 'Öppna Everything (öppnas i ny flik)'
-        },
         image: '/src/assets/projects/everything',
         themeSuffixes: ['white', 'black'],
         alt: { en: 'The Everything dashboard', sv: 'Startsidan i Everything' },
@@ -71,10 +66,6 @@ export const PROJECTS: Project[] = [
         title: { en: 'Trajectory ML Augmentation', sv: 'Trajektorieaugmentering (ML)' },
         badge: { en: 'M.Sc. Research · Open Science', sv: 'M.Sc. Forskning · Open Science' },
         url: 'https://github.com/adamnordling/master-thesis-trajectory-data-augmentation',
-        linkLabel: {
-            en: 'Trajectory ML Augmentation GitHub Repository (opens in new tab)',
-            sv: 'Trajektorieaugmentering på GitHub (öppnas i ny flik)'
-        },
         image: '/src/assets/projects/thesis-portfolio-cover',
         themeSuffixes: ['light', 'dark'],
         alt: {
@@ -103,10 +94,6 @@ export const PROJECTS: Project[] = [
         badge: { en: 'Under development', sv: 'Under utveckling' },
         isInDevelopment: true,
         url: 'https://opennutrition.adamnordling.se/',
-        linkLabel: {
-            en: 'Open Nutrition live web application (opens in new tab)',
-            sv: 'Öppna webbappen Open Nutrition (öppnas i ny flik)'
-        },
         image: '/src/assets/projects/opennutrition',
         alt: {
             en: 'Open Nutrition food tracker with a nutrient breakdown',

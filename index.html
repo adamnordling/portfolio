@@ -291,6 +291,7 @@
                                 <div
                                     class="profile-img-menu"
                                     id="profile-img-menu"
+                                    data-nosnippet
                                     role="group"
                                     aria-label="Portrait actions"
                                     data-sv-aria-label="Åtgärder för porträttet"
@@ -455,11 +456,8 @@
                                             <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
                                         </svg>
                                     </button>
-                                    <div class="email-toast" id="email-toast" role="status" aria-live="polite">
-                                        <span class="toast-checkmark">✓</span>
-                                        <span lang="en">Copied to clipboard</span>
-                                        <span lang="sv">Kopierat till urklipp</span>
-                                    </div>
+                                    <!-- Filled by clipboard.ts: Google quoted the text when it was here -->
+                                    <div class="email-toast" id="email-toast" role="status" aria-live="polite"></div>
                                 </div>
                             </div>
                             <h1 class="name-title">Adam Nordling</h1>
@@ -486,6 +484,8 @@
                                     </button>
                                     <span class="cv-divider" aria-hidden="true">/</span>
                                     <a
+                                        aria-label="Download my CV"
+                                        data-sv-aria-label="Ladda ner mitt CV"
                                         href="./assets/resume-en.pdf"
                                         data-sv-href="./assets/resume-sv.pdf"
                                         download="Adam_Nordling_CV.pdf"
@@ -595,7 +595,7 @@
                             <span lang="en">Recent Activity</span>
                             <span lang="sv">Senaste aktivitet</span>
                         </h2>
-                        <div class="activity-feed" id="activity-feed">
+                        <div class="activity-feed" id="activity-feed" data-nosnippet>
                             <div class="activity-skeleton">
                                 <span class="activity-pulse"></span>
                                 <span lang="en">Connecting to GitHub...</span>
@@ -666,20 +666,19 @@
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 class="header-cli-repo-link"
-                                aria-label="View Portfolio source code and README on GitHub (opens in new tab)"
-                                data-sv-aria-label="Visa källkod och README på GitHub (öppnas i ny flik)"
                             >
                                 <span>adamnordling</span>
                                 <span class="cli-sep">/</span>
                                 <span>portfolio</span>
                                 <span class="cli-sep">/</span>
                                 <span class="cli-file">README.md</span>
-                                <span class="cli-arrow">↗</span>
+                                <span class="cli-arrow" aria-hidden="true">↗</span>
+                                <!-- build:new-tab -->
                             </a>
                         </div>
 
                         <!-- SEARCH INPUT & FILTER DROPDOWN IN .right-header -->
-                        <div class="header-actions" role="search">
+                        <div class="header-actions" role="search" data-nosnippet>
                             <div class="search-input-wrapper">
                                 <svg
                                     class="search-icon"
@@ -714,15 +713,12 @@
                                     class="filter-trigger"
                                     id="active-filter-label"
                                     aria-expanded="false"
-                                    aria-label="Filter projects by category"
-                                    data-sv-aria-label="Filtrera projekt efter kategori"
-                                    aria-describedby="filter-selected"
                                 >
                                     <span class="filter-prefix">
                                         <span lang="en">Category:</span>
                                         <span lang="sv">Kategori:</span>
                                     </span>
-                                    <span class="filter-selected" id="filter-selected">
+                                    <span class="filter-selected">
                                         <span lang="en">
                                             <span class="filter-label-desktop">All Projects</span>
                                             <span class="filter-label-mobile">All</span>
@@ -732,6 +728,11 @@
                                             <span class="filter-label-mobile">Alla</span>
                                         </span>
                                     </span>
+                                    <!-- Small phones show only "All", which does not say what the button does -->
+                                    <span class="sr-only"
+                                        ><span lang="en">, filter projects</span
+                                        ><span lang="sv">, filtrera projekt</span></span
+                                    >
                                     <svg
                                         class="chevron"
                                         width="12"
@@ -797,7 +798,7 @@
 
                     <!-- PROJECTS VIEW -->
                     <div id="projects-view">
-                        <div role="status">
+                        <div role="status" data-nosnippet>
                             <p class="no-projects" hidden>
                                 <span lang="en">No projects found</span>
                                 <span lang="sv">Inga projekt hittades</span>
@@ -841,6 +842,7 @@
         <div
             class="cv-modal-overlay"
             id="cv-modal"
+            data-nosnippet
             aria-hidden="true"
             role="dialog"
             aria-modal="true"
@@ -868,6 +870,8 @@
                             >
                         </a>
                         <a
+                            aria-label="Download my CV"
+                            data-sv-aria-label="Ladda ner mitt CV"
                             href="./assets/resume-en.pdf"
                             data-sv-href="./assets/resume-sv.pdf"
                             download="Adam_Nordling_CV.pdf"

@@ -13,6 +13,11 @@
         align-items: stretch;
     }
 
+    /* Only focused by the skip and "Top" links, to move the starting point for Tab. It is not a control */
+    .main-container:focus-visible {
+        outline: none;
+    }
+
     .left-panel {
         flex: 0 0 var(--panel-share, 42%);
         max-height: 100%;

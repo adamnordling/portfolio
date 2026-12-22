@@ -34,6 +34,10 @@ export function initAccordion({ section, groupSelector, headerSelector, itemSele
         if (e.target !== section) collapse();
     });
 
+    // The items sit in closed groups, so the texts have time to arrive between entering the section and opening one
+    on(section, 'pointerenter', popup.prefetch, { once: true });
+    on(section, 'focusin', popup.prefetch, { once: true });
+
     on(section, 'click', (e: MouseEvent) => {
         const target = e.target as HTMLElement;
 

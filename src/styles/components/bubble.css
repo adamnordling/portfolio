@@ -6,16 +6,8 @@
         left: 45px;
         width: 320px;
         z-index: 99999;
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-        transform: translateY(6px) scale(0.97);
         /* Scrolling a bubble to its end must not scroll the page behind it */
         overscroll-behavior: contain;
-        transition:
-            opacity 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-            transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-            visibility 0.18s;
     }
 
     /* Triangle pointer, pointing down */
@@ -27,13 +19,6 @@
         border-width: 8px;
         border-style: solid;
         border-color: var(--accent) transparent transparent transparent;
-    }
-
-    .has-bubble-open .white-talk-bubble {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-        transform: translateY(0) scale(1);
     }
 
     @media (max-width: 900px) {

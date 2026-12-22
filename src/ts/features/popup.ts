@@ -1,5 +1,5 @@
 import { currentLanguage, type Language } from '../core/i18n';
-import { isScrolledOut, qs, scrollIntoView, whenIdle } from '../utils/dom';
+import { isScrolledOut, qs, scrollIntoView } from '../utils/dom';
 
 interface PopupOptions<T> {
     /** Fetches the texts, which are kept out of the first download. */
@@ -10,6 +10,8 @@ interface PopupOptions<T> {
 }
 
 export interface Popup {
+    /** Fetches the texts ahead of time, so the first click opens at once. */
+    prefetch: () => void;
     /** A click: opens and keeps it open, or closes the one already kept. */
     toggle: (item: HTMLElement) => void;
     /** Hover: shows it until the pointer leaves, unless another is kept open. */
@@ -91,12 +93,10 @@ export function createPopup<T>({ load, keyAttribute, render }: PopupOptions<T>):
         if (activeItem) show(activeItem);
     });
 
-    // Fetched ahead of time, so the first click opens at once
-    whenIdle(() => {
-        void fetchData();
-    });
-
     return {
+        prefetch: (): void => {
+            void fetchData();
+        },
         close,
         closeIfHidden: (): void => {
             if (!activeItem) return;

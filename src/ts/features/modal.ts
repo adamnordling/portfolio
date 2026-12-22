@@ -25,7 +25,6 @@ function openModal(): void {
 
     cvModal.classList.add('is-open');
     cvModal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
 
     // Only where it is displayed: a phone would download the file instead
     const cvIframe = cvModal.querySelector('iframe');
@@ -49,7 +48,6 @@ export function closeModal(): void {
 
     cvModal.classList.remove('is-open');
     cvModal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
 
     // Smoothly restore focus to the button that triggered the modal
     if (previousActiveElement && typeof previousActiveElement.focus === 'function') {

@@ -79,7 +79,8 @@ function writeCache(activity: Activity): void {
 }
 
 async function request(path: string): Promise<Response> {
-    return fetch(`${API}${path}`, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' });
+    // `no-cache` still asks GitHub every time, but an unchanged answer comes back empty
+    return fetch(`${API}${path}`, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-cache' });
 }
 
 /** Resolves to `undefined` on any failure, for figures that can fall back to their last value. */

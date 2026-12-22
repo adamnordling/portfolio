@@ -72,7 +72,8 @@ function initZoneScrolling(): void {
     window.addEventListener(
         'wheel',
         (e: WheelEvent) => {
-            if (!isTwoPanel()) return;
+            // Ctrl+wheel and trackpad pinches zoom the page
+            if (!isTwoPanel() || e.ctrlKey) return;
 
             // 1. Never scroll background if CV Modal is open
             if (isModalOpen()) return;

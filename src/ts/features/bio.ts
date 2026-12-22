@@ -18,8 +18,9 @@ export function initBio(): void {
     if (!bioCard) return;
 
     // Clicks on the hint button bubble up here, so keyboard and pointer share one path
-    on(bioCard, 'click', () => {
-        if (window.getSelection()?.toString()) return;
+    on(bioCard, 'click', (e: MouseEvent) => {
+        // Selecting text must not fold it, but the button always works
+        if (!(e.target as Element).closest('.bio-hint') && window.getSelection()?.toString()) return;
         const expanded = !bioCard.classList.contains('is-expanded');
         setExpanded(bioCard, expanded);
         if (expanded) {

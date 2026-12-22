@@ -28,7 +28,8 @@ export function initKeyboard(): void {
             e.preventDefault();
             const filterBtns = qsa('.filter-btn');
             filterBtns.at((filterBtns.indexOf(activeEl) + step) % filterBtns.length)?.focus();
-        } else if (isTwoPanel() && (!activeEl || activeEl === document.body)) {
+        } else if (isTwoPanel() && !e.shiftKey && (!activeEl || activeEl.matches('body, #main-content'))) {
+            // Clicking plain text focuses the main content. Shift is left alone, as it extends a text selection
             e.preventDefault();
             scrollPanel(step);
         }

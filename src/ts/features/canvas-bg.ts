@@ -22,12 +22,12 @@ interface ActiveExclusion {
     radius: number;
 }
 
-interface PrecomputedDot {
-    x: number;
-    y: number;
-    flankFade: number;
-    /** 1 in the open, lower close to text, which also keeps the glow small there. */
-    textFade: number;
+/** A block of grid cells, each with a dot in its middle. The right and bottom ends are not included. */
+interface Cells {
+    left: number;
+    top: number;
+    right: number;
+    bottom: number;
 }
 
 export function initCanvasBackground(): void {
@@ -54,16 +54,25 @@ export function initCanvasBackground(): void {
 
     let cachedExclusionRects: CachedRect[] = [];
     let activeViewportExclusions: ActiveExclusion[] = [];
-    let cachedGridDots: PrecomputedDot[] = [];
     const textRange = document.createRange();
 
-    // The resting dots as one picture, so pointer movement only repaints the dots that glow
-    const layer = document.createElement('canvas');
-    const layerCtx = layer.getContext('2d');
-    let layerColor = '';
-    let isLayerStale = true;
+    let columns = 0;
+    let rows = 0;
+    /** How visible each column is, by where it stands beside the panels and the middle line. */
+    let columnFades = new Float32Array(0);
+    /** Per dot, column by column: 1 in the open, lower close to text (the glow stays small there), 0 when hidden. */
+    let textFades = new Float32Array(0);
 
-    // One resting dot, copied into the layer: far cheaper than a path of thousands on every scrolled frame
+    // Every resting dot as one picture: scrolling copies it and wipes the dots under text
+    const grid = document.createElement('canvas');
+    const gridCtx = grid.getContext('2d');
+    /** The colour the picture was drawn in. Empty when it must be drawn again. */
+    let gridColor = '';
+    /** Set when more than the glow has changed, so the whole canvas needs a new copy. */
+    let isCanvasStale = true;
+    let glowCells: Cells = { left: 0, top: 0, right: 0, bottom: 0 };
+
+    // One resting dot, copied into the picture: far cheaper than a path of thousands
     const stamp = document.createElement('canvas');
     stamp.width = stamp.height = 4;
     const stampCtx = stamp.getContext('2d');
@@ -255,84 +264,76 @@ export function initCanvasBackground(): void {
             }
         }
 
-        rebuildDotGridCache();
+        fadeDotsNearText();
     }
 
-    function rebuildDotGridCache(): void {
-        cachedGridDots = [];
-        isLayerStale = true;
-        const isMobile = !isTwoPanel(width);
-        const maxZone = TEXT_CLEARANCE + FADE_ZONE;
-        const maxZoneSq = maxZone * maxZone;
-        const clearSq = TEXT_CLEARANCE * TEXT_CLEARANCE;
+    /** The middle of a cell, across or down. */
+    function dotPosition(cell: number): number {
+        return (cell + 0.5) * DOT_SPACING;
+    }
 
-        for (let x = DOT_SPACING / 2; x < width; x += DOT_SPACING) {
-            const isLeftFlank = x < wrapperLeft;
-            const isRightFlank = x > wrapperRight;
+    /** The cells an area touches, cut off at the edges of the grid. */
+    function cellsWithin(left: number, top: number, right: number, bottom: number): Cells {
+        const cellAt = (position: number, count: number): number =>
+            Math.min(count, Math.max(0, Math.floor(position / DOT_SPACING)));
+        return {
+            left: cellAt(left, columns),
+            top: cellAt(top, rows),
+            right: cellAt(right + DOT_SPACING, columns),
+            bottom: cellAt(bottom + DOT_SPACING, rows)
+        };
+    }
+
+    /** Everything that depends on the window alone, so scrolling can leave it be. */
+    function layOutGrid(): void {
+        columns = Math.max(0, Math.ceil(width / DOT_SPACING - 0.5));
+        rows = Math.max(0, Math.ceil(height / DOT_SPACING - 0.5));
+        const isMobile = !isTwoPanel(width);
+
+        columnFades = new Float32Array(columns).map((_, column) => {
+            // Dots directly above/below wrapper and panels remain visible
+            if (isMobile) return 0.65;
+            const x = dotPosition(column);
             const lineFade =
                 dividerX === null ? 1 : Math.min(1, Math.max(0, (Math.abs(x - dividerX) - LINE_CLEARANCE) / LINE_FADE));
-            // Only what this column can reach, so each dot checks a few boxes rather than all of them
-            const columnExclusions = activeViewportExclusions.filter(
-                r => x >= r.left - maxZone && x <= r.right + maxZone
-            );
+            if (x < wrapperLeft) return Math.min(1, (wrapperLeft - x) / FADE_MARGIN) * lineFade;
+            if (x > wrapperRight) return Math.min(1, (x - wrapperRight) / FADE_MARGIN) * lineFade;
+            return 0.65 * lineFade;
+        });
+        textFades = new Float32Array(columns * rows).fill(1);
+        gridColor = '';
+    }
 
-            for (let y = DOT_SPACING / 2; y < height; y += DOT_SPACING) {
-                let dotFade: number;
+    /** Looks only at the dots around each box, so the cost follows the text on screen, not the window size. */
+    function fadeDotsNearText(): void {
+        textFades.fill(1);
+        isCanvasStale = true;
+        const reach = TEXT_CLEARANCE + FADE_ZONE;
 
-                if (!isMobile) {
-                    if (isLeftFlank) {
-                        dotFade = Math.min(1, Math.max(0, (wrapperLeft - x) / FADE_MARGIN));
-                    } else if (isRightFlank) {
-                        dotFade = Math.min(1, Math.max(0, (x - wrapperRight) / FADE_MARGIN));
-                    } else {
-                        // Dots directly above/below wrapper and panels remain visible
-                        dotFade = 0.65;
+        for (const r of activeViewportExclusions) {
+            const near = cellsWithin(r.left - reach, r.top - reach, r.right + reach, r.bottom + reach);
+
+            for (let column = near.left; column < near.right; column++) {
+                const x = dotPosition(column);
+                const columnFade = columnFades[column] ?? 0;
+
+                for (let row = near.top; row < near.bottom; row++) {
+                    const y = dotPosition(row);
+                    const dx = r.isCircle ? x - r.cx : Math.max(0, r.left - x, x - r.right);
+                    const dy = r.isCircle ? y - r.cy : Math.max(0, r.top - y, y - r.bottom);
+                    const distance = Math.max(0, Math.sqrt(dx * dx + dy * dy) - (r.isCircle ? r.radius : 0));
+                    if (distance >= reach) continue;
+
+                    let fade = 0;
+                    if (distance > TEXT_CLEARANCE) {
+                        fade = NEAR_TEXT_FADE + ((1 - NEAR_TEXT_FADE) * (distance - TEXT_CLEARANCE)) / FADE_ZONE;
+                        if (columnFade * fade <= 0.02) fade = 0;
                     }
-                    dotFade *= lineFade;
-                } else {
-                    dotFade = 0.65;
+
+                    // The closest box decides
+                    const index = column * rows + row;
+                    if (fade < (textFades[index] ?? 0)) textFades[index] = fade;
                 }
-
-                if (dotFade <= 0) continue;
-                let textFade = 1;
-
-                if (columnExclusions.length > 0) {
-                    let minTextDistSq = 999999;
-
-                    for (const r of columnExclusions) {
-                        // Fast early rejection: skip if dot is further than maxZone
-                        if (y < r.top - maxZone || y > r.bottom + maxZone) continue;
-
-                        let dSq: number;
-                        if (r.isCircle) {
-                            const dx = x - r.cx;
-                            const dy = y - r.cy;
-                            const distFromCenter = Math.sqrt(dx * dx + dy * dy);
-                            const distToEdge = Math.max(0, distFromCenter - r.radius);
-                            dSq = distToEdge * distToEdge;
-                        } else {
-                            const dx = Math.max(0, r.left - x, x - r.right);
-                            const dy = Math.max(0, r.top - y, y - r.bottom);
-                            dSq = dx * dx + dy * dy;
-                        }
-
-                        if (dSq < minTextDistSq) {
-                            minTextDistSq = dSq;
-                            if (minTextDistSq <= clearSq) break; // Exit immediately once inside exclusion
-                        }
-                    }
-
-                    if (minTextDistSq <= clearSq) continue;
-
-                    if (minTextDistSq < maxZoneSq) {
-                        const dist = Math.sqrt(minTextDistSq);
-                        textFade = NEAR_TEXT_FADE + ((1 - NEAR_TEXT_FADE) * (dist - TEXT_CLEARANCE)) / FADE_ZONE;
-                        dotFade *= textFade;
-                        if (dotFade <= 0.02) continue;
-                    }
-                }
-
-                cachedGridDots.push({ x, y, flankFade: dotFade, textFade });
             }
         }
     }
@@ -351,11 +352,8 @@ export function initCanvasBackground(): void {
         const divider = isTwoPanel() ? qs('.panel-divider')?.getBoundingClientRect() : undefined;
         dividerX = divider ? divider.left + divider.width / 2 : null;
 
-        if (hasMeasuredExclusions) {
-            cacheDocumentExclusions();
-        } else {
-            rebuildDotGridCache();
-        }
+        layOutGrid();
+        if (hasMeasuredExclusions) cacheDocumentExclusions();
         draw();
     }
 
@@ -379,7 +377,7 @@ export function initCanvasBackground(): void {
             height = canvas.height = window.innerHeight;
             wrapperLeft = 0;
             wrapperRight = width;
-            rebuildDotGridCache();
+            layOutGrid();
             draw();
             return;
         }
@@ -479,7 +477,10 @@ export function initCanvasBackground(): void {
     }
 
     on(document, 'visibilitychange', () => {
-        if (!document.hidden) draw();
+        if (document.hidden) return;
+        // The browser may have dropped the picture while the tab was hidden
+        gridColor = '';
+        draw();
     });
 
     on(
@@ -533,22 +534,46 @@ export function initCanvasBackground(): void {
         stampCtx.fill();
     }
 
-    function renderLayer(target: CanvasRenderingContext2D, color: string): void {
-        if (layer.width !== width || layer.height !== height) {
-            // Assigning a size also clears the layer, but allocates it anew
-            layer.width = width;
-            layer.height = height;
+    function renderGrid(target: CanvasRenderingContext2D, color: string): void {
+        if (grid.width !== width || grid.height !== height) {
+            // Assigning a size also clears the picture, but allocates it anew
+            grid.width = width;
+            grid.height = height;
         } else {
             target.clearRect(0, 0, width, height);
         }
-        if (layerColor !== color) renderStamp(color);
-        for (const dot of cachedGridDots) target.drawImage(stamp, dot.x - 2, dot.y - 2);
-        layerColor = color;
-        isLayerStale = false;
+        renderStamp(color);
+        for (let column = 0; column < columns; column++) {
+            if ((columnFades[column] ?? 0) <= 0) continue;
+            const x = dotPosition(column) - 2;
+            for (let row = 0; row < rows; row++) target.drawImage(stamp, x, dotPosition(row) - 2);
+        }
+        gridColor = color;
+        isCanvasStale = true;
+    }
+
+    /** Puts the resting dots back in these cells, without those under text. */
+    function restoreCells(target: CanvasRenderingContext2D, { left, top, right, bottom }: Cells): void {
+        if (right <= left || bottom <= top) return;
+        const x = left * DOT_SPACING;
+        const y = top * DOT_SPACING;
+        // The last cells can reach past the edge of the window
+        const w = Math.min(right * DOT_SPACING, width) - x;
+        const h = Math.min(bottom * DOT_SPACING, height) - y;
+        target.clearRect(x, y, w, h);
+        target.drawImage(grid, x, y, w, h, x, y, w, h);
+
+        for (let column = left; column < right; column++) {
+            for (let row = top; row < bottom; row++) {
+                if (textFades[column * rows + row] === 0) {
+                    target.clearRect(dotPosition(column) - 2, dotPosition(row) - 2, 4, 4);
+                }
+            }
+        }
     }
 
     function draw(): void {
-        if (!ctx || !layerCtx || width === 0 || height === 0) return;
+        if (!ctx || !gridCtx || width === 0 || height === 0) return;
 
         const isLight = document.body.classList.contains('light-theme');
         const touchRadius = isTwoPanel(width) ? 140 : 100;
@@ -556,30 +581,41 @@ export function initCanvasBackground(): void {
         const defaultAlpha = (isLight ? LIGHT_BASE_ALPHA : DARK_BASE_ALPHA) * 0.7;
         const baseColor = `rgba(${isLight ? '0, 0, 0' : '255, 255, 255'}, ${defaultAlpha.toString()})`;
 
-        if (isLayerStale || layerColor !== baseColor) renderLayer(layerCtx, baseColor);
+        if (gridColor !== baseColor) renderGrid(gridCtx, baseColor);
 
-        ctx.clearRect(0, 0, width, height);
-        ctx.drawImage(layer, 0, 0);
+        // Between scrolls only the previous glow has to go
+        restoreCells(ctx, isCanvasStale ? { left: 0, top: 0, right: columns, bottom: rows } : glowCells);
+        isCanvasStale = false;
+        glowCells = cellsWithin(mouseX - touchRadius, mouseY - touchRadius, mouseX + touchRadius, mouseY + touchRadius);
 
         const glowAlphaMax = isLight ? LIGHT_GLOW_ALPHA : DARK_GLOW_ALPHA;
 
-        for (const dot of cachedGridDots) {
-            const dx = mouseX - dot.x;
-            const dy = mouseY - dot.y;
-            const distSq = dx * dx + dy * dy;
-            if (distSq >= touchRadiusSq) continue;
+        for (let column = glowCells.left; column < glowCells.right; column++) {
+            const columnFade = columnFades[column] ?? 0;
+            if (columnFade <= 0) continue;
+            const x = dotPosition(column);
 
-            const influence = 1 - Math.sqrt(distSq) / touchRadius;
-            const radius = 1.3 + influence * 2.2 * dot.textFade;
-            const alpha = (defaultAlpha + influence * (glowAlphaMax - defaultAlpha)) * dot.flankFade;
+            for (let row = glowCells.top; row < glowCells.bottom; row++) {
+                const textFade = textFades[column * rows + row] ?? 0;
+                if (textFade === 0) continue;
+                const y = dotPosition(row);
+                const dx = mouseX - x;
+                const dy = mouseY - y;
+                const distSq = dx * dx + dy * dy;
+                if (distSq >= touchRadiusSq) continue;
 
-            // Lift the resting dot out of the picture before drawing its glow
-            ctx.clearRect(dot.x - 2, dot.y - 2, 4, 4);
-            ctx.beginPath();
-            ctx.arc(dot.x, dot.y, radius, 0, Math.PI * 2);
-            // A deeper blue on light: the bright one washes out against grey
-            ctx.fillStyle = `rgba(${isLight ? '29, 78, 216' : '59, 130, 246'}, ${alpha.toString()})`;
-            ctx.fill();
+                const influence = 1 - Math.sqrt(distSq) / touchRadius;
+                const radius = 1.3 + influence * 2.2 * textFade;
+                const alpha = (defaultAlpha + influence * (glowAlphaMax - defaultAlpha)) * columnFade * textFade;
+
+                // Lift the resting dot out of the picture before drawing its glow
+                ctx.clearRect(x - 2, y - 2, 4, 4);
+                ctx.beginPath();
+                ctx.arc(x, y, radius, 0, Math.PI * 2);
+                // A deeper blue on light: the bright one washes out against grey
+                ctx.fillStyle = `rgba(${isLight ? '29, 78, 216' : '59, 130, 246'}, ${alpha.toString()})`;
+                ctx.fill();
+            }
         }
     }
 }

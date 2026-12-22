@@ -18,15 +18,14 @@
         margin: 0;
     }
 
-    /* Same side line and tint as the bio. The line turns blue on hover, keyboard focus and while open */
+    /* Same side line and tint as the bio. The line lights up on hover, keyboard focus and while open */
     .edu-group {
         position: relative;
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        padding: 8px 0 8px 16px;
+        padding: 8px 10px 8px 16px;
         border-left: 2px solid var(--border-color);
-        border-radius: 0 6px 6px 0;
         transition:
             border-color 0.25s ease,
             background 0.25s ease;
@@ -40,7 +39,7 @@
     @media (hover: hover) and (pointer: fine) {
         .edu-group:hover {
             border-left-color: var(--accent);
-            background: color-mix(in srgb, var(--text-primary) 1.5%, transparent);
+            background: var(--hover-tint);
         }
 
         .edu-group:hover .edu-degree-title {
@@ -51,7 +50,6 @@
     .edu-group:has(> .edu-group-header:focus-visible),
     .edu-group.is-expanded {
         border-left-color: var(--accent);
-        background: color-mix(in srgb, var(--text-primary) 1.5%, transparent);
     }
 
     .edu-group.is-expanded {
@@ -180,7 +178,6 @@
         font-size: 0.77rem;
         color: var(--text-secondary);
         padding: 3px 6px;
-        border-radius: 4px;
         width: fit-content;
         cursor: pointer;
         line-height: 1.4;
@@ -206,12 +203,12 @@
     .course-item.is-selected {
         color: var(--accent);
         font-weight: 700;
-        background: rgba(59, 130, 246, 0.1);
+        background: color-mix(in srgb, var(--accent) 10%, transparent);
         z-index: 100;
     }
 
     body.light-theme .course-item.is-selected {
-        background: rgba(59, 130, 246, 0.1);
+        background: color-mix(in srgb, var(--accent) 10%, transparent);
     }
 
     .course-item:has(> .item-trigger:focus-visible) {

@@ -82,7 +82,7 @@
         }
     }
 
-    /* Panel scrollbars: a short pill, only shown while the pointer is on that panel's side of the page */
+    /* Panel scrollbars: a short bar, only shown while the pointer is on that panel's side of the page */
     @media (min-width: 1251px) {
         /* Scrolling up and down would otherwise let them slide sideways too */
         .left-panel,
@@ -142,7 +142,6 @@
             background-color: transparent;
             background-clip: content-box;
             border: 3px solid transparent;
-            border-radius: 999px;
         }
 
         .left-panel.is-aimed::-webkit-scrollbar-thumb,
@@ -155,7 +154,7 @@
             background-color: var(--text-muted);
         }
 
-        /* Firefox. Chromium would drop the pill above if it saw these properties */
+        /* Firefox. Chromium would drop the bar above if it saw these properties */
         @supports not selector(::-webkit-scrollbar) {
             .left-panel,
             #projects-view {

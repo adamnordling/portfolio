@@ -2,7 +2,7 @@
     .apps-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-        gap: 20px;
+        gap: 24px;
         /* Holds its height when a category or search leaves nothing */
         min-height: 180px;
     }
@@ -16,38 +16,27 @@
     }
 
     .app-card {
-        background-color: var(--card-bg);
-        border: 1px solid var(--border-color);
-        border-radius: 8px;
-        overflow: hidden;
         display: flex;
         flex-direction: column;
-        box-shadow:
-            inset 0 1px 0 rgba(255, 255, 255, 0.06),
-            0 10px 24px -4px rgba(0, 0, 0, 0.5);
-        /* Hover only fades colours and the shadow: the card and its image stay put */
+        /* Long words must not widen a narrow column */
+        min-width: 0;
+        padding: 14px 14px 14px 16px;
+        /* Same side line and tint as the bio, instead of a box */
+        border-left: 2px solid var(--border-color);
         transition:
-            background-color 0.25s ease,
             border-color 0.25s ease,
-            box-shadow 0.25s ease;
+            background 0.25s ease;
     }
 
-    .app-card:hover {
-        border-color: rgba(255, 255, 255, 0.2);
-        background-color: #20222a;
-        box-shadow:
-            inset 0 1px 0 rgba(255, 255, 255, 0.12),
-            0 16px 36px -6px rgba(0, 0, 0, 0.7),
-            0 0 20px rgba(59, 130, 246, 0.08);
+    .app-card.is-expanded {
+        border-color: var(--accent);
     }
 
-    body.light-theme .app-card {
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
-    }
-
-    body.light-theme .app-card:hover {
-        background-color: #f0f1f4;
-        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+    @media (hover: hover) and (pointer: fine) {
+        .app-card:hover {
+            border-color: var(--accent);
+            background: var(--hover-tint);
+        }
     }
 
     .app-img-container {
@@ -55,7 +44,6 @@
         aspect-ratio: 400 / 213;
         height: auto;
         overflow: hidden;
-        border-bottom: 1px solid var(--border-color);
         position: relative;
         /* Inherited by the image link, so tapping it shows no flash */
         -webkit-tap-highlight-color: transparent;
@@ -115,7 +103,7 @@
     }
 
     .app-content {
-        padding: 20px;
+        padding-top: 16px;
         display: flex;
         flex-direction: column;
         flex-grow: 1;
@@ -211,7 +199,8 @@
 
     .app-links {
         display: flex;
-        gap: 10px;
+        flex-wrap: wrap;
+        gap: 8px 14px;
         margin-top: auto;
     }
 
@@ -223,7 +212,6 @@
         background: rgba(0, 0, 0, 0.75);
         backdrop-filter: blur(6px);
         border: 1px solid rgba(255, 255, 255, 0.15);
-        border-radius: 12px;
         padding: 3px 9px;
         display: inline-flex;
         align-items: center;
@@ -323,7 +311,7 @@
 
     .search-input-wrapper .search-icon {
         position: absolute;
-        left: 10px;
+        left: 2px;
         color: var(--text-muted);
         pointer-events: none;
     }
@@ -331,10 +319,10 @@
     .project-search-field {
         width: 190px;
         height: 38px;
-        padding: 0 12px 0 32px;
-        background: var(--card-bg);
-        border: 1px solid var(--border-color);
-        border-radius: 6px;
+        padding: 0 4px 0 24px;
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid var(--border-color);
         color: var(--text-primary);
         font-family: var(--font-mono), monospace;
         font-size: 0.78rem;
@@ -346,7 +334,7 @@
     .project-search-field:focus {
         outline: 2px solid transparent; /* still drawn in forced-colours mode */
         border-color: var(--accent);
-        box-shadow: 0 0 0 1px var(--accent);
+        box-shadow: 0 1px 0 var(--accent);
     }
 
     .project-search-field::placeholder {

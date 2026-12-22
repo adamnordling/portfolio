@@ -7,14 +7,14 @@
     }
 
     .filter-trigger {
-        background: var(--card-bg);
-        border: 1px solid var(--border-color);
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid var(--border-color);
         color: var(--text-primary);
         font-weight: 600;
         height: 38px;
         white-space: nowrap;
-        padding: 0 12px;
-        border-radius: 6px;
+        padding: 0 4px;
         font-size: 0.78rem;
         cursor: pointer;
         display: inline-flex;
@@ -35,7 +35,6 @@
         right: 0;
         background: var(--card-bg);
         border: 1px solid var(--border-color);
-        border-radius: 8px;
         padding: 6px;
         display: flex;
         flex-direction: column;
@@ -84,7 +83,6 @@
         border: none;
         color: var(--text-secondary);
         padding: 8px 12px;
-        border-radius: 4px;
         font-family: var(--font-mono), monospace;
         font-size: 0.78rem;
         text-align: left;

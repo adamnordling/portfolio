@@ -6,20 +6,9 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid var(--border-color);
-        border-radius: 6px;
-        padding: 2px 8px;
+        padding: 2px 0;
         font-family: var(--font-mono), monospace;
         font-size: 0.75rem;
-        transition:
-            background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-            border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .cv-action-wrapper:hover {
-        border-color: var(--text-muted);
-        background: rgba(255, 255, 255, 0.06);
     }
 
     .cv-badge {
@@ -91,7 +80,6 @@
         overscroll-behavior: contain;
         background: var(--card-bg);
         border: 1px solid var(--border-color);
-        border-radius: 12px;
         width: 100%;
         max-width: 900px;
         height: 90dvh;
@@ -137,7 +125,6 @@
         font-size: 1.1rem;
         cursor: pointer;
         padding: 4px 8px;
-        border-radius: 6px;
         line-height: 1;
         transition:
             color 0.15s ease,
@@ -181,12 +168,7 @@
     .cv-fallback-icon {
         color: var(--accent);
         margin-bottom: 16px;
-        background: rgba(59, 130, 246, 0.08);
-        padding: 16px;
-        border-radius: 50%;
         display: flex;
-        align-items: center;
-        justify-content: center;
     }
 
     .cv-mobile-fallback p {

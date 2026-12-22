@@ -1,20 +1,18 @@
 @layer components {
-    /* Buttons share the site's chip language: monospace, thin border, accent on interaction */
+    /* One solid button for the main thing to do. The others read as links */
     .btn-primary,
     .btn-secondary {
         display: inline-flex;
-        flex: 1;
+        flex: 0 0 auto;
         align-items: center;
         justify-content: center;
         gap: 6px;
         min-height: 38px;
-        padding: 8px 14px;
-        border: 1px solid var(--border-color);
-        border-radius: 6px;
+        padding: 8px 16px;
+        border: 1px solid transparent;
         font-family: var(--font-mono), monospace;
         font-size: 0.78rem;
         font-weight: 600;
-        text-decoration: none;
         cursor: pointer;
         user-select: none;
         -webkit-user-select: none;
@@ -25,25 +23,29 @@
     }
 
     .btn-primary {
-        background-color: color-mix(in srgb, var(--accent) 10%, transparent);
-        border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-        color: var(--accent);
-    }
-
-    .btn-primary:hover {
         background-color: var(--accent);
         border-color: var(--accent);
         color: var(--bg-color);
+        text-decoration: none;
+    }
+
+    .btn-primary:hover {
+        background-color: var(--text-primary);
+        border-color: var(--text-primary);
     }
 
     .btn-secondary {
+        padding-inline: 4px;
         background-color: transparent;
-        color: var(--text-secondary);
+        color: var(--text-primary);
+        text-decoration: underline;
+        text-decoration-color: var(--text-muted);
+        text-underline-offset: 5px;
     }
 
     .btn-secondary:hover {
-        border-color: var(--accent);
-        color: var(--text-primary);
+        color: var(--accent);
+        text-decoration-color: var(--accent);
     }
 
     .btn-primary:active,

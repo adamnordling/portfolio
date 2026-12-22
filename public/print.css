@@ -17,12 +17,12 @@
 
     body {
         /* The light theme's colours: dark theme text would print pale on white paper */
-        --text-primary: #20222b;
-        --text-secondary: #3a3d48;
-        --text-muted: #535766;
-        --accent: #1d4ed8;
+        --text-primary: #1a1814;
+        --text-secondary: #45413a;
+        --text-muted: #5f5a50;
+        --accent: #8a4b14;
         --card-bg: #ffffff;
-        --border-color: #c9ccd5;
+        --border-color: #cdc6b8;
         background: #ffffff !important;
         color: #000000 !important;
         font-size: 11pt;
@@ -61,8 +61,6 @@
         page-break-inside: avoid;
         break-inside: avoid;
         margin-bottom: 20px;
-        border: 1px solid #ddd !important;
-        background: #ffffff !important;
         color: #000000 !important;
     }
 

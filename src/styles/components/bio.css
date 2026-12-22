@@ -1,7 +1,7 @@
 @layer components {
     .intro-quote.bio-card {
         border-left: 2px solid var(--border-color);
-        padding: 8px 0 8px 16px;
+        padding: 8px 10px 8px 16px;
         margin: 22px 0;
         font-size: 0.94rem;
         color: var(--text-secondary);
@@ -10,20 +10,20 @@
         transition:
             border-color 0.25s ease,
             background 0.25s ease;
-        border-radius: 0 6px 6px 0;
     }
 
-    /* The blue line shows on hover, on keyboard focus AND while the card is expanded */
-    .intro-quote.bio-card:hover,
+    /* The accent line shows on hover, on keyboard focus AND while the card is expanded */
     .intro-quote.bio-card:has(.bio-hint:focus-visible),
     .intro-quote.bio-card.is-expanded {
         border-left-color: var(--accent);
-        background: rgba(255, 255, 255, 0.015);
     }
 
-    body.light-theme .intro-quote.bio-card:hover,
-    body.light-theme .intro-quote.bio-card.is-expanded {
-        background: rgba(0, 0, 0, 0.015);
+    /* Mouse only: on touch, :hover sticks after a tap */
+    @media (hover: hover) and (pointer: fine) {
+        .intro-quote.bio-card:hover {
+            border-left-color: var(--accent);
+            background: var(--hover-tint);
+        }
     }
 
     .bio-teaser {

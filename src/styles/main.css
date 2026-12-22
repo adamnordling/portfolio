@@ -43,12 +43,12 @@
 
         .apps-grid {
             grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 24px;
+            gap: 28px;
         }
     }
 
     /* 2. LAPTOPS (1251px to 1450px)
-       Keeps 80px+ of dot matrix at the sides and natural proportions */
+       Keeps 80px+ of sand at the sides and natural proportions */
     @media (min-width: 1251px) and (max-width: 1450px) {
         .portfolio-wrapper {
             width: calc(100vw - 160px);
@@ -81,11 +81,7 @@
 
         .apps-grid {
             grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 16px;
-        }
-
-        .app-content {
-            padding: 16px 18px;
+            gap: 20px;
         }
     }
 
@@ -161,11 +157,7 @@
     @media (min-width: 521px) and (max-width: 956px) {
         .apps-grid {
             grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
-        }
-
-        .app-content {
-            padding: 16px;
+            gap: 20px;
         }
     }
 
@@ -199,7 +191,6 @@
 
         .cv-modal-window {
             max-height: 94vh;
-            border-radius: 10px;
         }
     }
 
@@ -207,7 +198,7 @@
     @media (max-width: 520px) {
         .apps-grid {
             grid-template-columns: 1fr;
-            gap: 16px;
+            gap: 20px;
         }
     }
 

@@ -7,19 +7,15 @@
         contain-intrinsic-size: 0 auto 400px;
     }
 
-    /* One card, like the projects: the figures are its header and the commits its body */
+    /* No box: lines above and below the figures, then the commits */
     .activity-feed {
         margin-top: 4px;
-        overflow: hidden;
-        background: var(--card-bg);
-        border: 1px solid var(--border-color);
-        border-radius: 8px;
+        border-top: 1px solid var(--border-color);
     }
 
     .activity-stats-bar {
         display: flex;
         align-items: center;
-        background: color-mix(in srgb, var(--text-primary) 3%, transparent);
         border-bottom: 1px solid var(--border-color);
     }
 
@@ -88,20 +84,14 @@
         display: flex;
         align-items: flex-start;
         gap: 12px;
-        padding: 9px 14px;
+        padding-left: 4px;
         font-size: 0.84rem;
         text-decoration: none;
         color: inherit;
         cursor: pointer;
-        transition: background 0.25s ease;
     }
 
-    .activity-item:hover,
-    .activity-item:focus-visible {
-        background: color-mix(in srgb, var(--accent) 7%, transparent);
-    }
-
-    /* Inside the row, as the card cuts off what sticks out */
+    /* Inside the row, as the panel cuts off what sticks out */
     .activity-item:focus-visible {
         outline-offset: -2px;
     }
@@ -110,13 +100,13 @@
         color: var(--accent);
     }
 
-    /* Runs through the middle of the rings, 19px in and 19px down */
+    /* Runs through the middle of the rings, 9px in and 19px down */
     .activity-item::before {
         content: '';
         position: absolute;
         top: 0;
         bottom: 0;
-        left: 19px;
+        left: 9px;
         width: 1px;
         background: var(--border-color);
     }
@@ -134,10 +124,10 @@
         flex-shrink: 0;
         width: 11px;
         height: 11px;
-        margin-top: 5px;
+        margin-top: 14px;
         border: 2px solid var(--text-muted);
         border-radius: 50%;
-        background: var(--card-bg);
+        background: var(--bg-color);
         transition:
             border-color 0.25s ease,
             background 0.25s ease;
@@ -160,6 +150,12 @@
         flex-direction: column;
         gap: 2px;
         min-width: 0;
+        padding: 9px 0;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .activity-item:last-of-type .activity-body {
+        border-bottom: none;
     }
 
     /* Repository and commit to the left, age to the right */
@@ -204,7 +200,7 @@
         font-size: 0.82rem;
         color: var(--text-muted);
         font-family: var(--font-mono), monospace;
-        padding: 12px 14px;
+        padding: 12px 8px;
     }
 
     .activity-pulse {

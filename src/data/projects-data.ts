@@ -61,7 +61,7 @@ export const PROJECTS: Project[] = [
             },
             {
                 href: 'https://github.com/adamnordling/everything',
-                label: { en: 'GitHub', sv: 'Källkod' }
+                label: { en: 'GitHub ↗', sv: 'Källkod ↗' }
             }
         ]
     },
@@ -88,7 +88,7 @@ export const PROJECTS: Project[] = [
         links: [
             {
                 href: 'https://github.com/adamnordling/master-thesis-trajectory-data-augmentation',
-                label: { en: 'GitHub Repository', sv: 'GitHub-källkod' }
+                label: { en: 'GitHub Repository ↗', sv: 'GitHub-källkod ↗' }
             },
             {
                 href: 'https://arxiv.org/abs/2606.10938',
@@ -123,7 +123,7 @@ export const PROJECTS: Project[] = [
             },
             {
                 href: 'https://github.com/adamnordling/open_nutrition/',
-                label: { en: 'GitHub', sv: 'Källkod' }
+                label: { en: 'GitHub ↗', sv: 'Källkod ↗' }
             }
         ]
     }

@@ -85,7 +85,6 @@
         color: var(--text-muted);
         background: var(--card-bg);
         border: 1px solid var(--border-color);
-        border-radius: 6px;
         padding: 6px 4px;
         text-decoration: none;
     }
@@ -96,9 +95,6 @@
     }
 
     .page-card {
-        background: var(--card-bg);
-        border: 1px solid var(--border-color);
-        border-radius: 12px;
         padding: 22px 24px;
     }
 
@@ -128,7 +124,6 @@
         overflow: hidden;
         background: var(--card-bg);
         border: 1px solid var(--border-color);
-        border-radius: 12px;
     }
 
     /* Edge fades, shown only while there is more text in that direction */
@@ -172,7 +167,6 @@
 
     .scroll-box:focus-visible {
         outline-offset: -2px;
-        border-radius: 12px;
     }
 
     .scroll-box::-webkit-scrollbar {
@@ -184,19 +178,18 @@
         margin: 8px 0;
     }
 
-    /* The transparent border insets the thumb, leaving a slim rounded pill */
+    /* The transparent border insets the thumb, leaving a slim bar */
     .scroll-box::-webkit-scrollbar-thumb {
         background-color: var(--border-color);
         background-clip: content-box;
         border: 3px solid transparent;
-        border-radius: 999px;
     }
 
     .scroll-box::-webkit-scrollbar-thumb:hover {
         background-color: var(--text-muted);
     }
 
-    /* Firefox. Chromium would drop the pill above if it saw these properties */
+    /* Firefox. Chromium would drop the bar above if it saw these properties */
     @supports not selector(::-webkit-scrollbar) {
         .scroll-box {
             scrollbar-width: thin;
@@ -228,11 +221,6 @@
         margin-top: 24px;
     }
 
-    /* The shared buttons stretch by default */
-    .page-actions > a {
-        flex: 0 0 auto;
-    }
-
     .error-code {
         font-family: var(--font-mono), monospace;
         font-size: 5rem;
@@ -253,7 +241,6 @@
         min-width: 0;
         background: var(--bg-color);
         border: 1px solid var(--border-color);
-        border-radius: 6px;
         color: var(--text-primary);
         font: inherit;
         font-size: 0.88rem;

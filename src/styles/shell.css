@@ -79,8 +79,10 @@
         top: 0;
         left: 0;
         width: 100vw;
-        /* Matches innerHeight, which the dots are drawn at, also while a phone shows its address bar */
+        /* Matches innerHeight, which the sand is drawn at, also while a phone shows its address bar */
         height: 100dvh;
+        /* Keeps the grains crisp on high-density screens */
+        image-rendering: pixelated;
         z-index: -1;
         pointer-events: none;
     }

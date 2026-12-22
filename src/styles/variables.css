@@ -1,12 +1,15 @@
 @layer base {
+    /* Black sand: warm greys on black, and the colour of sand as the accent */
     :root {
-        --bg-color: #16181d;
-        --card-bg: #1f2128;
-        --border-color: #31343f;
-        --text-primary: #e3e6ed;
-        --text-secondary: #c2c8d3;
-        --text-muted: #949db0;
-        --accent: #60a5fa;
+        --bg-color: #000000;
+        --card-bg: #131210;
+        --border-color: #2e2b26;
+        --text-primary: #e8e4dc;
+        --text-secondary: #bdb8ae;
+        --text-muted: #8f8a80;
+        --accent: #e0b887;
+        /* Behind the row or project under the mouse */
+        --hover-tint: color-mix(in srgb, #e8e4dc 10%, transparent);
         color-scheme: dark;
 
         --font-default: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -18,14 +21,16 @@
         --font-stack: var(--font-default);
     }
 
+    /* The same beach in daylight */
     body.light-theme {
-        --bg-color: #dfe1e6;
-        --card-bg: #eaecef;
-        --border-color: #c9ccd5;
-        --text-primary: #20222b;
-        --text-secondary: #3a3d48;
-        --text-muted: #535766;
-        --accent: #1d4ed8;
+        --bg-color: #e9e4da;
+        --card-bg: #f3efe7;
+        --border-color: #cdc6b8;
+        --text-primary: #1a1814;
+        --text-secondary: #45413a;
+        --text-muted: #5f5a50;
+        --accent: #8a4b14;
+        --hover-tint: color-mix(in srgb, #1a1814 7%, transparent);
         color-scheme: light;
     }
 

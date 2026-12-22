@@ -73,19 +73,19 @@
     :focus-visible {
         outline: 2px solid var(--accent);
         outline-offset: 3px;
-        border-radius: 4px;
     }
 
     :focus:not(:focus-visible) {
         outline: none;
     }
 
-    /* Form controls ignore the page font unless told to */
+    /* Form controls ignore the page font unless told to, and iPhones round their corners */
     button,
     input,
     select,
     textarea {
         font-family: inherit;
+        border-radius: 0;
     }
 
     /* A button that should look like the element around it */

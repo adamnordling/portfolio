@@ -4,7 +4,7 @@ import { readStorage, writeStorage } from '../utils/storage';
 type FontType = 'default' | 'serif' | 'monospace';
 
 /** The browser bar colour per theme. The inline theme script in src/prerender/chrome.ts uses these too. */
-export const THEME_COLOR = { light: '#dfe1e6', dark: '#16181d' } as const;
+export const THEME_COLOR = { light: '#e9e4da', dark: '#000000' } as const;
 
 const FONTS: Record<FontType, string> = {
     default: 'var(--font-default)',

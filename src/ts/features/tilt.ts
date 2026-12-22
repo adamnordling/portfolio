@@ -55,10 +55,9 @@ export function initCardTilt(): void {
 
         cardElement.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale(1.02)`;
 
-        // Apply dynamic blue glow on hover in BOTH dark and light mode
-        const isLight = document.body.classList.contains('light-theme');
-        const glowColor = isLight ? 'rgba(29, 78, 216, 0.35)' : 'rgba(59, 130, 246, 0.4)';
-        cardElement.style.boxShadow = `0 0 0 2px var(--accent), 0 14px 34px -2px ${glowColor}`;
+        // A glow in the accent colour of either theme
+        cardElement.style.boxShadow =
+            '0 0 0 2px var(--accent), 0 14px 34px -2px color-mix(in srgb, var(--accent) 38%, transparent)';
 
         if (spotlight) {
             spotlight.style.opacity = '1';

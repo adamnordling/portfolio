@@ -81,16 +81,16 @@
         filter: grayscale(0%) opacity(1);
     }
 
-    /* Says where the image leads. Dark in both themes, so the text reads on any screenshot */
+    /* Says where the image leads. The image fades into the colour the card has on hover, solid behind the text */
     .app-img-hint {
         position: absolute;
         inset: auto 0 0;
         padding: 32px 14px 10px;
-        background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.6) 50%, transparent);
+        background: linear-gradient(to top, var(--hover-solid) 50%, transparent);
         font-family: var(--font-mono), monospace;
         font-size: 0.78rem;
         font-weight: 600;
-        color: #f4f4f5;
+        color: var(--text-primary);
         opacity: 0;
         transition: opacity 0.25s ease;
     }

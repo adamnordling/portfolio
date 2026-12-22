@@ -68,13 +68,18 @@ const TILE_SIZE = TILE_CELLS * GRAIN_SPACING;
 const DARK_SAND = { color: [232, 214, 184], strength: 0.14, movingColor: 'rgb(236, 200, 152)' };
 const LIGHT_SAND = { color: [92, 66, 36], strength: 0.3, movingColor: 'rgb(138, 75, 20)' };
 
-/** How far from the pointer sand is pushed. */
-const PUSH_REACH = 26;
+/** How far from the pointer sand is pushed. A thumb covers more than a cursor. */
+const MOUSE_REACH = 26;
+const THUMB_REACH = 42;
 /** Movement beyond this per frame pushes no harder. */
 const MAX_PUSH = 30;
-/** Speed kept per 60th of a second, and the pull back home. Together they set how long the trail is. */
+/** Speed kept per 60th of a second. */
 const DRAG = 0.86;
-const PULL = 0.013;
+/** The pull back home, lower for a longer trail. Weaker near the pointer, so the trail fades slowly towards it. */
+const PULL_NEAR = 0.0035;
+const PULL_FAR = 0.01;
+/** Pixels from the pointer to where the full pull applies. */
+const NEAR_ZONE = 350;
 /** Keeps wild movements from slowing the page down. */
 const MAX_MOVING = 6000;
 const FRAME_MS = 1000 / 60;
@@ -144,6 +149,9 @@ export function initCanvasBackground(): void {
     /** Where the pointer is, and up to where its movement has pushed the sand. Null while it is away. */
     let pointer: Point | null = null;
     let pushedTo: Point | null = null;
+    /** Where the trail ends. Unlike the pointer it stays when that leaves, as the sand still has to settle. */
+    let trailHead: Point = { x: 0, y: 0 };
+    let pushReach = MOUSE_REACH;
     /** By cell, so each grain is in here once. */
     const moving = new Map<number, MovingGrain>();
     let frameId: number | null = null;
@@ -525,10 +533,10 @@ export function initCanvasBackground(): void {
         pushedTo = pointer;
 
         const push = Math.min(length, MAX_PUSH);
-        const firstColumn = Math.max(0, Math.floor((Math.min(from.x, pointer.x) - PUSH_REACH) / GRAIN_SPACING));
-        const endColumn = Math.ceil(Math.min(width, Math.max(from.x, pointer.x) + PUSH_REACH) / GRAIN_SPACING);
-        const firstRow = Math.max(0, Math.floor((Math.min(from.y, pointer.y) - PUSH_REACH) / GRAIN_SPACING));
-        const endRow = Math.ceil(Math.min(height, Math.max(from.y, pointer.y) + PUSH_REACH) / GRAIN_SPACING);
+        const firstColumn = Math.max(0, Math.floor((Math.min(from.x, pointer.x) - pushReach) / GRAIN_SPACING));
+        const endColumn = Math.ceil(Math.min(width, Math.max(from.x, pointer.x) + pushReach) / GRAIN_SPACING);
+        const firstRow = Math.max(0, Math.floor((Math.min(from.y, pointer.y) - pushReach) / GRAIN_SPACING));
+        const endRow = Math.ceil(Math.min(height, Math.max(from.y, pointer.y) + pushReach) / GRAIN_SPACING);
 
         for (let row = firstRow; row < endRow; row++) {
             for (let column = firstColumn; column < endColumn; column++) {
@@ -542,7 +550,7 @@ export function initCanvasBackground(): void {
                 const sideX = homeX - from.x - passed * moveX;
                 const sideY = homeY - from.y - passed * moveY;
                 const distance = Math.hypot(sideX, sideY);
-                const force = 1 - distance / PUSH_REACH;
+                const force = 1 - distance / pushReach;
                 // By chance, so the trail gets loose edges
                 if (Math.random() > force) continue;
 
@@ -562,12 +570,14 @@ export function initCanvasBackground(): void {
         }
     }
 
-    /** Slows the moving grains down and draws them back to where they lay. */
+    /** Slows the moving grains down and draws them back to where they lay, the far end of the trail first. */
     function settleSand(frames: number): void {
         const drag = DRAG ** frames;
         for (const [cell, grain] of moving) {
-            grain.speedX = grain.speedX * drag + (grain.homeX - grain.x) * PULL * frames;
-            grain.speedY = grain.speedY * drag + (grain.homeY - grain.y) * PULL * frames;
+            const distance = Math.hypot(grain.x - trailHead.x, grain.y - trailHead.y);
+            const pull = (PULL_NEAR + (PULL_FAR - PULL_NEAR) * Math.min(1, distance / NEAR_ZONE)) * frames;
+            grain.speedX = grain.speedX * drag + (grain.homeX - grain.x) * pull;
+            grain.speedY = grain.speedY * drag + (grain.homeY - grain.y) * pull;
             grain.x += grain.speedX * frames;
             grain.y += grain.speedY * frames;
 
@@ -666,12 +676,16 @@ export function initCanvasBackground(): void {
 
     if (prefersReducedMotion()) return;
 
+    const movePointer = ({ clientX, clientY }: MouseEvent | Touch, reach: number): void => {
+        pointer = trailHead = { x: clientX, y: clientY };
+        pushReach = reach;
+        requestFrame();
+    };
     on(
         window,
         'mousemove',
         (e: MouseEvent) => {
-            pointer = { x: e.clientX, y: e.clientY };
-            requestFrame();
+            movePointer(e, MOUSE_REACH);
         },
         { passive: true }
     );
@@ -680,9 +694,7 @@ export function initCanvasBackground(): void {
         'touchmove',
         (e: TouchEvent) => {
             const touch = e.touches[0];
-            if (!touch) return;
-            pointer = { x: touch.clientX, y: touch.clientY };
-            requestFrame();
+            if (touch) movePointer(touch, THUMB_REACH);
         },
         { passive: true }
     );
@@ -694,6 +706,8 @@ export function initCanvasBackground(): void {
     };
     // Not on window: mouseleave does not bubble, so it would never fire there
     on(document.documentElement, 'mouseleave', liftPointer);
+    // A tap also sends a mousemove, which must not be joined to the next touch
+    on(window, 'touchstart', liftPointer, { passive: true });
     on(window, 'touchend', liftPointer, { passive: true });
     on(window, 'touchcancel', liftPointer, { passive: true });
 }

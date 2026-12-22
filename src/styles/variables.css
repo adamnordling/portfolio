@@ -1,7 +1,7 @@
 @layer base {
-    /* Black sand: warm greys on black, and the colour of sand as the accent */
+    /* Black sand: warm greys on near black, and the colour of sand as the accent */
     :root {
-        --bg-color: #000000;
+        --bg-color: #080808;
         --card-bg: #131210;
         --border-color: #2e2b26;
         --text-primary: #e8e4dc;
@@ -10,6 +10,8 @@
         --accent: #e0b887;
         /* Behind the row or project under the mouse */
         --hover-tint: color-mix(in srgb, #e8e4dc 10%, transparent);
+        /* The same shade without letting anything through */
+        --hover-solid: color-mix(in srgb, #e8e4dc 10%, #080808);
         color-scheme: dark;
 
         --font-default: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -31,6 +33,7 @@
         --text-muted: #5f5a50;
         --accent: #8a4b14;
         --hover-tint: color-mix(in srgb, #1a1814 7%, transparent);
+        --hover-solid: color-mix(in srgb, #1a1814 7%, #e9e4da);
         color-scheme: light;
     }
 

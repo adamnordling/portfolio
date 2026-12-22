@@ -1,7 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-    <circle cx="256" cy="256" r="256" fill="#ffffff"/>
-    <g fill="#1f2328" transform="translate(256 256) scale(.94) translate(-256 -256)">
-        <path fill-rule="evenodd" d="M68 368 148 144h48l80 224h-52l-14-42h-76l-14 42zm80-84h48l-24-72z"/>
-        <path d="M292 368V144h48l56 124V144h48v224h-48l-56-124v124z"/>
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+    <style>
+        @media (prefers-color-scheme: dark) {
+            .lit { fill: #e0b887; }
+            .shade { fill: #b98a54; }
+            .grain { fill: #f3dfc2; }
+        }
+    </style>
+    <path class="lit" fill="#bf8141" d="M 4 56 L 25.3 8 L 38.7 8 L 39.3 18.7 L 32 24 L 18 56 Z"/>
+    <path class="shade" fill="#9c5d28" d="M 38.7 8 L 60 56 L 46 56 L 32 24 Z"/>
+    <circle class="grain" fill="#9c5d28" cx="32" cy="50.7" r="5.3"/>
 </svg>

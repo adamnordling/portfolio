@@ -9,9 +9,7 @@ function getFocusableElements(element: HTMLElement): HTMLElement[] {
     return qsa('button, [href], iframe, input, select, textarea, [tabindex]:not([tabindex="-1"])', element).filter(
         // The viewer and its phone version are both in the page, and only one of them is displayed
         el =>
-            !el.hasAttribute('disabled') &&
-            el.getAttribute('aria-hidden') !== 'true' &&
-            el.getClientRects().length > 0
+            !el.hasAttribute('disabled') && el.getAttribute('aria-hidden') !== 'true' && el.getClientRects().length > 0
     );
 }
 

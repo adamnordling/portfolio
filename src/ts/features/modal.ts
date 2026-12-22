@@ -15,7 +15,7 @@ function getFocusableElements(element: HTMLElement): HTMLElement[] {
     );
 }
 
-export function openModal(): void {
+function openModal(): void {
     const cvModal = qs('#cv-modal');
     if (!cvModal) return;
 

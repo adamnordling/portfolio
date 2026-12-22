@@ -43,7 +43,7 @@ function setLanguage(lang: Language): void {
     window.dispatchEvent(new CustomEvent('site:languagechange', { detail: { lang } }));
 }
 
-export function toggleLanguage(): void {
+function toggleLanguage(): void {
     // A ?lang= left in the address would undo this choice on reload
     const url = new URL(window.location.href);
     if (url.searchParams.has('lang')) {

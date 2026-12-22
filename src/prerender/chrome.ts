@@ -42,8 +42,8 @@ export const HEADER = `<header class="site-header" role="banner" aria-label="Sit
                     class="header-btn theme-toggle"
                     aria-label="Toggle Light/Dark Theme"
                     data-sv-aria-label="Byt mellan ljust och mörkt tema"
-                    title="Theme (T)"
-                    data-sv-title="Tema (T)"
+                    title="Theme"
+                    data-sv-title="Tema"
                     type="button"
                 >
                     <svg
@@ -83,8 +83,8 @@ export const HEADER = `<header class="site-header" role="banner" aria-label="Sit
                     type="button"
                     aria-label="SV, switch to Swedish"
                     data-sv-aria-label="EN, byt till engelska"
-                    title="Svenska (L)"
-                    data-sv-title="English (L)"
+                    title="Svenska"
+                    data-sv-title="English"
                 >
                     <span lang="en">SV</span>
                     <span lang="sv">EN</span>
@@ -94,8 +94,8 @@ export const HEADER = `<header class="site-header" role="banner" aria-label="Sit
                     type="button"
                     aria-label="Aa, change font"
                     data-sv-aria-label="Aa, byt typsnitt"
-                    title="Font (F)"
-                    data-sv-title="Typsnitt (F)"
+                    title="Font"
+                    data-sv-title="Typsnitt"
                 >
                     Aa
                 </button>

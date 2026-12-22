@@ -29,7 +29,7 @@ export function initTheme(): void {
     initFonts();
 }
 
-export function toggleTheme(): void {
+function toggleTheme(): void {
     const isLight = document.body.classList.toggle('light-theme');
     const theme = isLight ? 'light' : 'dark';
     writeStorage('site_theme', theme);
@@ -51,7 +51,7 @@ function applyFont(font: FontType): void {
     writeStorage('site_font', font);
 }
 
-export function cycleFont(): void {
+function cycleFont(): void {
     const order = Object.keys(FONTS).filter(isFontType);
     applyFont(order[(order.indexOf(currentFont) + 1) % order.length] ?? 'default');
 }

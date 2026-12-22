@@ -33,7 +33,7 @@ It is written in plain TypeScript, with no framework and nothing to download at 
 | --------------------- | ---------------------------------------------------------- |
 | **Fast**              | Prerendered HTML, inlined CSS, no runtime dependencies     |
 | **Personal**          | English and Swedish, light and dark, three typefaces       |
-| **Keyboard friendly** | Full navigation and shortcuts on desktop                   |
+| **Keyboard friendly** | Everything can be reached and used without a mouse         |
 | **Private**           | No analytics or tracking in the site's code                |
 | **Secure**            | Strict Content Security Policy, hosted on Cloudflare Pages |
 

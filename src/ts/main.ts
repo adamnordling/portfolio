@@ -1,7 +1,8 @@
 import { initTheme } from './core/theme';
 import { initI18n } from './core/i18n';
-import { initShortcuts } from './core/shortcuts';
+import { initKeyboard } from './core/keyboard';
 import { initBio } from './features/bio';
+import { initBackToTop } from './features/back-to-top';
 import { initCanvasBackground } from './features/canvas-bg';
 import { initClipboard } from './features/clipboard';
 import { initEducation } from './features/education';
@@ -37,7 +38,8 @@ document.addEventListener('DOMContentLoaded', () => {
         initCanvasBackground();
         initCardTilt();
         initClipboard();
-        initShortcuts();
+        initBackToTop();
+        initKeyboard();
         initTooltips();
     });
 

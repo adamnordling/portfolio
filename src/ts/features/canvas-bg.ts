@@ -122,7 +122,6 @@ export function initCanvasBackground(): void {
         '.stat-pill',
         '.activity-item',
         '.header-cli-repo-link',
-        '.hotkey-pill',
         '.desktop-metacard .return-to-top'
     ];
 

@@ -17,12 +17,12 @@
 
     body {
         /* The light theme's colours: dark theme text would print pale on white paper */
-        --text-primary: #1a1814;
-        --text-secondary: #45413a;
-        --text-muted: #5f5a50;
+        --text-primary: #151412;
+        --text-secondary: #383632;
+        --text-muted: #595650;
         --accent: #8a4b14;
         --card-bg: #ffffff;
-        --border-color: #cdc6b8;
+        --border-color: #d6d3cc;
         background: #ffffff !important;
         color: #000000 !important;
         font-size: 11pt;

@@ -102,6 +102,10 @@
         color: var(--text-primary);
     }
 
+    body.light-theme .filter-menu {
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.15);
+    }
+
     body.light-theme .filter-btn:hover {
         background: rgba(0, 0, 0, 0.05);
     }

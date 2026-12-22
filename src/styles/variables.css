@@ -23,17 +23,17 @@
         --font-stack: var(--font-default);
     }
 
-    /* The same beach in daylight */
+    /* The same beach in daylight. The ground is nearly neutral, like the black: a beige one turns everything yellow */
     body.light-theme {
-        --bg-color: #e9e4da;
-        --card-bg: #f3efe7;
-        --border-color: #cdc6b8;
-        --text-primary: #1a1814;
-        --text-secondary: #45413a;
-        --text-muted: #5f5a50;
+        --bg-color: #f5f4f1;
+        --card-bg: #ffffff;
+        --border-color: #d6d3cc;
+        --text-primary: #151412;
+        --text-secondary: #383632;
+        --text-muted: #595650;
         --accent: #8a4b14;
-        --hover-tint: color-mix(in srgb, #1a1814 7%, transparent);
-        --hover-solid: color-mix(in srgb, #1a1814 7%, #e9e4da);
+        --hover-tint: color-mix(in srgb, #151412 7%, transparent);
+        --hover-solid: color-mix(in srgb, #151412 7%, #f5f4f1);
         color-scheme: light;
     }
 

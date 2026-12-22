@@ -35,16 +35,34 @@ interface Point {
     y: number;
 }
 
+type Rgb = [red: number, green: number, blue: number];
+
+/** How the sand looks in a theme. */
+interface SandLook {
+    color: Rgb;
+    /** The alpha of the brightest grain at rest. */
+    strength: number;
+    /** The alpha of the strongest white speck in the ground around the grains. 0 leaves the ground bare. */
+    specks: number;
+    /** One grain in every cell of this many pixels, at a random place in it. */
+    spacing: number;
+    movingColor: string;
+    /** The alpha of the faintest grain while it moves, and how much the brightest adds to that. */
+    movingAlpha: number;
+    movingShine: number;
+    /** Grains brighter than this are 2 pixels wide while they move. */
+    largeFrom: number;
+    /** Keeps wild movements from slowing the page down. */
+    maxMoving: number;
+}
+
 /** A square of sand that repeats over the window, and where in it each grain lies. */
-interface Sand {
+interface Sand extends SandLook {
     pattern: CanvasPattern;
     /** Per grain, row by row: its place within its cell, and how bright it is from 0 to 1. */
     offsetX: Uint8Array;
     offsetY: Uint8Array;
     shine: Float32Array;
-    /** The alpha of the brightest grain at rest. */
-    strength: number;
-    movingColor: string;
 }
 
 /** A grain pushed out of its place by the pointer. Speeds are in pixels per 60th of a second. */
@@ -58,15 +76,34 @@ interface MovingGrain {
     shine: number;
 }
 
-/** One grain in every cell of this many pixels, at a random place in it. */
-const GRAIN_SPACING = 3;
 /** Cells along each side of the repeated square. */
 const TILE_CELLS = 128;
-const TILE_SIZE = TILE_CELLS * GRAIN_SPACING;
 
 // Black shows far less sand before it stops looking black
-const DARK_SAND = { color: [232, 214, 184], strength: 0.14, movingColor: 'rgb(236, 200, 152)' };
-const LIGHT_SAND = { color: [92, 66, 36], strength: 0.3, movingColor: 'rgb(138, 75, 20)' };
+const DARK_SAND: SandLook = {
+    color: [232, 214, 184],
+    strength: 0.125,
+    specks: 0,
+    spacing: 3,
+    movingColor: 'rgb(236, 200, 152)',
+    movingAlpha: 0.25,
+    movingShine: 0.7,
+    largeFrom: 0.7,
+    maxMoving: 6000
+};
+// Single grains look like dots on a light ground, so every pixel is a little darker or paler.
+// Dark grains do not glow either: it takes more of them to make as clear a trail
+const LIGHT_SAND: SandLook = {
+    color: [84, 68, 50],
+    strength: 0.075,
+    specks: 0.5,
+    spacing: 2,
+    movingColor: 'rgb(104, 46, 6)',
+    movingAlpha: 0.4,
+    movingShine: 0.6,
+    largeFrom: 0.85,
+    maxMoving: 12000
+};
 
 /** How far from the pointer sand is pushed. A thumb covers more than a cursor. */
 const MOUSE_REACH = 26;
@@ -80,19 +117,32 @@ const PULL_NEAR = 0.0035;
 const PULL_FAR = 0.01;
 /** Pixels from the pointer to where the full pull applies. */
 const NEAR_ZONE = 350;
-/** Keeps wild movements from slowing the page down. */
-const MAX_MOVING = 6000;
 const FRAME_MS = 1000 / 60;
 
 /** Scatters new sand in the colours of the current theme. */
 function scatterSand(): Sand | null {
+    const look = document.body.classList.contains('light-theme') ? LIGHT_SAND : DARK_SAND;
+    const { color, strength, specks, spacing } = look;
     const tile = document.createElement('canvas');
-    tile.width = tile.height = TILE_SIZE;
+    const size = (tile.width = tile.height = TILE_CELLS * spacing);
     const tileCtx = tile.getContext('2d');
     if (!tileCtx) return null;
 
-    const { color, strength, movingColor } = document.body.classList.contains('light-theme') ? LIGHT_SAND : DARK_SAND;
-    const image = tileCtx.createImageData(TILE_SIZE, TILE_SIZE);
+    const image = tileCtx.createImageData(size, size);
+    const paint = (pixel: number, [red, green, blue]: Rgb, alpha: number): void => {
+        image.data[pixel * 4] = red;
+        image.data[pixel * 4 + 1] = green;
+        image.data[pixel * 4 + 2] = blue;
+        image.data[pixel * 4 + 3] = alpha * 255;
+    };
+
+    if (specks > 0) {
+        for (let pixel = 0; pixel < size * size; pixel++) {
+            if (Math.random() < 0.5) paint(pixel, color, Math.random() * strength);
+            else paint(pixel, [255, 255, 255], Math.random() * specks);
+        }
+    }
+
     const offsetX = new Uint8Array(TILE_CELLS * TILE_CELLS);
     const offsetY = new Uint8Array(TILE_CELLS * TILE_CELLS);
     const shine = new Float32Array(TILE_CELLS * TILE_CELLS);
@@ -100,20 +150,19 @@ function scatterSand(): Sand | null {
     for (let row = 0; row < TILE_CELLS; row++) {
         for (let column = 0; column < TILE_CELLS; column++) {
             const cell = row * TILE_CELLS + column;
-            const x = Math.floor(Math.random() * GRAIN_SPACING);
-            const y = Math.floor(Math.random() * GRAIN_SPACING);
+            const x = Math.floor(Math.random() * spacing);
+            const y = Math.floor(Math.random() * spacing);
             const brightness = Math.random();
             offsetX[cell] = x;
             offsetY[cell] = y;
             shine[cell] = brightness;
-            const pixel = (row * GRAIN_SPACING + y) * TILE_SIZE + column * GRAIN_SPACING + x;
-            image.data.set([...color, brightness * strength * 255], pixel * 4);
+            paint((row * spacing + y) * size + column * spacing + x, color, brightness * strength);
         }
     }
 
     tileCtx.putImageData(image, 0, 0);
     const pattern = tileCtx.createPattern(tile, 'repeat');
-    return pattern && { pattern, offsetX, offsetY, shine, strength, movingColor };
+    return pattern && { ...look, pattern, offsetX, offsetY, shine };
 }
 
 export function initCanvasBackground(): void {
@@ -134,6 +183,9 @@ export function initCanvasBackground(): void {
 
     let cachedExclusionRects: CachedRect[] = [];
     let activeViewportExclusions: ActiveExclusion[] = [];
+    /** How far the page was scrolled when the boxes were last measured (null: they must be again), and last masked. */
+    let measuredScrollY: number | null = null;
+    let maskedScrollY = 0;
     const textRange = document.createRange();
 
     /** Null when it must be scattered again. */
@@ -162,8 +214,9 @@ export function initCanvasBackground(): void {
     let isCanvasStale = true;
 
     const MASK_CELL = 8;
-    /** How much sand is taken away behind text, from 0 to 1. Taking all of it left bubbles around the words. */
-    const TEXT_THINNING = 0.55;
+    /** How much sand is taken away behind text, from 0 to 1. At rest, more than this shows as bubbles around it. */
+    const RESTING_THINNING = 0.15;
+    const TRAIL_THINNING = 0.55;
     const TEXT_CLEARANCE = 4;
     const TEXT_FADE = 24;
     // The same beside the middle line, where the scrollbars are
@@ -195,7 +248,8 @@ export function initCanvasBackground(): void {
         '.activity-time',
         '.activity-skeleton',
         '.footer-links a',
-        '.meta-row-bottom > span'
+        '.meta-row-bottom > span',
+        '.mobile-footer p'
     ];
 
     const visualSelectors = [
@@ -214,7 +268,7 @@ export function initCanvasBackground(): void {
         '.stat-pill',
         '.activity-node',
         '.header-cli-repo-link',
-        '.desktop-metacard .return-to-top'
+        '.return-to-top'
     ];
 
     function isElementVisible(el: HTMLElement): boolean {
@@ -240,21 +294,21 @@ export function initCanvasBackground(): void {
 
     function cacheDocumentExclusions(): void {
         cachedExclusionRects = [];
-        // Single column layouts have thinner sand all over: measuring costs more than it shows
-        if (!isTwoPanel()) {
-            updateViewportExclusionsMath();
-            return;
-        }
+        measuredScrollY = window.scrollY;
 
         const rightPanelEl = document.querySelector<HTMLElement>('#projects-view');
         const leftPanelEl = document.querySelector<HTMLElement>('.left-panel');
-        const isDesktop = leftPanelEl !== null;
+        const isDesktop = isTwoPanel() && leftPanelEl !== null;
+
+        /** Sections far down a single column, which the browser has not laid out. Measuring would force it to. */
+        const isSkipped = (el: Element): boolean =>
+            !isTwoPanel() && 'checkVisibility' in el && !el.checkVisibility({ contentVisibilityAuto: true });
 
         /** The scroll offset to add so a measured box survives later scrolling. */
         const scrollContext = (el: Element): { inRightPanel: boolean; scrollY: number } => {
             const inRightPanel = isDesktop && !!el.closest('#projects-view');
             if (inRightPanel) return { inRightPanel, scrollY: rightPanelEl?.scrollTop ?? 0 };
-            const inLeftPanel = !!leftPanelEl && !!el.closest('.left-panel');
+            const inLeftPanel = isDesktop && !!el.closest('.left-panel');
             return { inRightPanel, scrollY: inLeftPanel ? leftPanelEl.scrollTop : window.scrollY };
         };
 
@@ -283,7 +337,7 @@ export function initCanvasBackground(): void {
         };
 
         document.querySelectorAll<HTMLElement>(textSelectors.join(', ')).forEach(el => {
-            if (!isElementVisible(el)) return;
+            if (isSkipped(el) || !isElementVisible(el)) return;
             const { right } = el.getBoundingClientRect();
             textRange.selectNodeContents(el);
             for (const r of textRange.getClientRects()) {
@@ -294,7 +348,7 @@ export function initCanvasBackground(): void {
 
         document.querySelectorAll(visualSelectors.join(', ')).forEach(el => {
             // SVG elements have no offset size, so the box check in `add` covers them
-            if (el instanceof HTMLElement && !isElementVisible(el)) return;
+            if (isSkipped(el) || (el instanceof HTMLElement && !isElementVisible(el))) return;
             add(el.getBoundingClientRect(), el, !!el.closest('.profile-card-inner'));
         });
 
@@ -307,6 +361,7 @@ export function initCanvasBackground(): void {
         const isDesktop = isTwoPanel() && leftPanelEl !== null;
 
         const windowScrollY = window.scrollY;
+        maskedScrollY = windowScrollY;
         const leftScrollY = isDesktop ? leftPanelEl.scrollTop : 0;
         const rightScrollY = isDesktop && rightPanelEl ? rightPanelEl.scrollTop : 0;
 
@@ -348,13 +403,14 @@ export function initCanvasBackground(): void {
     /** Looks only at the cells around each box, so the cost follows the text on screen, not the window size. */
     function thinSandNearText(): void {
         if (!maskCtx || columns === 0 || rows === 0) return;
-        isCanvasStale = true;
+        // On one column it only dims moving sand
+        if (isTwoPanel(width)) isCanvasStale = true;
 
         // Only the alpha counts: 0 leaves the sand, 255 would take it all away
         const image = maskCtx.createImageData(columns, rows);
         const pixels = image.data;
         const thinning = (distance: number, clearance: number, fade: number): number =>
-            255 * TEXT_THINNING * Math.min(1, 1 - (distance - clearance) / fade);
+            255 * TRAIL_THINNING * Math.min(1, 1 - (distance - clearance) / fade);
 
         if (dividerX !== null) {
             for (let column = 0; column < columns; column++) {
@@ -406,8 +462,13 @@ export function initCanvasBackground(): void {
         const divider = isTwoPanel() ? qs('.panel-divider')?.getBoundingClientRect() : undefined;
         dividerX = divider ? divider.left + divider.width / 2 : null;
 
-        if (hasMeasuredExclusions) cacheDocumentExclusions();
-        else thinSandNearText();
+        isCanvasStale = true;
+        if (followsContent()) {
+            cacheDocumentExclusions();
+        } else {
+            measuredScrollY = null;
+            thinSandNearText();
+        }
         draw();
     }
 
@@ -428,6 +489,7 @@ export function initCanvasBackground(): void {
     function runDeferredExclusionUpdate(): void {
         if (hasMeasuredExclusions) return;
         hasMeasuredExclusions = true;
+        if (!isTwoPanel()) return;
         cacheDocumentExclusions();
         draw();
     }
@@ -447,9 +509,19 @@ export function initCanvasBackground(): void {
     window.addEventListener('touchstart', runDeferredExclusionUpdate, { once: true, passive: true });
     window.addEventListener('scroll', runDeferredExclusionUpdate, { once: true, passive: true });
 
-    /** Only the two panel layout thins out sand around text, so elsewhere scrolling and edits change nothing. */
+    /** Only the two panel layout thins out resting sand around text. On one column see `dimTrailNearText`. */
     function followsContent(): boolean {
         return hasMeasuredExclusions && isTwoPanel();
+    }
+
+    /** Text runs all over a single column, so there it is only kept track of while sand moves. */
+    function dimTrailNearText(): void {
+        if (isTwoPanel(width)) return;
+        if (measuredScrollY === null || Math.abs(window.scrollY - measuredScrollY) > height / 2) {
+            cacheDocumentExclusions();
+        } else if (window.scrollY !== maskedScrollY) {
+            updateViewportExclusionsMath();
+        }
     }
 
     function handleSmoothScroll(): void {
@@ -474,9 +546,11 @@ export function initCanvasBackground(): void {
     // Re-measure when content moves: drawers, popups, filtering, language, font, loaded activity
     let measureTimeout: ReturnType<typeof setTimeout> | null = null;
     function scheduleMeasure(): void {
-        if (!followsContent()) return;
+        if (!hasMeasuredExclusions) return;
         if (measureTimeout) clearTimeout(measureTimeout);
         measureTimeout = setTimeout(() => {
+            measuredScrollY = null;
+            if (!isTwoPanel()) return;
             cacheDocumentExclusions();
             draw();
         }, 150);
@@ -512,6 +586,7 @@ export function initCanvasBackground(): void {
         if (document.hidden) return;
         // The browser may have dropped the pictures while the tab was hidden
         sand = null;
+        isCanvasStale = true;
         thinSandNearText();
         draw();
     });
@@ -532,17 +607,18 @@ export function initCanvasBackground(): void {
         if (length < 2) return;
         pushedTo = pointer;
 
+        const { spacing, maxMoving } = sand;
         const push = Math.min(length, MAX_PUSH);
-        const firstColumn = Math.max(0, Math.floor((Math.min(from.x, pointer.x) - pushReach) / GRAIN_SPACING));
-        const endColumn = Math.ceil(Math.min(width, Math.max(from.x, pointer.x) + pushReach) / GRAIN_SPACING);
-        const firstRow = Math.max(0, Math.floor((Math.min(from.y, pointer.y) - pushReach) / GRAIN_SPACING));
-        const endRow = Math.ceil(Math.min(height, Math.max(from.y, pointer.y) + pushReach) / GRAIN_SPACING);
+        const firstColumn = Math.max(0, Math.floor((Math.min(from.x, pointer.x) - pushReach) / spacing));
+        const endColumn = Math.ceil(Math.min(width, Math.max(from.x, pointer.x) + pushReach) / spacing);
+        const firstRow = Math.max(0, Math.floor((Math.min(from.y, pointer.y) - pushReach) / spacing));
+        const endRow = Math.ceil(Math.min(height, Math.max(from.y, pointer.y) + pushReach) / spacing);
 
         for (let row = firstRow; row < endRow; row++) {
             for (let column = firstColumn; column < endColumn; column++) {
                 const tileCell = (row % TILE_CELLS) * TILE_CELLS + (column % TILE_CELLS);
-                const homeX = column * GRAIN_SPACING + (sand.offsetX[tileCell] ?? 0);
-                const homeY = row * GRAIN_SPACING + (sand.offsetY[tileCell] ?? 0);
+                const homeX = column * spacing + (sand.offsetX[tileCell] ?? 0);
+                const homeY = row * spacing + (sand.offsetY[tileCell] ?? 0);
 
                 // From the closest point of the movement to the grain
                 const along = ((homeX - from.x) * moveX + (homeY - from.y) * moveY) / (length * length);
@@ -557,7 +633,7 @@ export function initCanvasBackground(): void {
                 const cell = row * 65536 + column;
                 let grain = moving.get(cell);
                 if (!grain) {
-                    if (moving.size >= MAX_MOVING) continue;
+                    if (moving.size >= maxMoving) continue;
                     const shine = sand.shine[tileCell] ?? 0;
                     grain = { homeX, homeY, x: homeX, y: homeY, speedX: 0, speedY: 0, shine };
                     moving.set(cell, grain);
@@ -592,6 +668,7 @@ export function initCanvasBackground(): void {
         settleSand(Math.min(3, (now - lastFrame) / FRAME_MS));
         lastFrame = now;
         pushSand();
+        if (moving.size > 0) dimTrailNearText();
         draw();
         if (moving.size > 0) requestFrame();
     }
@@ -614,14 +691,18 @@ export function initCanvasBackground(): void {
         target.globalAlpha = sandStrength();
         target.fillStyle = pattern;
         target.fillRect(area.left, area.top, area.width, area.height);
-        target.globalAlpha = 1;
-        target.globalCompositeOperation = 'destination-out';
-        target.drawImage(mask, 0, 0, columns * MASK_CELL, rows * MASK_CELL);
+        if (isTwoPanel(width)) {
+            // The mask holds the thinning of the trail
+            target.globalAlpha = RESTING_THINNING / TRAIL_THINNING;
+            target.globalCompositeOperation = 'destination-out';
+            target.drawImage(mask, 0, 0, columns * MASK_CELL, rows * MASK_CELL);
+        }
         target.restore();
     }
 
-    function drawMoving(target: CanvasRenderingContext2D, { strength, movingColor }: Sand): void {
+    function drawMoving(target: CanvasRenderingContext2D, look: SandLook): void {
         if (moving.size === 0) return;
+        const { strength, movingAlpha, movingShine, largeFrom } = look;
 
         // All the empty places first: switching between clearing and painting for every grain is slow
         for (const { homeX, homeY } of moving.values()) target.clearRect(homeX, homeY, 1, 1);
@@ -631,7 +712,7 @@ export function initCanvasBackground(): void {
         let right = 0;
         let bottom = 0;
         const overall = sandStrength();
-        target.fillStyle = movingColor;
+        target.fillStyle = look.movingColor;
 
         for (const { homeX, homeY, x: exactX, y: exactY, shine } of moving.values()) {
             const x = Math.round(exactX);
@@ -641,10 +722,10 @@ export function initCanvasBackground(): void {
 
             // From its look at rest to full light as it leaves its place, and back
             const lift = Math.min(1, Math.hypot(exactX - homeX, exactY - homeY) / 14);
-            const alpha = shine * strength * (1 - lift) + (0.25 + 0.7 * shine) * lift;
+            const alpha = shine * strength * (1 - lift) + (movingAlpha + movingShine * shine) * lift;
             // Squared: bright grains disturb reading more than resting ones
             target.globalAlpha = alpha * overall * (1 - taken) ** 2;
-            const size = shine > 0.7 && lift > 0.4 ? 2 : 1;
+            const size = shine > largeFrom && lift > 0.4 ? 2 : 1;
             target.fillRect(x, y, size, size);
 
             left = Math.min(left, x, homeX);
@@ -706,8 +787,17 @@ export function initCanvasBackground(): void {
     };
     // Not on window: mouseleave does not bubble, so it would never fire there
     on(document.documentElement, 'mouseleave', liftPointer);
-    // A tap also sends a mousemove, which must not be joined to the next touch
-    on(window, 'touchstart', liftPointer, { passive: true });
+    on(
+        window,
+        'touchstart',
+        () => {
+            // A tap also sends a mousemove, which must not be joined to the next touch
+            liftPointer();
+            // Late images and fonts can have moved the text since the last one
+            measuredScrollY = null;
+        },
+        { passive: true }
+    );
     on(window, 'touchend', liftPointer, { passive: true });
     on(window, 'touchcancel', liftPointer, { passive: true });
 }

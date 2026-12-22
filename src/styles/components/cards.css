@@ -81,18 +81,25 @@
         filter: grayscale(0%) opacity(1);
     }
 
-    /* Says where the image leads. The image fades into the colour the card has on hover, solid behind the text */
+    /* Says where the image leads. The image fades slowly into the colour the card has on hover */
     .app-img-hint {
         position: absolute;
         inset: auto 0 0;
-        padding: 32px 14px 10px;
-        background: linear-gradient(to top, var(--hover-solid) 50%, transparent);
+        padding: 72px 14px 10px;
+        background: linear-gradient(
+            to top,
+            var(--hover-solid),
+            color-mix(in srgb, var(--hover-solid) 80%, transparent) 28%,
+            color-mix(in srgb, var(--hover-solid) 42%, transparent) 55%,
+            color-mix(in srgb, var(--hover-solid) 12%, transparent) 80%,
+            transparent
+        );
         font-family: var(--font-mono), monospace;
         font-size: 0.78rem;
         font-weight: 600;
         color: var(--text-primary);
         opacity: 0;
-        transition: opacity 0.25s ease;
+        transition: opacity 0.35s ease;
     }
 
     /* Over the image only: a click elsewhere on the card does not open it */

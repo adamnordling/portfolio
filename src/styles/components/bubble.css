@@ -86,7 +86,7 @@
     }
 
     .bubble-close-btn:hover {
-        color: var(--text-primary);
+        color: var(--accent);
     }
 
     /* Only the body scrolls, so the pointer under the bubble is never clipped */

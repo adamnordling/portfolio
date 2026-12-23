@@ -1,7 +1,5 @@
-import { qs, on, onScrolledOut, scrollIntoView } from '../utils/dom';
-
-/** Matches the bio's 450ms expand transition, so the final height can be measured. */
-const EXPAND_SETTLE_MS = 460;
+import { qs, on, isTwoPanel } from '../utils/dom';
+import { foldOncePassed, reveal } from '../utils/scroll';
 
 function setExpanded(bioCard: HTMLElement, expanded: boolean): void {
     bioCard.classList.toggle('is-expanded', expanded);
@@ -18,18 +16,16 @@ export function initBio(): void {
         const onButton = (e.target as Element).closest('.bio-hint') !== null;
         // Only the open text can be selected, and doing so must not fold it. The button always works
         if (!expanded && !onButton && window.getSelection()?.toString()) return;
+        // On phones its start can be above the screen when it folds
+        if (expanded || !isTwoPanel()) reveal(bioCard);
         setExpanded(bioCard, expanded);
-        if (expanded) {
-            setTimeout(() => {
-                scrollIntoView(bioCard);
-            }, EXPAND_SETTLE_MS);
-        }
     });
 
-    // Collapse once scrolled out of view, in either direction
-    onScrolledOut(bioCard, () => {
-        if (bioCard.classList.contains('is-expanded')) {
+    foldOncePassed(
+        bioCard,
+        () => bioCard.classList.contains('is-expanded'),
+        () => {
             setExpanded(bioCard, false);
         }
-    });
+    );
 }

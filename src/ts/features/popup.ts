@@ -1,5 +1,6 @@
 import { currentLanguage, type Language } from '../core/i18n';
-import { isScrolledOut, qs, scrollIntoView } from '../utils/dom';
+import { qs } from '../utils/dom';
+import { reveal, type Span } from '../utils/scroll';
 
 interface PopupOptions<T> {
     /** Fetches the texts, which are kept out of the first download. */
@@ -15,8 +16,8 @@ export interface Popup {
     /** Opens the item's bubble, or closes it if it is open. */
     toggle: (item: HTMLElement) => void;
     close: () => void;
-    /** Closes only once the open bubble and its item have scrolled out of view. */
-    closeIfHidden: () => void;
+    /** From the top of the open bubble to the bottom of its item. Null while closed. */
+    openSpan: () => Span | null;
 }
 
 /** One speech bubble shared by many items: it moves to whichever item is open. */
@@ -59,25 +60,35 @@ export function createPopup<T>({ load, keyAttribute, render }: PopupOptions<T>):
     const close = (): void => {
         pendingItem = null;
         if (!activeItem) return;
-        // Removing the focused close button would drop keyboard users back to the top of the page
-        if (bubble.contains(document.activeElement)) qs('.item-trigger', activeItem)?.focus();
+        // Removing the focused close button would drop keyboard users back to the top of the page.
+        // Without scrolling there: it also closes by itself once scrolled past
+        if (bubble.contains(document.activeElement)) {
+            qs('.item-trigger', activeItem)?.focus({ preventScroll: true });
+        }
         setOpen(activeItem, false);
         bubble.remove();
         activeItem = null;
     };
 
+    // On touch screens a tap anywhere on the bubble closes it. With a mouse, people click and select text there
+    bubble.addEventListener('click', e => {
+        if (!window.matchMedia('(pointer: coarse)').matches) return;
+        if ((e.target as Element).closest('a') || window.getSelection()?.toString()) return;
+        // Once removed, the bubble would count as a click outside the section, which folds the whole group
+        e.stopPropagation();
+        close();
+    });
+
     /** Also scrolls so the bubble, which sits above its item, is fully visible. */
     const showAndReveal = (item: HTMLElement): void => {
         show(item);
-        requestAnimationFrame(() => {
-            const itemRect = item.getBoundingClientRect();
-            const bubbleRect = bubble.getBoundingClientRect();
-            scrollIntoView(item, {
-                rect: {
-                    top: Math.min(itemRect.top, bubbleRect.top),
-                    bottom: Math.max(itemRect.bottom, bubbleRect.bottom)
-                }
-            });
+        if (activeItem !== item) return;
+
+        // By its height above the item, which stays the same if it is closed on the way
+        const rise = item.getBoundingClientRect().top - bubble.getBoundingClientRect().top;
+        reveal(item, () => {
+            const { top, bottom } = item.getBoundingClientRect();
+            return { top: top - rise, bottom };
         });
     };
 
@@ -90,13 +101,11 @@ export function createPopup<T>({ load, keyAttribute, render }: PopupOptions<T>):
             void fetchData();
         },
         close,
-        closeIfHidden: (): void => {
-            if (!activeItem) return;
-            const itemRect = activeItem.getBoundingClientRect();
-            const bubbleRect = bubble.getBoundingClientRect();
-            if (isScrolledOut(activeItem, { top: Math.min(itemRect.top, bubbleRect.top), bottom: itemRect.bottom }))
-                close();
-        },
+        openSpan: (): Span | null =>
+            activeItem && {
+                top: bubble.getBoundingClientRect().top,
+                bottom: activeItem.getBoundingClientRect().bottom
+            },
         toggle: (item: HTMLElement): void => {
             const wasOpen = item === activeItem || item === pendingItem;
             close();

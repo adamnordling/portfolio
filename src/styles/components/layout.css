@@ -205,6 +205,19 @@
             content-visibility: auto;
             contain-intrinsic-size: 0 auto 800px;
         }
+
+        /* Skipping sections only helps the start. Set in scroll.ts once the page has loaded: from then on none
+           changes height or shows up late during a scroll. Contained as before, to paint in the same order */
+        :where(:root.is-settled) :is(.section-edu, .section-skills, .section-activity, .right-panel) {
+            content-visibility: visible;
+            contain: content;
+        }
+    }
+
+    /* What closes out of sight does so at once. Set in scroll.ts */
+    .is-instant,
+    .is-instant * {
+        transition: none !important;
     }
 }
 /* eslint-enable css/no-invalid-properties */

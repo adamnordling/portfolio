@@ -1,18 +1,11 @@
-import { on, qs, qsa, isTwoPanel, onScrolledOut, scrollBehavior, scrollIntoView } from '../utils/dom';
+import { on, qs, qsa, isTwoPanel } from '../utils/dom';
+import { foldOncePassed, reveal } from '../utils/scroll';
 
-/** Matches the description's 450ms expand transition, so the final height can be measured. */
+/** Matches the description's 450ms expand transition. */
 const EXPAND_SETTLE_MS = 460;
 
 /** On desktop, a pointer this far from an open card means it is no longer being read. */
 const LEAVE_DISTANCE = 500;
-
-/** Scrolls back to the title if it is above the screen, so the text is read from its start. */
-function revealTitle(card: HTMLElement): void {
-    const title = qs('h3', card);
-    if (isTwoPanel() || !title || title.getBoundingClientRect().top >= 0) return;
-
-    title.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
-}
 
 /** "Read more" on the project cards. */
 export function initProjectText(): void {
@@ -31,16 +24,19 @@ export function initProjectText(): void {
         grid.classList.add('is-held');
     };
 
-    /** Waits for the fold to finish: until then the row is still as tall as the open card. */
     const releaseHeights = (): void => {
         clearTimeout(releaseTimer);
-        releaseTimer = setTimeout(() => {
-            if (cards.some(({ card }) => card.classList.contains('is-expanded'))) return;
-            grid?.classList.remove('is-held');
-            cards.forEach(({ card }) => {
-                card.style.minHeight = '';
-            });
-        }, EXPAND_SETTLE_MS);
+        if (cards.some(({ card }) => card.classList.contains('is-expanded'))) return;
+        grid?.classList.remove('is-held');
+        cards.forEach(({ card }) => {
+            card.style.minHeight = '';
+        });
+    };
+
+    /** Until the fold has finished, the row is still as tall as the open card. */
+    const releaseAfterFold = (): void => {
+        clearTimeout(releaseTimer);
+        releaseTimer = setTimeout(releaseHeights, EXPAND_SETTLE_MS);
     };
 
     qsa('.app-card').forEach(card => {
@@ -53,7 +49,7 @@ export function initProjectText(): void {
         const setExpanded = (expanded: boolean): void => {
             if (card.classList.contains('is-expanded') === expanded) return;
             if (expanded) holdHeights();
-            else releaseHeights();
+            else releaseAfterFold();
             card.classList.toggle('is-expanded', expanded);
             button.setAttribute('aria-expanded', String(expanded));
         };
@@ -72,14 +68,10 @@ export function initProjectText(): void {
 
         const toggle = (): void => {
             const expanded = !card.classList.contains('is-expanded');
+            if (expanded) reveal(card);
+            // On phones the title can be above the screen when the text folds
+            else if (!isTwoPanel()) reveal(qs('h3', card) ?? card);
             setExpanded(expanded);
-            if (!expanded) {
-                revealTitle(card);
-                return;
-            }
-            setTimeout(() => {
-                scrollIntoView(card, { pinTop: true });
-            }, EXPAND_SETTLE_MS);
         };
 
         // Anywhere from the title to "Read more" works
@@ -91,10 +83,17 @@ export function initProjectText(): void {
             toggle();
         });
 
-        // Close once scrolled out of view, in either direction, like the bio
-        onScrolledOut(card, () => {
-            setExpanded(false);
-        });
+        foldOncePassed(
+            card,
+            () => card.classList.contains('is-expanded'),
+            atOnce => {
+                setExpanded(false);
+                if (!atOnce) return;
+                // There is no transition to wait for
+                releaseHeights();
+                measure();
+            }
+        );
 
         cards.push({ card, setExpanded });
     });

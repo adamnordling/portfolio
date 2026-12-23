@@ -79,8 +79,9 @@
         top: 0;
         left: 0;
         width: 100vw;
-        /* Matches innerHeight, which the sand is drawn at, also while a phone shows its address bar */
-        height: 100dvh;
+        /* The window without a phone's address bar. It stays the same when that comes and goes during a scroll,
+           where a changing height would stretch and redraw the sand */
+        height: 100lvh;
         /* Keeps the grains crisp on high-density screens */
         image-rendering: pixelated;
         z-index: -1;

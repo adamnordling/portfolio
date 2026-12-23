@@ -495,8 +495,13 @@ export function initCanvasBackground(): void {
 
     function updateBounds(): void {
         if (!canvas) return;
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
+        // Not innerHeight: that follows a phone's address bar, and redrawing the sand for it shows during a scroll
+        const { innerWidth } = window;
+        const { clientHeight } = canvas;
+        if (innerWidth === width && clientHeight === height) return;
+
+        width = canvas.width = innerWidth;
+        height = canvas.height = clientHeight;
         columns = mask.width = Math.ceil(width / MASK_CELL);
         rows = mask.height = Math.ceil(height / MASK_CELL);
 
@@ -559,7 +564,9 @@ export function initCanvasBackground(): void {
     /** Text runs all over a single column, so there it is only kept track of while sand moves. */
     function dimTrailNearText(): void {
         if (isTwoPanel(width)) return;
-        if (measuredScrollY === null || Math.abs(window.scrollY - measuredScrollY) > height / 2) {
+        // Until the page has settled, sections further down were not laid out when measured. See settleLayout
+        const hasAll = document.documentElement.classList.contains('is-settled');
+        if (measuredScrollY === null || (!hasAll && Math.abs(window.scrollY - measuredScrollY) > height / 2)) {
             cacheDocumentExclusions();
         } else if (window.scrollY !== maskedScrollY) {
             updateViewportExclusionsMath();
@@ -612,7 +619,9 @@ export function initCanvasBackground(): void {
         childList: true,
         attributeFilter: ['class', 'style', 'hidden']
     });
-    new MutationObserver(scheduleMeasure).observe(document.documentElement, { attributeFilter: ['lang', 'style'] });
+    new MutationObserver(scheduleMeasure).observe(document.documentElement, {
+        attributeFilter: ['class', 'lang', 'style']
+    });
     contentContainer.addEventListener('transitionend', e => {
         // Hover fades repaint without moving anything, and transforms never move the page's text
         if (!/color$|^(box-shadow|opacity|filter|transform)$/.test(e.propertyName)) scheduleMeasure();

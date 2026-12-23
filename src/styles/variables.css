@@ -52,4 +52,11 @@
             --border-color: #c8c5be;
         }
     }
+
+    /* Floor for small text on phones, used as max(<size>, var(--fs-min, 0px)). The font size lint rule asks for it */
+    @media (max-width: 768px) {
+        :root {
+            --fs-min: 0.75rem;
+        }
+    }
 }

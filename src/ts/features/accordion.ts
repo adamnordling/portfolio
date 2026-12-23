@@ -1,4 +1,5 @@
-import { qs, qsa, on, isTwoPanel, isAutoScrolling, onScrolledOut, scrollIntoView } from '../utils/dom';
+import { qs, qsa, on } from '../utils/dom';
+import { closeOncePassed, foldOncePassed, isAutoScrolling, isOutOfPanel, reveal } from '../utils/scroll';
 import type { Popup } from './popup';
 
 interface AccordionOptions {
@@ -7,17 +8,15 @@ interface AccordionOptions {
     headerSelector: string;
     itemSelector: string;
     popup: Popup;
-    /** For a list that ends up partly in view at the bottom, though the visitor has scrolled past it. */
+    /** For a list that ends up partly in view at the bottom of its panel, though the visitor has scrolled past it. */
     closeAtBottom?: boolean;
 }
 
-/** Matches the groups' 280ms expand transition, so the final height can be measured. */
-const EXPAND_SETTLE_MS = 300;
 const ACCORDION_OPEN_EVENT = 'accordion:open';
 
 /**
  * A list of collapsible groups, one open at a time, whose items open a popup.
- * Closes on Escape, outside clicks, when another accordion opens, and when scrolled off a single column layout.
+ * Closes on Escape, outside clicks, when another accordion opens, and when scrolled past.
  */
 export function initAccordion({
     section,
@@ -58,14 +57,12 @@ export function initAccordion({
         if (header && group) {
             e.stopPropagation();
             const wasExpanded = group.classList.contains('is-expanded');
+            if (!wasExpanded) reveal(group);
             collapse();
             if (!wasExpanded) {
                 group.classList.add('is-expanded');
                 header.setAttribute('aria-expanded', 'true');
                 section.dispatchEvent(new Event(ACCORDION_OPEN_EVENT, { bubbles: true }));
-                setTimeout(() => {
-                    scrollIntoView(group);
-                }, EXPAND_SETTLE_MS);
             }
             return;
         }
@@ -96,32 +93,23 @@ export function initAccordion({
         if (group) qs(headerSelector, group)?.focus();
     });
 
-    // At the very bottom the list can still be partly in view, so the observer below would not fire
-    const collapseAtBottom = ({ scrollTop, clientHeight, scrollHeight }: Element): void => {
-        if (closeAtBottom && scrollTop > 0 && scrollTop + clientHeight >= scrollHeight - 2) collapse();
-    };
-
-    window.addEventListener(
-        'scroll',
-        () => {
-            if (isTwoPanel() || isAutoScrolling()) return;
-            popup.closeIfHidden();
-            collapseAtBottom(document.documentElement);
-        },
-        { passive: true }
-    );
-
-    const panel = section.closest('.left-panel');
+    // Only the desktop panel scrolls by itself
+    const panel = section.closest<HTMLElement>('.left-panel');
     panel?.addEventListener(
         'scroll',
         () => {
             // Our own reveal scroll must not close what it just revealed
             if (isAutoScrolling()) return;
-            popup.closeIfHidden();
-            collapseAtBottom(panel);
+            const open = popup.openSpan();
+            if (open && isOutOfPanel(panel, open)) popup.close();
+
+            // At the very bottom the list can still be partly in view, so it would not fold by itself
+            const { scrollTop, clientHeight, scrollHeight } = panel;
+            if (closeAtBottom && scrollTop > 0 && scrollTop + clientHeight >= scrollHeight - 2) collapse();
         },
         { passive: true }
     );
 
-    onScrolledOut(section, collapse);
+    closeOncePassed(section, popup.openSpan, popup.close);
+    foldOncePassed(section, () => qs(`${groupSelector}.is-expanded`, section) !== null, collapse);
 }

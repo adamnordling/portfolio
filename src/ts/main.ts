@@ -16,6 +16,7 @@ import { initCardTilt } from './features/tilt';
 import { initTooltips } from './features/tooltip';
 import { loadGitHubActivity } from './services/github';
 import { whenIdle } from './utils/dom';
+import { settleLayout } from './utils/scroll';
 
 document.addEventListener('DOMContentLoaded', () => {
     // 1. Critical visual setup
@@ -41,6 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
         initBackToTop();
         initKeyboard();
         initTooltips();
+        whenIdle(settleLayout);
     });
 
     initLazyGitHubActivity();

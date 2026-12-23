@@ -1,4 +1,5 @@
-import { qs, qsa, on, isTwoPanel, scrollBehavior } from '../utils/dom';
+import { qs, qsa, on, isTwoPanel } from '../utils/dom';
+import { glideToTop } from '../utils/scroll';
 
 /** Skip link and "Top" links: scrolls the window and, on desktop, both panels. */
 export function initBackToTop(): void {
@@ -8,12 +9,8 @@ export function initBackToTop(): void {
     qsa('a[href="#main-content"], a[href="#top"], .return-to-top').forEach(link => {
         on(link, 'click', (e: MouseEvent) => {
             e.preventDefault();
-            window.scrollTo({ top: 0, behavior: scrollBehavior() });
-            if (isTwoPanel()) {
-                panels.forEach(panel => {
-                    panel.scrollTo({ top: 0, behavior: scrollBehavior() });
-                });
-            }
+            glideToTop(document.documentElement);
+            if (isTwoPanel()) panels.forEach(glideToTop);
             mainContent?.focus({ preventScroll: true });
         });
     });

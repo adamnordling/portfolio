@@ -6,8 +6,8 @@
         left: 45px;
         width: 320px;
         z-index: 99999;
-        /* Scrolling a bubble to its end must not scroll the page behind it */
-        overscroll-behavior: contain;
+        /* A tap on it closes it, see popup.ts */
+        -webkit-tap-highlight-color: transparent;
     }
 
     /* Triangle pointer, pointing down */
@@ -92,8 +92,15 @@
     .bubble-body {
         max-height: min(360px, 55vh);
         overflow-y: auto;
-        overscroll-behavior: contain;
         scrollbar-width: thin;
+    }
+
+    /* On one column nothing scrolls inside the bubble, so a finger on it always scrolls the page */
+    @media (max-width: 1250px) {
+        .bubble-body {
+            max-height: none;
+            overflow: visible;
+        }
     }
 
     .course-bubble-title {

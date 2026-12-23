@@ -119,8 +119,6 @@
     .app-content h3 {
         font-size: 1.1rem;
         margin-bottom: 8px;
-        /* Where "Read more" scrolls to: below the fixed corner buttons */
-        scroll-margin-top: 72px;
         font-weight: 600;
         user-select: text;
         -webkit-user-select: text;
@@ -250,8 +248,9 @@
     }
 
     @media (hover: none), (max-width: 900px) {
+        /* Not a filter that changes nothing: phones would still apply it at every frame of a scroll */
         .app-img-container img {
-            filter: grayscale(0%) opacity(1);
+            filter: none;
         }
 
         .app-card:active {

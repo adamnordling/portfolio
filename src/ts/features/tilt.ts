@@ -1,4 +1,4 @@
-import { qs, on, prefersReducedMotion } from '../utils/dom';
+import { qs, on, prefersReducedMotion, restingRect } from '../utils/dom';
 
 /** Tilts the portrait towards a hovering mouse or a pressing finger. */
 export function initCardTilt(): void {
@@ -12,7 +12,6 @@ export function initCardTilt(): void {
     const cardContainer: HTMLElement = container;
     const cardElement: HTMLElement = card;
 
-    let containerRect: DOMRect | null = null;
     let mouseX = 0;
     let mouseY = 0;
     let isHovering = false;
@@ -20,33 +19,19 @@ export function initCardTilt(): void {
 
     // For touch, enter and leave come with the press and the release, or when a scroll takes over
     on(cardContainer, 'pointerenter', () => {
-        containerRect = cardContainer.getBoundingClientRect();
         isHovering = true;
         cardElement.style.transition = 'transform 120ms ease-out, box-shadow 200ms ease-out';
     });
 
-    on(
-        window,
-        'resize',
-        () => {
-            if (isHovering) {
-                containerRect = cardContainer.getBoundingClientRect();
-            }
-        },
-        { passive: true }
-    );
-
     function updateTilt(): void {
         if (!isHovering) return;
 
-        if (!containerRect) {
-            containerRect = cardContainer.getBoundingClientRect();
-        }
-
-        const x = mouseX - containerRect.left;
-        const y = mouseY - containerRect.top;
-        const centerX = containerRect.width / 2;
-        const centerY = containerRect.height / 2;
+        // Measured every time, as the page can move under a pointer that stays on the portrait
+        const { left, top, width, height } = restingRect(cardContainer);
+        const x = mouseX - left;
+        const y = mouseY - top;
+        const centerX = width / 2;
+        const centerY = height / 2;
 
         const rotateX = -((y - centerY) / centerY) * 10;
         const rotateY = ((x - centerX) / centerX) * 10;
@@ -81,7 +66,6 @@ export function initCardTilt(): void {
 
     on(cardContainer, 'pointerleave', () => {
         isHovering = false;
-        containerRect = null;
         if (rafId !== null) {
             cancelAnimationFrame(rafId);
             rafId = null;

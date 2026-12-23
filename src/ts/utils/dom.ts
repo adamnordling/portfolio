@@ -34,6 +34,14 @@ export function on(
     element.addEventListener(event, handler, options);
 }
 
+/** Where an element sits in the window, without its own transforms: a spin would give another answer every frame. */
+export function restingRect(element: HTMLElement): DOMRect {
+    const parent = element.offsetParent?.getBoundingClientRect();
+    const left = (parent?.left ?? 0) + element.offsetLeft;
+    const top = (parent?.top ?? 0) + element.offsetTop;
+    return new DOMRect(left, top, element.offsetWidth, element.offsetHeight);
+}
+
 /** Runs work that can wait until the page has settled. */
 export function whenIdle(callback: () => void): void {
     if ('requestIdleCallback' in window) {

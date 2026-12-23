@@ -4,8 +4,8 @@
   "description": "Software Engineer specializing in Machine Learning, Web Architecture, and Security.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#080808",
-  "theme_color": "#080808",
+  "background_color": "#121212",
+  "theme_color": "#121212",
   "icons": [
     {
       "src": "./assets/favicons/android-chrome-192x192.png",

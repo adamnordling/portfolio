@@ -1,9 +1,9 @@
 @layer base {
     /* Black sand: warm greys on near black, and the colour of sand as the accent */
     :root {
-        --bg-color: #080808;
-        --card-bg: #131210;
-        --border-color: #2e2b26;
+        --bg-color: #0e0e0e;
+        --card-bg: #191816;
+        --border-color: #34312c;
         --text-primary: #e8e4dc;
         --text-secondary: #bdb8ae;
         --text-muted: #8f8a80;
@@ -11,7 +11,7 @@
         /* Behind the row or project under the mouse */
         --hover-tint: color-mix(in srgb, #e8e4dc 10%, transparent);
         /* The same shade without letting anything through */
-        --hover-solid: color-mix(in srgb, #e8e4dc 10%, #080808);
+        --hover-solid: color-mix(in srgb, #e8e4dc 10%, var(--bg-color));
         color-scheme: dark;
 
         --font-default: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -25,16 +25,32 @@
 
     /* The same beach in daylight. The ground is nearly neutral, like the black: a beige one turns everything yellow */
     body.light-theme {
-        --bg-color: #f5f4f1;
-        --card-bg: #f9f8f5;
-        --border-color: #d6d3cc;
+        --bg-color: #edece9;
+        --card-bg: #f1f0ed;
+        --border-color: #cecbc4;
         --text-primary: #151412;
         --text-secondary: #383632;
         --text-muted: #595650;
         --accent: #8a4b14;
         --hover-tint: color-mix(in srgb, #151412 7%, transparent);
-        --hover-solid: color-mix(in srgb, #151412 7%, #f5f4f1);
+        --hover-solid: color-mix(in srgb, #151412 7%, var(--bg-color));
         color-scheme: light;
+    }
+
+    /* Phone and tablet screens show near black darker and near white brighter than most monitors do,
+       and their sand is fainter. A little less of both looks the same there */
+    @media (pointer: coarse) {
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1d1c1a;
+            --border-color: #383530;
+        }
+
+        body.light-theme {
+            --bg-color: #e7e6e3;
+            --card-bg: #ebeae7;
+            --border-color: #c8c5be;
+        }
     }
 
     /* Floor for small text on phones, used as max(<size>, var(--fs-min, 0px)) */

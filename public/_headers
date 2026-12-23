@@ -7,7 +7,7 @@
   Cross-Origin-Embedder-Policy: credentialless
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   Permissions-Policy: accelerometer=(), autoplay=(), camera=(), clipboard-read=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), hid=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=(), browsing-topics=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-qSCbYCyR6f1s7BMayDcCFtwI36dcVi40jrnVH2Xo7kU=' 'sha256-rD82Q35sVwdLTAbAsX9DQnhm/npHxtA6dgp/S6c37GE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com; frame-src 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://github.com; upgrade-insecure-requests;
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-qSCbYCyR6f1s7BMayDcCFtwI36dcVi40jrnVH2Xo7kU=' 'sha256-Wd2eQUf78SCqD8BQe8oR/un8J/XJUw/jKjcm93on0B0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com; frame-src 'self'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://github.com; upgrade-insecure-requests;
   Cache-Control: public, max-age=0, must-revalidate
   Server-Timing: cfEdge;desc="Cloudflare Edge"
 

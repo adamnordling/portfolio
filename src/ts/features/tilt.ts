@@ -2,8 +2,6 @@ import { qs, on, prefersReducedMotion } from '../utils/dom';
 
 /** Tilts the portrait towards a hovering mouse or a pressing finger. */
 export function initCardTilt(): void {
-    if (prefersReducedMotion()) return;
-
     const container = qs('.profile-card-container');
     const card = qs('.profile-card-inner');
     const spotlight = qs('.spotlight');
@@ -68,6 +66,7 @@ export function initCardTilt(): void {
     }
 
     const track = (e: PointerEvent): void => {
+        if (prefersReducedMotion()) return;
         // Tapping the menu below the portrait must not swing it away under the finger
         if (e.pointerType !== 'mouse' && (e.target as Element).closest('.profile-img-menu')) return;
 

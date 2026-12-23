@@ -48,8 +48,9 @@ export function isTwoPanel(width = window.innerWidth): boolean {
     return width > 1250;
 }
 
+/** The visitor's choice with the header button, or else their system's setting. See core/theme.ts. */
 export function prefersReducedMotion(): boolean {
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return document.documentElement.dataset.motion !== 'on';
 }
 
 /** For scripted scrolling: an explicit `smooth` would override the stylesheet. */

@@ -1,4 +1,4 @@
-import { qs, qsa, on } from '../utils/dom';
+import { qs, qsa, on, prefersReducedMotion } from '../utils/dom';
 import { readStorage, writeStorage } from '../utils/storage';
 
 type FontType = 'default' | 'serif' | 'monospace';
@@ -12,7 +12,7 @@ const FONTS: Record<FontType, string> = {
     monospace: 'var(--font-mono)'
 };
 
-/** The inline theme script has already set the theme to start with, before the first paint. */
+/** The inline theme script has already set the theme, font and animations to start with, before the first paint. */
 export function initTheme(): void {
     on(qs('.theme-toggle'), 'click', () => {
         toggleTheme();
@@ -21,12 +21,18 @@ export function initTheme(): void {
     on(qs('.font-toggle'), 'click', cycleFont);
     restoreFont();
 
-    // Back and Forward can show this page as it was left, before another page changed the theme or font
+    on(qs('.motion-toggle'), 'click', toggleMotion);
+    restoreMotion();
+    // The system's setting can change while the page is open
+    window.matchMedia(REDUCED_MOTION).addEventListener('change', restoreMotion);
+
+    // Back and Forward can show this page as it was left, before another page changed the theme, font or animations
     on(window, 'pageshow', e => {
         if (!e.persisted) return;
         const saved = readStorage('site_theme');
         if (saved && (saved !== 'dark') !== isLightTheme()) applyTheme(saved !== 'dark');
         restoreFont();
+        restoreMotion();
     });
 }
 
@@ -69,4 +75,25 @@ function cycleFont(): void {
 function restoreFont(): void {
     const saved = readStorage('site_font');
     if (isFontType(saved) && saved !== currentFont) applyFont(saved);
+}
+
+const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
+
+/** The stylesheet and `prefersReducedMotion` both go by this attribute. */
+function applyMotion(isOn: boolean): void {
+    document.documentElement.dataset.motion = isOn ? 'on' : 'off';
+    qs('.motion-toggle')?.setAttribute('aria-pressed', String(isOn));
+    window.dispatchEvent(new Event('site:motionchange'));
+}
+
+function toggleMotion(): void {
+    const isOn = prefersReducedMotion();
+    // Saved only when chosen, like the theme
+    writeStorage('site_motion', isOn ? 'on' : 'off');
+    applyMotion(isOn);
+}
+
+function restoreMotion(): void {
+    const saved = readStorage('site_motion');
+    applyMotion(saved ? saved === 'on' : !window.matchMedia(REDUCED_MOTION).matches);
 }

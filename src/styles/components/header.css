@@ -59,6 +59,12 @@
         display: block;
     }
 
+    /* Like the theme's, the icon shows what a click does */
+    :root[data-motion='on'] .play-icon,
+    :root:not([data-motion='on']) .pause-icon {
+        display: none;
+    }
+
     .skip-link {
         position: fixed;
         top: -100px;
@@ -90,10 +96,13 @@
             left: 16px;
         }
 
-        /* Theme on the left, language on the right. The font choice is for larger screens */
+        /* Theme on the left, language and animations on the right. The font choice is for larger screens */
         .header-controls {
             width: 100%;
-            justify-content: space-between;
+        }
+
+        .theme-toggle {
+            margin-right: auto;
         }
 
         .font-toggle {

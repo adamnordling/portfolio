@@ -787,11 +787,9 @@ export function initCanvasBackground(): void {
         drawMoving(ctx, sand);
     }
 
-    if (prefersReducedMotion()) return;
-
     const movePointer = ({ clientX, clientY }: MouseEvent | Touch, reach: number): void => {
         // Behind the open CV, every frame would also redraw the blur over the whole window
-        if (isModalOpen()) {
+        if (prefersReducedMotion() || isModalOpen()) {
             liftPointer();
             return;
         }
@@ -837,4 +835,11 @@ export function initCanvasBackground(): void {
     );
     on(window, 'touchend', liftPointer, { passive: true });
     on(window, 'touchcancel', liftPointer, { passive: true });
+
+    // Turned off: the trail is gone at once instead of settling
+    window.addEventListener('site:motionchange', () => {
+        liftPointer();
+        moving.clear();
+        draw();
+    });
 }

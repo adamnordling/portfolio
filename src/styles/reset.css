@@ -138,17 +138,17 @@
 
 /* Here so the standalone pages get it too. Same layer as before, so the cascade is unchanged */
 @layer responsive {
-    /* No movement for those who ask for none. Not zero, so animationend and transitionend still fire */
-    @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
-            animation-delay: 0s !important;
-            animation-duration: 0.01ms !important;
-            animation-iteration-count: 1 !important;
-            transition-delay: 0s !important;
-            transition-duration: 0.01ms !important;
-            scroll-behavior: auto !important;
-        }
+    /* No movement until the inline theme script allows it: the visitor's choice, or else their system's setting.
+       Not zero, so animationend and transitionend still fire */
+    :root:not([data-motion='on']),
+    :root:not([data-motion='on']) *,
+    :root:not([data-motion='on']) *::before,
+    :root:not([data-motion='on']) *::after {
+        animation-delay: 0s !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-delay: 0s !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }

@@ -26,8 +26,10 @@ export const LANG_SCRIPT = `<script>
 export const THEME_SCRIPT = `<script>
             (function () {
                 let t = null;
+                let a = null;
                 try {
                     t = localStorage.getItem('site_theme');
+                    a = localStorage.getItem('site_motion');
                     const f = localStorage.getItem('site_font');
                     const v = f === 'serif' ? '--font-serif' : f === 'monospace' ? '--font-mono' : '';
                     if (v) document.documentElement.style.setProperty('--font-stack', 'var(' + v + ')');
@@ -38,6 +40,9 @@ export const THEME_SCRIPT = `<script>
                 // The browser's own bar follows the site's theme, not the system's
                 const c = dark ? '${THEME_COLOR.dark}' : '${THEME_COLOR.light}';
                 document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', c));
+                // Animations, without a saved choice: the system's setting
+                const on = a ? a === 'on' : !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                document.documentElement.dataset.motion = on ? 'on' : 'off';
             })();
         </script>`;
 
@@ -103,6 +108,44 @@ export const HEADER = `<header class="site-header" role="banner" aria-label="Sit
                     data-sv-title="Typsnitt"
                 >
                     Aa
+                </button>
+                <button
+                    class="header-btn motion-toggle"
+                    type="button"
+                    aria-label="Animations"
+                    data-sv-aria-label="Animationer"
+                    aria-pressed="false"
+                    title="Animations"
+                    data-sv-title="Animationer"
+                >
+                    <svg
+                        class="pause-icon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <path d="M8 5v14M16 5v14"></path>
+                    </svg>
+                    <svg
+                        class="play-icon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <path d="M7 4l13 8-13 8z"></path>
+                    </svg>
                 </button>
             </div>
         </header>`;

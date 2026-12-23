@@ -77,6 +77,20 @@ interface MovingGrain {
     shine: number;
 }
 
+/** How the sand moves under what pushes it. */
+interface Feel {
+    /** How far from the pointer it is pushed, and how hard. */
+    reach: number;
+    power: number;
+    /** Speed kept per 60th of a second. */
+    drag: number;
+    /** The pull back home, lower for a longer trail. Weaker near the pointer, so the trail fades slowly towards it. */
+    pullNear: number;
+    pullFar: number;
+    /** Above this share of `maxMoving`, the oldest grains ease home and make room for new ones. 1 for never. */
+    roomFrom: number;
+}
+
 /** Cells along each side of the repeated square. */
 const TILE_CELLS = 128;
 
@@ -106,16 +120,14 @@ const LIGHT_SAND: SandLook = {
     maxMoving: 12000
 };
 
-/** How far from the pointer sand is pushed. A thumb covers more than a cursor. */
-const MOUSE_REACH = 26;
-const THUMB_REACH = 42;
+const MOUSE: Feel = { reach: 26, power: 1, drag: 0.86, pullNear: 0.0035, pullFar: 0.01, roomFrom: 1 };
+// A thumb covers more than a cursor, and a scroll is one quick flick. The sand drifts out and back slowly,
+// so there is still a trail to see once the thumb is gone
+const THUMB: Feel = { reach: 42, power: 0.43, drag: 0.94, pullNear: 0.0004, pullFar: 0.0009, roomFrom: 0.55 };
+/** The part of the way home that grains making room move per 60th of a second. A stronger pull would overshoot. */
+const EASE_HOME = 0.1;
 /** Movement beyond this per frame pushes no harder. */
 const MAX_PUSH = 30;
-/** Speed kept per 60th of a second. */
-const DRAG = 0.86;
-/** The pull back home, lower for a longer trail. Weaker near the pointer, so the trail fades slowly towards it. */
-const PULL_NEAR = 0.0035;
-const PULL_FAR = 0.01;
 /** Pixels from the pointer to where the full pull applies. */
 const NEAR_ZONE = 350;
 const FRAME_MS = 1000 / 60;
@@ -233,8 +245,8 @@ export function initCanvasBackground(): void {
     let pushedTo: Point | null = null;
     /** Where the trail ends. Unlike the pointer it stays when that leaves, as the sand still has to settle. */
     let trailHead: Point = { x: 0, y: 0 };
-    let pushReach = MOUSE_REACH;
-    /** By cell, so each grain is in here once. */
+    let feel = MOUSE;
+    /** By cell, so each grain is in here once. The longest since pushed come first. */
     const moving = new Map<number, MovingGrain>();
     let frameId: number | null = null;
     let lastFrame = 0;
@@ -638,11 +650,13 @@ export function initCanvasBackground(): void {
         pushedTo = pointer;
 
         const { spacing, maxMoving } = sand;
-        const push = Math.min(length, MAX_PUSH);
-        const firstColumn = Math.max(0, Math.floor((Math.min(from.x, pointer.x) - pushReach) / spacing));
-        const endColumn = Math.ceil(Math.min(width, Math.max(from.x, pointer.x) + pushReach) / spacing);
-        const firstRow = Math.max(0, Math.floor((Math.min(from.y, pointer.y) - pushReach) / spacing));
-        const endRow = Math.ceil(Math.min(height, Math.max(from.y, pointer.y) + pushReach) / spacing);
+        const { reach, power, roomFrom } = feel;
+        const oldest = moving.keys();
+        const push = Math.min(length, MAX_PUSH) * power;
+        const firstColumn = Math.max(0, Math.floor((Math.min(from.x, pointer.x) - reach) / spacing));
+        const endColumn = Math.ceil(Math.min(width, Math.max(from.x, pointer.x) + reach) / spacing);
+        const firstRow = Math.max(0, Math.floor((Math.min(from.y, pointer.y) - reach) / spacing));
+        const endRow = Math.ceil(Math.min(height, Math.max(from.y, pointer.y) + reach) / spacing);
 
         for (let row = firstRow; row < endRow; row++) {
             for (let column = firstColumn; column < endColumn; column++) {
@@ -656,20 +670,25 @@ export function initCanvasBackground(): void {
                 const sideX = homeX - from.x - passed * moveX;
                 const sideY = homeY - from.y - passed * moveY;
                 // Most grains in the box around a fast, slanted movement are out of reach
-                if (sideX * sideX + sideY * sideY >= pushReach * pushReach) continue;
+                if (sideX * sideX + sideY * sideY >= reach * reach) continue;
                 const distance = lengthOf(sideX, sideY);
-                const force = 1 - distance / pushReach;
+                const force = 1 - distance / reach;
                 // By chance, so the trail gets loose edges
                 if (Math.random() > force) continue;
 
                 const cell = row * 65536 + column;
                 let grain = moving.get(cell);
-                if (!grain) {
-                    if (moving.size >= maxMoving) continue;
+                if (grain) {
+                    moving.delete(cell);
+                } else {
+                    if (moving.size >= maxMoving) {
+                        if (roomFrom === 1) continue;
+                        moving.delete(oldest.next().value ?? -1);
+                    }
                     const shine = sand.shine[tileCell] ?? 0;
                     grain = { homeX, homeY, x: homeX, y: homeY, speedX: 0, speedY: 0, shine };
-                    moving.set(cell, grain);
                 }
+                moving.set(cell, grain);
                 const carried = (push * force * (0.02 + 0.13 * Math.random())) / length;
                 const spread = (push * 0.05 * Math.random()) / Math.max(distance, 1);
                 grain.speedX += moveX * carried + sideX * spread;
@@ -680,14 +699,20 @@ export function initCanvasBackground(): void {
 
     /** Slows the moving grains down and draws them back to where they lay, the far end of the trail first. */
     function settleSand(frames: number): void {
-        const drag = DRAG ** frames;
+        const { pullNear, pullFar, roomFrom } = feel;
+        const drag = feel.drag ** frames;
+        let surplus = moving.size - (sand?.maxMoving ?? 0) * roomFrom;
         for (const [cell, grain] of moving) {
             const distance = lengthOf(grain.x - trailHead.x, grain.y - trailHead.y);
-            const pull = (PULL_NEAR + (PULL_FAR - PULL_NEAR) * Math.min(1, distance / NEAR_ZONE)) * frames;
+            const pull = (pullNear + (pullFar - pullNear) * Math.min(1, distance / NEAR_ZONE)) * frames;
             grain.speedX = grain.speedX * drag + (grain.homeX - grain.x) * pull;
             grain.speedY = grain.speedY * drag + (grain.homeY - grain.y) * pull;
             grain.x += grain.speedX * frames;
             grain.y += grain.speedY * frames;
+            if (surplus-- > 0) {
+                grain.x += (grain.homeX - grain.x) * EASE_HOME * frames;
+                grain.y += (grain.homeY - grain.y) * EASE_HOME * frames;
+            }
 
             const isHome = lengthOf(grain.x - grain.homeX, grain.y - grain.homeY) < 0.6;
             if (isHome && lengthOf(grain.speedX, grain.speedY) < 0.1) moving.delete(cell);
@@ -787,21 +812,22 @@ export function initCanvasBackground(): void {
         drawMoving(ctx, sand);
     }
 
-    const movePointer = ({ clientX, clientY }: MouseEvent | Touch, reach: number): void => {
+    const movePointer = ({ clientX, clientY }: MouseEvent | Touch, by: Feel): void => {
         // Behind the open CV, every frame would also redraw the blur over the whole window
         if (prefersReducedMotion() || isModalOpen()) {
             liftPointer();
             return;
         }
         pointer = trailHead = { x: clientX, y: clientY };
-        pushReach = reach;
+        feel = by;
         requestFrame();
     };
     on(
         window,
-        'mousemove',
-        (e: MouseEvent) => {
-            movePointer(e, MOUSE_REACH);
+        'pointermove',
+        (e: PointerEvent) => {
+            // Not mousemove: a tap sends one too, which would end the slow trail of the thumb
+            if (e.pointerType !== 'touch') movePointer(e, MOUSE);
         },
         { passive: true }
     );
@@ -810,7 +836,7 @@ export function initCanvasBackground(): void {
         'touchmove',
         (e: TouchEvent) => {
             const touch = e.touches[0];
-            if (touch) movePointer(touch, THUMB_REACH);
+            if (touch) movePointer(touch, THUMB);
         },
         { passive: true }
     );
@@ -825,16 +851,23 @@ export function initCanvasBackground(): void {
     on(
         window,
         'touchstart',
-        () => {
-            // A tap also sends a mousemove, which must not be joined to the next touch
+        (e: TouchEvent) => {
             liftPointer();
+            // The first move only comes once the thumb has gone some way
+            const touch = e.touches[0];
+            if (touch) pushedTo = { x: touch.clientX, y: touch.clientY };
             // Late images and fonts can have moved the text since the last one
             measuredScrollY = null;
         },
         { passive: true }
     );
-    on(window, 'touchend', liftPointer, { passive: true });
-    on(window, 'touchcancel', liftPointer, { passive: true });
+    // A flick is fastest at its end, and its last move is still waiting for the next frame
+    const endTouch = (): void => {
+        pushSand();
+        liftPointer();
+    };
+    on(window, 'touchend', endTouch, { passive: true });
+    on(window, 'touchcancel', endTouch, { passive: true });
 
     // Turned off: the trail is gone at once instead of settling
     window.addEventListener('site:motionchange', () => {

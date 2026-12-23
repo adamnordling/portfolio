@@ -30,12 +30,6 @@ const GLIDE_MS = 550;
 
 /** What stops the glide under way, per scroller. */
 const glides = new Map<HTMLElement, () => void>();
-let lastGlide = -Infinity;
-
-/** True while the page moves by itself and just after, so scroll listeners do not mistake it for the visitor. */
-export function isAutoScrolling(): boolean {
-    return performance.now() - lastGlide < 100;
-}
 
 /**
  * Scrolls from `from` to `to`, asking for both again at every frame. The browser's own smooth scrolling cannot be used:
@@ -55,6 +49,8 @@ function glide(scroller: HTMLElement, duration: number, aim: () => { from: numbe
         listeners.abort();
         scroller.style.removeProperty('overflow-anchor');
         glides.delete(scroller);
+        // Ending up there by a glide does not count: it would close what was just opened
+        hasReachedEnd(scroller);
     };
 
     const step = (now: number): void => {
@@ -68,7 +64,6 @@ function glide(scroller: HTMLElement, duration: number, aim: () => { from: numbe
         const start = Math.max(0, Math.min(from, limit));
         const end = Math.max(0, Math.min(to, limit));
         scroller.scrollTo({ top: start + (end - start) * eased, behavior: 'instant' });
-        lastGlide = performance.now();
 
         // A few frames more: with animations off, things still take one or two to unfold
         if (elapsed < ms + 50) frame = requestAnimationFrame(step);
@@ -114,26 +109,27 @@ export function glideToTop(scroller: HTMLElement): void {
     glide(scroller, Math.min(1100, 450 + from / 6), () => ({ from, to: 0 }));
 }
 
-/** One of these is always in view on one column. In reading order they all move alike when something above folds. */
+/** One of these is always in view. In reading order they all move alike when something above folds. */
 const LANDMARKS = '.left-panel > *, .right-header, .app-card, .mobile-footer';
 
-/** Makes a change to the page that is out of sight, without what is in sight moving. */
-function keepInPlace(change: () => void): void {
+/** Makes a change that is out of sight in its scroller, without what is in sight moving. */
+function keepInPlace(scroller: HTMLElement, change: () => void): void {
+    const view = viewOf(scroller);
     const landmark =
-        qsa(LANDMARKS).find(el => {
+        qsa(LANDMARKS, scroller).find(el => {
             const { top, bottom } = el.getBoundingClientRect();
-            return bottom > top && bottom > 0 && top < window.innerHeight;
-        }) ?? document.body;
+            return bottom > top && bottom > view.top && top < view.bottom;
+        }) ?? scroller;
 
     const before = landmark.getBoundingClientRect().top;
     change();
     const moved = landmark.getBoundingClientRect().top - before;
-    if (moved !== 0) window.scrollBy({ top: moved, behavior: 'instant' });
+    if (moved !== 0) scroller.scrollBy({ top: moved, behavior: 'instant' });
 }
 
 /** Lays out the sections the stylesheet skipped to start fast, so none changes height in the middle of a scroll. */
 export function settleLayout(): void {
-    keepInPlace(() => {
+    keepInPlace(page, () => {
         page.classList.add('is-settled');
     });
 }
@@ -143,39 +139,62 @@ interface Watched {
     /** Null while closed. */
     openSpan: () => Span | null;
     close: () => void;
+    /** Also closes at the very end of the scroll, where it can still be partly in view. */
+    alsoAtEnd: boolean;
 }
 
 const watched: Watched[] = [];
 
-/** No scrolling for this long means the page is at rest, also after a flick. */
+/** What was at its very end the last time `hasReachedEnd` looked. */
+const atEnd = new Set<HTMLElement>();
+
+/** True the first time a scroller is found at its very end, until it has been elsewhere again. */
+function hasReachedEnd(scroller: HTMLElement): boolean {
+    const { top, bottom } = viewOf(scroller);
+    if (scroller.scrollTop <= 0 || scroller.scrollTop + bottom - top < scroller.scrollHeight - 2) {
+        atEnd.delete(scroller);
+        return false;
+    }
+    const isNew = !atEnd.has(scroller);
+    atEnd.add(scroller);
+    return isNew;
+}
+
+/** No scrolling for this long means everything is at rest, also after a flick. */
 const REST_MS = 150;
 /** Phones let the page show through behind their own bars, a little beyond the window. */
-const OUT_OF_SIGHT = 100;
+const BEHIND_BARS = 100;
 
+/** Set from the first scroll until everything is at rest. */
 let restTimer: ReturnType<typeof setTimeout> | undefined;
-let isTouching = false;
+/** A finger or mouse button is down, so the visitor may still be dragging the page or a scrollbar. */
+let isHeld = false;
 
 function closePassed(): void {
-    if (isTwoPanel() || isTouching || glides.size > 0) return;
+    restTimer = undefined;
+    if (isHeld || glides.size > 0) return;
 
-    const passed = watched.filter(({ openSpan }) => {
+    const scrollers = new Set(watched.map(({ element }) => scrollerOf(element) ?? page));
+    const ended = new Set([...scrollers].filter(hasReachedEnd));
+
+    watched.forEach(({ element, openSpan, close, alsoAtEnd }) => {
         const span = openSpan();
-        if (!span) return false;
-        // Without a height it is filtered out
-        const { top, bottom } = span;
-        return top === bottom || bottom < -OUT_OF_SIGHT || top > window.innerHeight + OUT_OF_SIGHT;
-    });
-    if (passed.length === 0) return;
+        const scroller = scrollerOf(element);
+        if (!span || !scroller) return;
 
-    passed.forEach(({ element }) => {
+        const { top, bottom } = span;
+        const view = viewOf(scroller);
+        const margin = scroller === page ? BEHIND_BARS : 0;
+        // Without a height it is filtered out
+        const isPassed = top === bottom || bottom < view.top - margin || top > view.bottom + margin;
+        if (!isPassed) {
+            // With its usual transition. At the end of a scroll, everything below what folds stays where it is
+            if (alsoAtEnd && ended.has(scroller)) close();
+            return;
+        }
+
         element.classList.add('is-instant');
-    });
-    keepInPlace(() => {
-        passed.forEach(({ close }) => {
-            close();
-        });
-    });
-    passed.forEach(({ element }) => {
+        keepInPlace(scroller, close);
         element.classList.remove('is-instant');
     });
 }
@@ -185,57 +204,51 @@ function watchForRest(): void {
         clearTimeout(restTimer);
         restTimer = setTimeout(closePassed, REST_MS);
     };
+    const setHeld = (held: boolean): void => {
+        if (held === isHeld) return;
+        isHeld = held;
+        if (!held) wait();
+    };
     const trackTouch = (e: TouchEvent): void => {
-        isTouching = e.touches.length > 0;
-        if (!isTouching) wait();
+        setHeld(e.touches.length > 0);
+    };
+    const trackMouse = (e: MouseEvent): void => {
+        setHeld(e.buttons !== 0);
     };
 
-    on(window, 'scroll', wait, { passive: true });
+    // Captured, as the desktop panels' own scrolling does not bubble
+    on(window, 'scroll', wait, { capture: true, passive: true });
     on(window, 'touchstart', trackTouch, { passive: true });
     on(window, 'touchend', trackTouch, { passive: true });
     on(window, 'touchcancel', trackTouch, { passive: true });
+    on(window, 'mousedown', trackMouse, { passive: true });
+    on(window, 'mouseup', trackMouse, { passive: true });
+    // Letting go of a scrollbar does not always send a mouseup
+    on(window, 'mousemove', trackMouse, { passive: true });
 }
 
 /**
- * On one column, closes something the visitor has scrolled past. Only once it is entirely out of sight and the page is
- * at rest, and then at once: nothing is seen closing, and nothing moves during a scroll.
+ * Closes something the visitor has scrolled past. Only once it is entirely out of sight and everything is at rest, and
+ * then at once: nothing is seen closing, and nothing moves during a scroll.
  */
-export function closeOncePassed(element: HTMLElement, openSpan: () => Span | null, close: () => void): void {
+export function closeOncePassed(
+    element: HTMLElement,
+    openSpan: () => Span | null,
+    close: () => void,
+    alsoAtEnd = false
+): void {
     if (watched.length === 0) watchForRest();
-    watched.push({ element, openSpan, close });
+    watched.push({ element, openSpan, close, alsoAtEnd });
 }
 
-/**
- * Folds an element by itself once the visitor has scrolled past it, on one column as well as in the desktop panels.
- * `fold` is told whether it happens at once, without a transition.
- */
-export function foldOncePassed(element: HTMLElement, isOpen: () => boolean, fold: (atOnce: boolean) => void): void {
-    closeOncePassed(
-        element,
-        () => (isOpen() ? element.getBoundingClientRect() : null),
-        () => {
-            fold(true);
-        }
-    );
-
-    if (typeof IntersectionObserver === 'undefined') return;
-    new IntersectionObserver(
-        entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting || !isTwoPanel()) return;
-                // Safari before 27 lets the text being read jump when something above it folds, so there it stays open
-                const isAbove = entry.boundingClientRect.top < (entry.rootBounds?.top ?? 0);
-                if (isAbove && !CSS.supports('overflow-anchor', 'auto')) return;
-                fold(false);
-            });
-        },
-        // A little early, as the panels fade out at their edges
-        { rootMargin: '-72px 0px -16px 0px' }
-    ).observe(element);
+/** The same for an element that folds as a whole. */
+export function foldOncePassed(element: HTMLElement, isOpen: () => boolean, fold: () => void, alsoAtEnd = false): void {
+    closeOncePassed(element, () => (isOpen() ? element.getBoundingClientRect() : null), fold, alsoAtEnd);
 }
 
-/** True once something has scrolled under the faded edges of a desktop panel. */
-export function isOutOfPanel(panel: HTMLElement, { top, bottom }: Span): boolean {
-    const view = panel.getBoundingClientRect();
-    return bottom < view.top + PANEL.topInset || top > view.bottom - PANEL.bottomInset;
+/** True when something in view can fold by itself: no scroll is under way, and its start is not scrolled past. */
+export function canFoldInView(element: HTMLElement): boolean {
+    const scroller = scrollerOf(element);
+    if (!scroller || restTimer !== undefined || isHeld || glides.size > 0) return false;
+    return element.getBoundingClientRect().top >= viewOf(scroller).top;
 }

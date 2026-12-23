@@ -1,5 +1,5 @@
 import { on, qs, qsa, isTwoPanel } from '../utils/dom';
-import { foldOncePassed, reveal } from '../utils/scroll';
+import { canFoldInView, foldOncePassed, reveal } from '../utils/scroll';
 
 /** Matches the description's 450ms expand transition. */
 const EXPAND_SETTLE_MS = 460;
@@ -86,9 +86,8 @@ export function initProjectText(): void {
         foldOncePassed(
             card,
             () => card.classList.contains('is-expanded'),
-            atOnce => {
+            () => {
                 setExpanded(false);
-                if (!atOnce) return;
                 // There is no transition to wait for
                 releaseHeights();
                 measure();
@@ -117,7 +116,7 @@ export function initProjectText(): void {
                 const { left, right, top, bottom } = card.getBoundingClientRect();
                 const dx = Math.max(left - e.clientX, 0, e.clientX - right);
                 const dy = Math.max(top - e.clientY, 0, e.clientY - bottom);
-                if (Math.hypot(dx, dy) > LEAVE_DISTANCE) setExpanded(false);
+                if (Math.hypot(dx, dy) > LEAVE_DISTANCE && canFoldInView(card)) setExpanded(false);
             }
         },
         { passive: true }

@@ -42,7 +42,6 @@ export function initEducation(): void {
             load: async () => (await import('../../data/education-data')).EDUCATION_COURSES,
             keyAttribute: 'data-course-id',
             render: renderCourse
-        }),
-        closeAtBottom: true
+        })
     });
 }

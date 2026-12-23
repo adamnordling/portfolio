@@ -51,6 +51,7 @@ interface Activity {
 const GITHUB_USERNAME = 'adamnordling';
 const API = 'https://api.github.com';
 const CACHE_KEY = `gh_activity_${GITHUB_USERNAME}`;
+const COMMITS_SHOWN = 10;
 /** How often to ask whether anything was pushed (one request). */
 const CHECK_INTERVAL_MS = 10 * 60 * 1000;
 /** Refetch everything this often anyway: totals lag behind pushes, and deletions are not pushes. */
@@ -94,8 +95,8 @@ async function requestOptional<T>(path: string): Promise<T | undefined> {
 }
 
 async function fetchCommits({ owner, name, pushed_at }: GitHubRepoItem): Promise<CommitItem[]> {
-    // Only a repo pushed today adds to today's count. The others just need enough for the list of five
-    const perPage = isToday(pushed_at) ? '100' : '10';
+    // Only a repo pushed today adds to today's count. The others just need enough for the list
+    const perPage = (isToday(pushed_at) ? 100 : COMMITS_SHOWN).toString();
     const res = await request(`/repos/${owner.login}/${name}/commits?author=${GITHUB_USERNAME}&per_page=${perPage}`);
     if (res.status === 409) return []; // Empty repository
     if (!res.ok) throw new Error(`GitHub commits request failed (${res.status.toString()})`);
@@ -141,7 +142,7 @@ async function refresh(cached: Activity | null): Promise<Activity> {
         .sort((a, b) => Date.parse(b.commit.author.date) - Date.parse(a.commit.author.date));
 
     return {
-        commits: commits.slice(0, 5),
+        commits: commits.slice(0, COMMITS_SHOWN),
         dates: commits.map(c => c.commit.author.date),
         totalCommits: search?.total_count ?? cached?.totalCommits ?? 0,
         totalRepos: user?.public_repos ?? cached?.totalRepos ?? 0,

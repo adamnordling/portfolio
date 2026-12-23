@@ -4,7 +4,7 @@
        ========================================================================== */
     .section-activity {
         content-visibility: auto;
-        contain-intrinsic-size: 0 auto 400px;
+        contain-intrinsic-size: 0 auto 750px;
     }
 
     /* No box: lines above and below the figures, then the commits */

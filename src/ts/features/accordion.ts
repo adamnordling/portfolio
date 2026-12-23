@@ -1,5 +1,5 @@
 import { qs, qsa, on } from '../utils/dom';
-import { closeOncePassed, foldOncePassed, isAutoScrolling, isOutOfPanel, reveal } from '../utils/scroll';
+import { closeOncePassed, foldOncePassed, reveal } from '../utils/scroll';
 import type { Popup } from './popup';
 
 interface AccordionOptions {
@@ -8,24 +8,15 @@ interface AccordionOptions {
     headerSelector: string;
     itemSelector: string;
     popup: Popup;
-    /** For a list that ends up partly in view at the bottom of its panel, though the visitor has scrolled past it. */
-    closeAtBottom?: boolean;
 }
 
 const ACCORDION_OPEN_EVENT = 'accordion:open';
 
 /**
  * A list of collapsible groups, one open at a time, whose items open a popup.
- * Closes on Escape, outside clicks, when another accordion opens, and when scrolled past.
+ * Closes on Escape, outside clicks, when another accordion opens, and when scrolled past or to the very end.
  */
-export function initAccordion({
-    section,
-    groupSelector,
-    headerSelector,
-    itemSelector,
-    popup,
-    closeAtBottom = false
-}: AccordionOptions): void {
+export function initAccordion({ section, groupSelector, headerSelector, itemSelector, popup }: AccordionOptions): void {
     const collapse = (): void => {
         popup.close();
         qsa(`${groupSelector}.is-expanded`, section).forEach(group => {
@@ -93,23 +84,6 @@ export function initAccordion({
         if (group) qs(headerSelector, group)?.focus();
     });
 
-    // Only the desktop panel scrolls by itself
-    const panel = section.closest<HTMLElement>('.left-panel');
-    panel?.addEventListener(
-        'scroll',
-        () => {
-            // Our own reveal scroll must not close what it just revealed
-            if (isAutoScrolling()) return;
-            const open = popup.openSpan();
-            if (open && isOutOfPanel(panel, open)) popup.close();
-
-            // At the very bottom the list can still be partly in view, so it would not fold by itself
-            const { scrollTop, clientHeight, scrollHeight } = panel;
-            if (closeAtBottom && scrollTop > 0 && scrollTop + clientHeight >= scrollHeight - 2) collapse();
-        },
-        { passive: true }
-    );
-
     closeOncePassed(section, popup.openSpan, popup.close);
-    foldOncePassed(section, () => qs(`${groupSelector}.is-expanded`, section) !== null, collapse);
+    foldOncePassed(section, () => qs(`${groupSelector}.is-expanded`, section) !== null, collapse, true);
 }

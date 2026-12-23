@@ -89,27 +89,6 @@ export const HEADER = `<header class="site-header" role="banner" aria-label="Sit
                     </svg>
                 </button>
                 <button
-                    class="header-btn lang-toggle"
-                    type="button"
-                    aria-label="SV, switch to Swedish"
-                    data-sv-aria-label="EN, byt till engelska"
-                    title="Svenska"
-                    data-sv-title="English"
-                >
-                    <span lang="en">SV</span>
-                    <span lang="sv">EN</span>
-                </button>
-                <button
-                    class="header-btn font-toggle"
-                    type="button"
-                    aria-label="Aa, change font"
-                    data-sv-aria-label="Aa, byt typsnitt"
-                    title="Font"
-                    data-sv-title="Typsnitt"
-                >
-                    Aa
-                </button>
-                <button
                     class="header-btn motion-toggle"
                     type="button"
                     aria-label="Animations"
@@ -146,6 +125,27 @@ export const HEADER = `<header class="site-header" role="banner" aria-label="Sit
                     >
                         <path d="M7 4l13 8-13 8z"></path>
                     </svg>
+                </button>
+                <button
+                    class="header-btn lang-toggle"
+                    type="button"
+                    aria-label="SV, switch to Swedish"
+                    data-sv-aria-label="EN, byt till engelska"
+                    title="Svenska"
+                    data-sv-title="English"
+                >
+                    <span lang="en">SV</span>
+                    <span lang="sv">EN</span>
+                </button>
+                <button
+                    class="header-btn font-toggle"
+                    type="button"
+                    aria-label="Aa, change font"
+                    data-sv-aria-label="Aa, byt typsnitt"
+                    title="Font"
+                    data-sv-title="Typsnitt"
+                >
+                    Aa
                 </button>
             </div>
         </header>`;

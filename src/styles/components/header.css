@@ -32,9 +32,15 @@
         transition: color 0.2s;
     }
 
-    .header-btn:hover,
     .header-btn:focus-visible {
         color: var(--accent);
+    }
+
+    /* Mouse only: on touch, :hover sticks after a tap */
+    @media (hover: hover) and (pointer: fine) {
+        .header-btn:hover {
+            color: var(--accent);
+        }
     }
 
     /* Previews the typeface in use */
@@ -91,27 +97,34 @@
         /* No bar: the buttons sit in the top corners and scroll away with the page */
         .site-header {
             position: absolute;
-            top: 16px;
-            right: 16px;
-            left: 16px;
+            top: 12px;
+            right: 12px;
+            left: 12px;
         }
 
-        /* Theme on the left, language and animations on the right. The font choice is for larger screens */
         .header-controls {
             width: 100%;
+            gap: 0;
         }
 
-        .theme-toggle {
+        /* Easy to hit with a thumb */
+        .header-btn {
+            width: 44px;
+            height: 44px;
+        }
+
+        /* Theme and animations on the left, font and language on the right */
+        .motion-toggle {
             margin-right: auto;
         }
 
-        .font-toggle {
-            display: none;
+        .lang-toggle {
+            order: 1;
         }
     }
 
     /* The side margins are too narrow for a row here, so the buttons stack */
-    @media (min-width: 1251px) and (max-width: 1700px) {
+    @media (min-width: 1251px) and (max-width: 1800px) {
         .site-header {
             left: 16px;
         }

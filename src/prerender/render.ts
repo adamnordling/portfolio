@@ -103,7 +103,9 @@ function renderImages({ image, themeSuffixes }: Project, attributes: string): st
         : screenshot(image, 'is-screenshot');
 }
 
-const READ_MORE = `<span class="when-closed">${text({ en: 'Read more', sv: 'Läs mer' })}</span><span class="when-open">${text({ en: 'Read less', sv: 'Läs mindre' })}</span>
+/** Both texts are in the page; CSS shows the one that fits. */
+const READ_MORE_TEXT = `<span class="when-closed">${text({ en: 'Read more', sv: 'Läs mer' })}</span><span class="when-open">${text({ en: 'Read less', sv: 'Läs mindre' })}</span>`;
+const READ_MORE = `${READ_MORE_TEXT}
     <svg class="bio-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
 
 function renderProject(project: Project, index: number): string {
@@ -168,6 +170,7 @@ const SECTIONS: Record<string, () => string> = {
     'theme-script': () => THEME_SCRIPT,
     header: () => HEADER,
     'new-tab': () => NEW_TAB,
+    'read-more': () => READ_MORE_TEXT,
     education: () => DEGREES.map(renderDegree).join('\n'),
     skills: () =>
         SKILL_COLUMNS.map(column => `<div class="skills-column">${column.map(renderSkillGroup).join('\n')}</div>`).join(

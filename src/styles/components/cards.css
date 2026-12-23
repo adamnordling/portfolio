@@ -199,8 +199,9 @@
         transform: rotate(180deg);
     }
 
-    .app-card:not(.is-expanded) .when-open,
-    .app-card.is-expanded .when-closed {
+    /* "Read more" and "Read less", on the cards and the bio */
+    :is(.app-card, .bio-card):not(.is-expanded) .when-open,
+    :is(.app-card, .bio-card).is-expanded .when-closed {
         display: none;
     }
 

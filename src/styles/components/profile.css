@@ -265,17 +265,6 @@
             padding: 4px;
         }
 
-        .profile-card-inner {
-            border-radius: 50%;
-        }
-
-        .profile-card-inner picture,
-        .profile-img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-        }
-
         .profile-info {
             width: 100%;
             align-items: center;
@@ -285,11 +274,6 @@
             justify-content: center;
             margin: 2px 0 4px;
             gap: 20px;
-        }
-
-        .name-title,
-        .subtitle {
-            text-align: center;
         }
 
         .profile-info .cv-action-wrapper {
@@ -487,7 +471,9 @@
         padding: 4px 10px;
         font-size: 0.76rem;
         font-family: var(--font-mono), monospace;
-        white-space: nowrap;
+        /* The longer text for a failed copy takes two lines, or it would run off a phone */
+        width: max-content;
+        max-width: 220px;
         display: flex;
         align-items: center;
         gap: 6px;
@@ -497,7 +483,7 @@
         transition:
             opacity 0.2s ease,
             transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-        z-index: 60;
+        z-index: 126; /* Above the portrait, which it overlaps on phones */
     }
 
     .email-toast.is-visible {

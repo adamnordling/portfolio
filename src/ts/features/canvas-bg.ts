@@ -599,11 +599,11 @@ export function initCanvasBackground(): void {
     }
 
     new MutationObserver(records => {
-        // The panels' own style and class only drive the fade and scrollbar, and the portrait's style its tilt
+        // The panels' own style and class only drive the fade and scrollbar, and the portrait's its flip and tilt
         const movesNothing = ({ attributeName, target }: MutationRecord): boolean => {
             const el = target as Element;
             if (attributeName !== 'style' && attributeName !== 'class') return false;
-            if (el.matches('.left-panel, #projects-view')) return true;
+            if (el.matches('.left-panel, #projects-view, .profile-card-container')) return true;
             return attributeName === 'style' && el.matches('.profile-card-inner, .spotlight');
         };
         if (!records.every(movesNothing)) scheduleMeasure();
@@ -614,8 +614,8 @@ export function initCanvasBackground(): void {
     });
     new MutationObserver(scheduleMeasure).observe(document.documentElement, { attributeFilter: ['lang', 'style'] });
     contentContainer.addEventListener('transitionend', e => {
-        // Hover fades repaint without moving anything
-        if (!/color$|^(box-shadow|opacity|filter)$/.test(e.propertyName)) scheduleMeasure();
+        // Hover fades repaint without moving anything, and transforms never move the page's text
+        if (!/color$|^(box-shadow|opacity|filter|transform)$/.test(e.propertyName)) scheduleMeasure();
     });
 
     window.addEventListener('site:themechange', () => {

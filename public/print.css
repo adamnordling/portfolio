@@ -10,7 +10,7 @@
     .header-actions,
     .email-toast,
     .skip-link,
-    .desc-hint {
+    .bio-hint {
         display: none !important;
     }
 
@@ -49,6 +49,12 @@
 
     .desc-clamp {
         max-height: none !important;
+        mask-image: none !important;
+    }
+
+    /* Not grid: its folded row would print, as the unfolding is animated */
+    .bio-expandable {
+        display: block !important;
         mask-image: none !important;
     }
 

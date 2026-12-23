@@ -73,6 +73,8 @@ export default defineConfig({
         // Every image stays a file: inlined ones would bloat the HTML, which is never cached
         assetsInlineLimit: 0,
         target: 'es2022',
+        // Older browsers, like Safari before 17, only load the shared script a little later without it
+        modulePreload: { polyfill: false },
         cssCodeSplit: true,
         rolldownOptions: {
             input: {

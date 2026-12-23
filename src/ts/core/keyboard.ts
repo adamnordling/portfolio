@@ -39,8 +39,7 @@ export function initKeyboard(): void {
 function closeOnEscape(activeEl: HTMLElement | null): void {
     // Closing a menu must not drop keyboard users back to the top of the page
     let returnTo: HTMLElement | null = null;
-    if (qs('#profile-card')?.classList.contains('profile-menu-open')) returnTo = qs('#profile-card-trigger');
-    else if (activeEl?.closest('#projects-filter')) returnTo = qs('#active-filter-label');
+    if (activeEl?.closest('#projects-filter')) returnTo = qs('#active-filter-label');
 
     closeMenus();
     returnTo?.focus();

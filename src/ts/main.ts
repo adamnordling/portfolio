@@ -5,12 +5,12 @@ import { initBio } from './features/bio';
 import { initBackToTop } from './features/back-to-top';
 import { initCanvasBackground } from './features/canvas-bg';
 import { initClipboard } from './features/clipboard';
+import { initCoinFlip } from './features/coin-flip';
 import { initEducation } from './features/education';
 import { initProjectFilter } from './features/filter';
 import { initProjectText } from './features/project-text';
 import { initModal } from './features/modal';
 import { initPanels } from './features/panels';
-import { initProfileMenu } from './features/profile-menu';
 import { initSkills } from './features/skills';
 import { initCardTilt } from './features/tilt';
 import { initTooltips } from './features/tooltip';
@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initProjectFilter();
     initProjectText();
     initModal();
-    initProfileMenu();
+    initCoinFlip();
     initPanels();
 
     // 2. Schedule secondary background widgets in an idle slice to prevent long-task TBT

@@ -91,7 +91,6 @@
     .white-talk-bubble,
     .tooltip,
     .filter-menu,
-    .profile-img-menu,
     .email-toast {
         background: var(--card-bg) var(--sand, none);
         image-rendering: pixelated;

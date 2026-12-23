@@ -148,10 +148,10 @@ export function onScrolledOut(element: HTMLElement, callback: (entry: Intersecti
     ).observe(element);
 }
 
-/** Closes the filter and portrait menus, or only those matching `selector`. */
-export function closeMenus(selector = '.menu-open, .profile-menu-open'): void {
-    qsa(selector).forEach(el => {
-        el.classList.remove('menu-open', 'profile-menu-open');
+/** Closes the filter menu. */
+export function closeMenus(): void {
+    qsa('.menu-open').forEach(el => {
+        el.classList.remove('menu-open');
         qs('[aria-expanded]', el)?.setAttribute('aria-expanded', 'false');
     });
 }

@@ -67,9 +67,6 @@ export function initCardTilt(): void {
 
     const track = (e: PointerEvent): void => {
         if (prefersReducedMotion()) return;
-        // Tapping the menu below the portrait must not swing it away under the finger
-        if (e.pointerType !== 'mouse' && (e.target as Element).closest('.profile-img-menu')) return;
-
         mouseX = e.clientX;
         mouseY = e.clientY;
 

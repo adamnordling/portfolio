@@ -82,7 +82,6 @@ function initDropdownInteractions(): void {
     });
 
     on(document, 'click', () => {
-        // The portrait menu handles its own outside clicks
-        closeMenus('.menu-open');
+        closeMenus();
     });
 }

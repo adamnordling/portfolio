@@ -162,6 +162,25 @@
         border-bottom: none;
     }
 
+    /* Phones show the five latest, so the fifth ends the list there */
+    @media (max-width: 768px) {
+        .section-activity {
+            contain-intrinsic-size: 0 auto 400px;
+        }
+
+        .activity-item:nth-of-type(n + 6) {
+            display: none;
+        }
+
+        .activity-item:nth-of-type(5)::before {
+            bottom: calc(100% - 19px);
+        }
+
+        .activity-item:nth-of-type(5) .activity-body {
+            border-bottom: none;
+        }
+    }
+
     /* Repository and commit to the left, age to the right */
     .activity-meta {
         display: flex;

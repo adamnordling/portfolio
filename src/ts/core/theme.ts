@@ -20,8 +20,11 @@ export function initTheme(): void {
 
     on(qs('.motion-toggle'), 'click', toggleMotion);
     restoreMotion();
-    // The system's setting can change while the page is open
+    // The system's settings can change while the page is open
     window.matchMedia(REDUCED_MOTION).addEventListener('change', restoreMotion);
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+        if (!readStorage('site_theme')) applyTheme(!e.matches);
+    });
 
     // Back and Forward can show this page as it was left, before another page changed the theme, font or animations
     on(window, 'pageshow', e => {

@@ -131,15 +131,26 @@ async function refresh(cached: Activity | null): Promise<Activity> {
         requestOptional<GitHubSearchCommitResponse>(`/search/commits?q=author:${GITHUB_USERNAME}&per_page=1`)
     ]);
 
+    const newestFirst = (): CommitItem[] =>
+        results
+            .flatMap(result => (result.status === 'fulfilled' ? result.value : []))
+            .sort((a, b) => Date.parse(b.commit.author.date) - Date.parse(a.commit.author.date));
+    let commits = newestFirst();
+
+    // A repo pushed before those can still have newer commits than the last one listed
+    for (const repo of repos.filter(repo => !active.includes(repo))) {
+        const last = commits[COMMITS_SHOWN - 1];
+        if (last && Date.parse(repo.pushed_at) <= Date.parse(last.commit.author.date)) break;
+        if (results.some(result => result.status === 'rejected')) break;
+        results.push(...(await Promise.allSettled([fetchCommits(repo)])));
+        commits = newestFirst();
+    }
+
     // A complete saved copy beats a partial new one, but on a first visit some commits beat none
     const failure = results.find(result => result.status === 'rejected');
     if (failure && (cached || results.every(result => result.status === 'rejected'))) {
         throw new Error('GitHub commits request failed', { cause: failure.reason });
     }
-
-    const commits = results
-        .flatMap(result => (result.status === 'fulfilled' ? result.value : []))
-        .sort((a, b) => Date.parse(b.commit.author.date) - Date.parse(a.commit.author.date));
 
     return {
         commits: commits.slice(0, COMMITS_SHOWN),

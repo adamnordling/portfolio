@@ -1,51 +1,73 @@
 @layer components {
-    /* One solid button for the main thing to do. The others read as links */
+    /* The site's side line and fade. The main thing to do has them in the accent colour, the others stay quiet */
     .btn-primary,
     .btn-secondary {
+        position: relative;
+        isolation: isolate;
         display: inline-flex;
         flex: 0 0 auto;
         align-items: center;
-        justify-content: center;
         gap: 6px;
         min-height: 38px;
-        padding: 8px 16px;
+        /* Two of them must fit side by side on the narrowest project card */
+        padding: 8px 8px 8px 14px;
+        background: none;
+        /* Only seen in high contrast mode, which removes the line */
         border: 1px solid transparent;
+        box-shadow: inset 2px 0 var(--border-color);
+        color: var(--text-primary);
         font-family: var(--font-mono), monospace;
         font-size: 0.78rem;
         font-weight: 600;
+        text-decoration: none;
         cursor: pointer;
         user-select: none;
         -webkit-user-select: none;
-        transition:
-            background-color 0.18s ease,
-            border-color 0.18s ease,
-            color 0.18s ease;
+        transition: box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .btn-primary {
-        background-color: var(--accent);
-        border-color: var(--accent);
-        color: var(--bg-color);
-        text-decoration: none;
+        box-shadow: inset 2px 0 var(--accent);
     }
 
-    .btn-primary:hover {
-        background-color: var(--text-primary);
-        border-color: var(--text-primary);
+    .btn-primary::before,
+    .btn-secondary::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        transition:
+            opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+            transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .btn-secondary {
-        padding-inline: 4px;
-        background-color: transparent;
-        color: var(--text-primary);
-        text-decoration: underline;
-        text-decoration-color: var(--text-muted);
-        text-underline-offset: 5px;
+    .btn-primary::before {
+        background: linear-gradient(to right, var(--accent), transparent);
+        opacity: 0.16;
     }
 
-    .btn-secondary:hover {
-        color: var(--accent);
-        text-decoration-color: var(--accent);
+    .btn-secondary::before {
+        background: linear-gradient(to right, var(--hover-tint), transparent);
+        transform: scaleX(0);
+        transform-origin: left;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .btn-primary:hover {
+            box-shadow: inset 5px 0 var(--accent);
+        }
+
+        .btn-primary:hover::before {
+            opacity: 0.38;
+        }
+
+        .btn-secondary:hover {
+            box-shadow: inset 2px 0 var(--accent);
+        }
+
+        .btn-secondary:hover::before {
+            transform: none;
+        }
     }
 
     .btn-primary:active,

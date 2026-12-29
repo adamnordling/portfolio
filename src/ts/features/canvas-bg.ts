@@ -41,9 +41,10 @@ type Rgb = [red: number, green: number, blue: number];
 /** How the sand looks in a theme. */
 interface SandLook {
     color: Rgb;
-    /** The alpha of the brightest grain at rest. */
+    /** The alpha of the strongest grain at rest. */
     strength: number;
-    /** The alpha of the strongest white speck in the ground around the grains. 0 leaves the ground bare. */
+    /** The other half of the pixels go the opposite way, up to this alpha. */
+    speckColor: Rgb;
     specks: number;
     /** One grain in every cell of this many pixels, at a random place in it. */
     spacing: number;
@@ -94,11 +95,13 @@ interface Feel {
 /** Cells along each side of the repeated square. */
 const TILE_CELLS = 128;
 
-// Black shows far less sand before it stops looking black
+// Every pixel is a little lighter or darker than the page. A few strong ones on a bare ground look like dots.
+// Up to about 11 of 255 towards the sand and 5 the other way
 const DARK_SAND: SandLook = {
     color: [232, 214, 184],
-    strength: 0.125,
-    specks: 0,
+    strength: 0.055,
+    speckColor: [0, 0, 0],
+    specks: 0.36,
     spacing: 3,
     movingColor: 'rgb(236, 200, 152)',
     movingAlpha: 0.25,
@@ -106,12 +109,12 @@ const DARK_SAND: SandLook = {
     largeFrom: 0.7,
     maxMoving: 6000
 };
-// Single grains look like dots on a light ground, so every pixel is a little darker or paler.
-// Dark grains do not glow either: it takes more of them to make as clear a trail
+// Dark grains do not glow: it takes more of them to make as clear a trail
 const LIGHT_SAND: SandLook = {
     color: [84, 68, 50],
     strength: 0.075,
-    specks: 0.5,
+    speckColor: [255, 255, 255],
+    specks: 0.3,
     spacing: 2,
     movingColor: 'rgb(104, 46, 6)',
     movingAlpha: 0.4,
@@ -157,7 +160,7 @@ function shareSand(tile: HTMLCanvasElement): void {
 /** Scatters new sand in the colours of the current theme. */
 function scatterSand(): Sand | null {
     const look = document.body.classList.contains('light-theme') ? LIGHT_SAND : DARK_SAND;
-    const { color, strength, specks, spacing } = look;
+    const { color, strength, speckColor, specks, spacing } = look;
     const tile = document.createElement('canvas');
     const size = (tile.width = tile.height = TILE_CELLS * spacing);
     const tileCtx = tile.getContext('2d');
@@ -171,11 +174,12 @@ function scatterSand(): Sand | null {
         image.data[pixel * 4 + 3] = alpha * 255;
     };
 
-    if (specks > 0) {
-        for (let pixel = 0; pixel < size * size; pixel++) {
-            if (Math.random() < 0.5) paint(pixel, color, Math.random() * strength);
-            else paint(pixel, [255, 255, 255], Math.random() * specks);
-        }
+    // Half of all pixels get the sand's colour. The grain of each cell is one of them, so fewer around it do
+    const cellPixels = spacing * spacing;
+    const share = (cellPixels / 2 - 1) / (cellPixels - 1);
+    for (let pixel = 0; pixel < size * size; pixel++) {
+        if (Math.random() < share) paint(pixel, color, Math.random() * strength);
+        else paint(pixel, speckColor, Math.random() * specks);
     }
 
     const offsetX = new Uint8Array(TILE_CELLS * TILE_CELLS);

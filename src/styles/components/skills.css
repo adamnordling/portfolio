@@ -141,14 +141,15 @@
         overflow: hidden;
         visibility: hidden;
         transition:
-            grid-template-rows 250ms cubic-bezier(0.16, 1, 0.3, 1),
-            visibility 250ms;
+            grid-template-rows var(--unfold) ease-in-out,
+            visibility var(--unfold);
     }
 
     .skill-group.is-expanded .skill-vertical-drawer {
         grid-template-rows: 1fr;
         overflow: visible;
         visibility: visible;
+        animation: drawer-clip var(--unfold);
     }
 
     .skill-vertical-list {
@@ -159,7 +160,7 @@
         gap: 6px;
         padding-top: 6px;
         opacity: 0;
-        transition: opacity 200ms ease;
+        transition: opacity 300ms ease;
     }
 
     .skill-group.is-expanded .skill-vertical-list {

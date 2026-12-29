@@ -142,21 +142,30 @@
         overflow: hidden;
         visibility: hidden;
         transition:
-            grid-template-rows 280ms cubic-bezier(0.16, 1, 0.3, 1),
-            visibility 280ms;
+            grid-template-rows var(--unfold) ease-in-out,
+            visibility var(--unfold);
     }
 
     .edu-group.is-expanded .edu-vertical-drawer {
         grid-template-rows: 1fr;
         overflow: visible;
         visibility: visible;
+        animation: drawer-clip var(--unfold);
+    }
+
+    /* Until a list is open, its rows must not show on top of what is below. After that, bubbles stick out of it */
+    @keyframes drawer-clip {
+        from,
+        to {
+            clip-path: inset(0 -100vw);
+        }
     }
 
     .edu-courses-container {
         min-height: 0;
         overflow: hidden;
         opacity: 0;
-        transition: opacity 200ms ease;
+        transition: opacity 300ms ease;
         padding-top: 10px;
     }
 

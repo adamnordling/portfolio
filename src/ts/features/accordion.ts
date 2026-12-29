@@ -1,4 +1,4 @@
-import { qs, qsa, on } from '../utils/dom';
+import { qs, qsa, on, isTwoPanel } from '../utils/dom';
 import { closeOncePassed, foldOncePassed, reveal } from '../utils/scroll';
 import type { Popup } from './popup';
 
@@ -10,11 +10,9 @@ interface AccordionOptions {
     popup: Popup;
 }
 
-const ACCORDION_OPEN_EVENT = 'accordion:open';
-
 /**
  * A list of collapsible groups, one open at a time, whose items open a popup.
- * Closes on Escape, outside clicks, when another accordion opens, and when scrolled past or to the very end.
+ * Closes on Escape, when scrolled past or to the very end, and on desktop also on outside clicks.
  */
 export function initAccordion({ section, groupSelector, headerSelector, itemSelector, popup }: AccordionOptions): void {
     const collapse = (): void => {
@@ -25,10 +23,6 @@ export function initAccordion({ section, groupSelector, headerSelector, itemSele
         });
     };
 
-    document.addEventListener(ACCORDION_OPEN_EVENT, e => {
-        if (e.target !== section) collapse();
-    });
-
     // The items sit in closed groups, so the texts have time to arrive between entering the section and opening one
     on(section, 'pointerenter', popup.prefetch, { once: true });
     on(section, 'focusin', popup.prefetch, { once: true });
@@ -37,7 +31,6 @@ export function initAccordion({ section, groupSelector, headerSelector, itemSele
         const target = e.target as HTMLElement;
 
         if (target.closest('.bubble-close-btn')) {
-            e.stopPropagation();
             popup.close();
             return;
         }
@@ -46,29 +39,26 @@ export function initAccordion({ section, groupSelector, headerSelector, itemSele
         const header = target.closest<HTMLElement>(headerSelector);
         const group = header?.closest<HTMLElement>(groupSelector);
         if (header && group) {
-            e.stopPropagation();
             const wasExpanded = group.classList.contains('is-expanded');
-            if (!wasExpanded) reveal(group, { toggles: true });
+            if (!wasExpanded) reveal(group, { toggles: [group, ...qsa(`${groupSelector}.is-expanded`, section)] });
             collapse();
             if (!wasExpanded) {
                 group.classList.add('is-expanded');
                 header.setAttribute('aria-expanded', 'true');
-                section.dispatchEvent(new Event(ACCORDION_OPEN_EVENT, { bubbles: true }));
             }
             return;
         }
 
         const item = target.closest<HTMLElement>(itemSelector);
-        if (item) {
-            e.stopPropagation();
-            popup.toggle(item);
-        }
+        if (item) popup.toggle(item);
     });
 
     on(document, 'click', (e: MouseEvent) => {
         const target = e.target as HTMLElement;
         if (!section.contains(target)) {
-            collapse();
+            // On one column the lists are long, and closing one would move what the visitor went on to
+            if (isTwoPanel()) collapse();
+            else popup.close();
         } else if (!target.closest(`${itemSelector}, ${headerSelector}`)) {
             popup.close();
         }

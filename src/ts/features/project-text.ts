@@ -67,7 +67,7 @@ export function initProjectText(): void {
         on(clamp, 'transitionend', measure);
 
         const textSpan = (): Span => text.getBoundingClientRect();
-        /** The whole card if a phone's screen has room for it, or else from the title on. */
+        /** The whole card if the screen has room for it, or else from the title on. */
         const readableSpan = (): Span => {
             const whole = card.getBoundingClientRect();
             return whole.height < window.innerHeight ? whole : textSpan();
@@ -75,9 +75,9 @@ export function initProjectText(): void {
 
         const toggle = (): void => {
             const expanded = !card.classList.contains('is-expanded');
+            if (expanded) reveal(card, { toggles: [card], spanOf: readableSpan });
             // On phones the title can be above the screen when the text folds
-            if (!isTwoPanel()) reveal(card, { toggles: true, spanOf: expanded ? readableSpan : textSpan });
-            else if (expanded) reveal(card);
+            else if (!isTwoPanel()) reveal(card, { toggles: [card], spanOf: textSpan });
             setExpanded(expanded);
         };
 

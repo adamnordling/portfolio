@@ -21,6 +21,10 @@
             'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, monospace;
 
         --font-stack: var(--font-default);
+
+        /* How long texts and lists take to open and close. All alike, so one closing while another opens is a single
+           calm movement. If changed, EXPAND_SETTLE_MS in project-text.ts and GLIDE_MS in scroll.ts must stay longer */
+        --unfold: 450ms;
     }
 
     /* The same beach in daylight. The ground is nearly neutral, like the black: a beige one turns everything yellow */

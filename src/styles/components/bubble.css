@@ -10,6 +10,26 @@
         -webkit-tap-highlight-color: transparent;
     }
 
+    /* The arrow of what opens a bubble. While open it turns up towards it, like the arrows of the rows */
+    :is(.course-item, .sub-skill-item) > .item-trigger::before {
+        content: '›';
+        display: inline-block;
+        margin-right: 1ch;
+        font-weight: 700;
+        color: var(--text-muted);
+        transition:
+            transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+            color 0.15s ease;
+    }
+
+    :is(.course-item, .sub-skill-item):is(:hover, .is-selected) > .item-trigger::before {
+        color: inherit;
+    }
+
+    :is(.course-item, .sub-skill-item).is-selected > .item-trigger::before {
+        transform: rotate(-90deg);
+    }
+
     /* Triangle pointer, pointing down */
     .white-talk-bubble::after {
         content: '';

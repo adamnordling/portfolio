@@ -195,11 +195,6 @@
             background 0.15s ease;
     }
 
-    .course-item > .item-trigger::before {
-        content: '› ';
-        color: var(--text-muted);
-    }
-
     .course-item:hover {
         color: var(--accent);
         background: rgba(255, 255, 255, 0.04);
@@ -238,8 +233,8 @@
         color: var(--accent);
     }
 
-    .course-item.is-thesis > .item-trigger::before {
-        content: '★ ';
+    .course-item.is-thesis > .item-trigger::after {
+        content: ' ★';
         color: var(--accent);
     }
 

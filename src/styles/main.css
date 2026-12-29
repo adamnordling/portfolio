@@ -123,6 +123,31 @@
             order: 4;
         }
 
+        /* The lists fill the screen here. At this even pace, one closing and the next opening is a single calm
+           movement. Has to be over within the GLIDE_MS of scroll.ts */
+        .edu-vertical-drawer,
+        .skill-vertical-drawer {
+            transition-duration: 450ms;
+            transition-timing-function: ease-in-out;
+        }
+
+        .edu-courses-container,
+        .skill-vertical-list {
+            transition-duration: 300ms;
+        }
+
+        /* Until it is open, the rows must not show on top of what is below */
+        .is-expanded > :is(.edu-vertical-drawer, .skill-vertical-drawer) {
+            animation: drawer-clip 450ms;
+        }
+
+        @keyframes drawer-clip {
+            from,
+            to {
+                clip-path: inset(0 -100vw);
+            }
+        }
+
         .right-panel {
             flex: none;
             width: 100%;

@@ -33,12 +33,19 @@ const GLIDE_MS = 550;
 /** What stops the glide under way, per scroller. */
 const glides = new Map<HTMLElement, () => void>();
 
+interface Aim {
+    from: number;
+    to: number;
+    /** How far along it is, from 0 to 1, when it follows something else than the time. */
+    progress?: number | undefined;
+}
+
 /**
  * Scrolls from `from` to `to`, asking for both again at every frame. The browser's own smooth scrolling cannot be used:
  * it aims at where things were when it started, while they are still unfolding or folding.
  * Stops as soon as the visitor scrolls, taps or types.
  */
-function glide(scroller: HTMLElement, duration: number, aim: () => { from: number; to: number }): void {
+function glide(scroller: HTMLElement, duration: number, aim: () => Aim): void {
     glides.get(scroller)?.();
 
     const ms = prefersReducedMotion() ? 0 : duration;
@@ -60,12 +67,12 @@ function glide(scroller: HTMLElement, duration: number, aim: () => { from: numbe
         const t = ms > 0 ? Math.min(1, elapsed / ms) : 1;
         const eased = t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
 
-        const { from, to } = aim();
+        const { from, to, progress = eased } = aim();
         const view = viewOf(scroller);
         const limit = scroller.scrollHeight - (view.bottom - view.top);
         const start = Math.max(0, Math.min(from, limit));
         const end = Math.max(0, Math.min(to, limit));
-        const target = start + (end - start) * eased;
+        const target = start + (end - start) * progress;
         // When it only holds its place, rounding must not nudge it
         if (start !== end || Math.abs(target - scroller.scrollTop) >= 1) {
             scroller.scrollTo({ top: target, behavior: 'instant' });
@@ -85,38 +92,78 @@ function glide(scroller: HTMLElement, duration: number, aim: () => { from: numbe
     frame = requestAnimationFrame(step);
 }
 
-/** How close to the top the start of something may come, given where it was tapped. */
-function clearanceOf(scroller: HTMLElement, tappedAt: number): number {
+/** How close to the top the start of something may come, given where it would be without scrolling. */
+function clearanceOf(scroller: HTMLElement, restsAt: number): number {
     const { topInset, topTolerance } = scroller === page ? PAGE : PANEL;
-    if (tappedAt < topTolerance) return topInset;
-    if (scroller !== page) return Math.min(tappedAt, topInset);
+    if (restsAt < topTolerance) return topInset;
+    if (scroller !== page) return Math.min(restsAt, topInset);
 
     // The page only comes up when there is hardly anything to see: small moves under the thumb are just dizzying
     const height = window.innerHeight;
-    return height - tappedAt < ENOUGH_IN_VIEW ? Math.min(tappedAt, height * 0.3) : tappedAt;
+    return height - restsAt < ENOUGH_IN_VIEW ? Math.min(restsAt, height * 0.3) : restsAt;
+}
+
+/**
+ * How far something on the page is about to move up, because the lists open above it close when it opens.
+ * Found by closing them for a moment, which is over before anything is drawn.
+ */
+function foldingAbove(element: HTMLElement): number {
+    const lists = qsa(':is(.edu-group, .skill-group).is-expanded').filter(list => !list.contains(element));
+    if (lists.length === 0) return 0;
+
+    const scrolled = page.scrollTop;
+    const topOnPage = (): number => page.scrollTop + element.getBoundingClientRect().top;
+    const before = topOnPage();
+    lists.forEach(list => {
+        list.classList.add('is-instant');
+        list.classList.remove('is-expanded');
+    });
+    const folds = before - topOnPage();
+
+    lists.forEach(list => {
+        list.classList.add('is-expanded');
+    });
+    // Asking for the position also lays the page out as it was, for the real closing to start from.
+    // Without the lists the page can have been too short to stay scrolled this far
+    if (page.scrollTop !== scrolled) page.scrollTo({ top: scrolled, behavior: 'instant' });
+    lists.forEach(list => {
+        list.classList.remove('is-instant');
+    });
+    return folds < 1 ? 0 : folds;
 }
 
 /**
  * Brings something into view while it unfolds, moving only as far as needed: its end comes into view, but its start
- * never leaves it. Call it before anything changes, as it also keeps the start where it was tapped when
- * something above folds at the same time.
+ * never leaves it. Call it before anything changes, as things above can fold at the same time. A desktop panel then
+ * scrolls along to keep the start where it was tapped. The page does not, as its lists fill the screen and scrolling
+ * against one that folds makes everything shake: there, what was tapped slides up to where that list was.
  */
 export function reveal(element: HTMLElement, spanOf: () => Span = (): Span => element.getBoundingClientRect()): void {
     const scroller = scrollerOf(element);
     if (!scroller) return;
 
     const { bottomInset } = scroller === page ? PAGE : PANEL;
+    const folds = scroller === page ? foldingAbove(element) : 0;
+    const scrolled = scroller.scrollTop;
     const tappedAt = spanOf().top - viewOf(scroller).top;
-    const clearance = clearanceOf(scroller, tappedAt);
+    const restsAt = tappedAt - folds;
+    const clearance = clearanceOf(scroller, restsAt);
 
     glide(scroller, GLIDE_MS, () => {
         const view = viewOf(scroller);
         const { top, bottom } = spanOf();
-        // As scroll positions, which stay the same while the page moves
-        const startAtTop = scroller.scrollTop + top - view.top;
-        const endAtBottom = scroller.scrollTop + bottom - view.bottom;
-        const from = startAtTop - tappedAt;
-        return { from, to: Math.min(Math.max(from, endAtBottom + bottomInset), startAtTop - clearance) };
+        const folded = folds > 0 ? scrolled + tappedAt - (scroller.scrollTop + top - view.top) : 0;
+        const toFold = folds - folded;
+        // As scroll positions once all has folded, which stay the same while the page moves
+        const startAtTop = scroller.scrollTop + top - view.top - toFold;
+        const endAtBottom = scroller.scrollTop + bottom - view.bottom - toFold;
+        const from = startAtTop - restsAt;
+        return {
+            from,
+            to: Math.min(Math.max(from, endAtBottom + bottomInset), startAtTop - clearance),
+            // In step with the folding, so what was tapped moves one way only
+            progress: folds > 0 ? Math.max(0, Math.min(1, folded / folds)) : undefined
+        };
     });
 }
 

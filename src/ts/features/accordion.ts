@@ -48,7 +48,7 @@ export function initAccordion({ section, groupSelector, headerSelector, itemSele
         if (header && group) {
             e.stopPropagation();
             const wasExpanded = group.classList.contains('is-expanded');
-            if (!wasExpanded) reveal(group);
+            if (!wasExpanded) reveal(group, { toggles: true });
             collapse();
             if (!wasExpanded) {
                 group.classList.add('is-expanded');

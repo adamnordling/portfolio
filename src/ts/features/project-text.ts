@@ -1,5 +1,5 @@
 import { on, qs, qsa, isTwoPanel } from '../utils/dom';
-import { canFoldInView, foldOncePassed, reveal } from '../utils/scroll';
+import { canFoldInView, foldOncePassed, reveal, type Span } from '../utils/scroll';
 
 /** Matches the description's 450ms expand transition. */
 const EXPAND_SETTLE_MS = 460;
@@ -66,10 +66,17 @@ export function initProjectText(): void {
         new ResizeObserver(measure).observe(paragraph);
         on(clamp, 'transitionend', measure);
 
+        const textSpan = (): Span => text.getBoundingClientRect();
+        /** The whole card if a phone's screen has room for it, or else from the title on. */
+        const readableSpan = (): Span => {
+            const whole = card.getBoundingClientRect();
+            return whole.height < window.innerHeight ? whole : textSpan();
+        };
+
         const toggle = (): void => {
             const expanded = !card.classList.contains('is-expanded');
-            // On phones from the title on, also when it folds. The picture above it can stay off the screen
-            if (!isTwoPanel()) reveal(text);
+            // On phones the title can be above the screen when the text folds
+            if (!isTwoPanel()) reveal(card, { toggles: true, spanOf: expanded ? readableSpan : textSpan });
             else if (expanded) reveal(card);
             setExpanded(expanded);
         };

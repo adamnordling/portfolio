@@ -105,10 +105,11 @@ export function createPopup<T>({ load, keyAttribute, render }: PopupOptions<T>):
         // By its height above the item, which stays the same if it is closed on the way.
         // Not measured on screen, where it is still growing
         const rise = -bubble.offsetTop;
-        reveal(item, () => {
+        const spanOf = (): Span => {
             const { top, bottom } = item.getBoundingClientRect();
             return { top: top - rise, bottom };
-        });
+        };
+        reveal(item, { spanOf });
     };
 
     window.addEventListener('site:languagechange', () => {

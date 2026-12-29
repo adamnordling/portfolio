@@ -10,13 +10,14 @@ export interface Span {
 const page = document.documentElement;
 
 /**
- * Where something opened ends up: this far from the edges (`topInset`, `bottomInset`). Its start counts as cropped
- * when closer to the top than `topTolerance`. The desktop panels fade out at their edges, so they need more room.
+ * Where something opened ends up in a desktop panel: this far from the edges (`topInset`, `bottomInset`), as they fade
+ * out there. Its start counts as cropped when closer to the top than `topTolerance`.
  */
-const PAGE = { topInset: 24, bottomInset: 16, topTolerance: -8 };
 const PANEL = { topInset: 80, bottomInset: 40, topTolerance: 24 };
-/** With this much of the screen left for it, there is enough to see on a phone without moving the page. */
-const ENOUGH_IN_VIEW = 150;
+/** The same distance on the page, at both edges. */
+const PAGE_INSET = 16;
+/** The page does not move for less than this: nothing worth seeing is hidden, and small jerks are only dizzying. */
+const SMALLEST_MOVE = 24;
 
 /** What scrolls for an element: the page on one column, or the desktop panel it sits in. */
 function scrollerOf(element: HTMLElement): HTMLElement | null {
@@ -92,79 +93,91 @@ function glide(scroller: HTMLElement, duration: number, aim: () => Aim): void {
     frame = requestAnimationFrame(step);
 }
 
-/** How close to the top the start of something may come, given where it would be without scrolling. */
-function clearanceOf(scroller: HTMLElement, restsAt: number): number {
-    const { topInset, topTolerance } = scroller === page ? PAGE : PANEL;
-    if (restsAt < topTolerance) return topInset;
-    if (scroller !== page) return Math.min(restsAt, topInset);
-
-    // The page only comes up when there is hardly anything to see: small moves under the thumb are just dizzying
-    const height = window.innerHeight;
-    return height - restsAt < ENOUGH_IN_VIEW ? Math.min(restsAt, height * 0.3) : restsAt;
-}
-
-/**
- * How far something on the page is about to move up, because the lists open above it close when it opens.
- * Found by closing them for a moment, which is over before anything is drawn.
- */
-function foldingAbove(element: HTMLElement): number {
-    const lists = qsa(':is(.edu-group, .skill-group).is-expanded').filter(list => !list.contains(element));
-    if (lists.length === 0) return 0;
+/** Tries out how the page will be with these open ones closed and closed ones open. Over before anything is drawn. */
+function tryToggled<T>(elements: HTMLElement[], measure: () => T): T {
+    if (elements.length === 0) return measure();
 
     const scrolled = page.scrollTop;
-    const topOnPage = (): number => page.scrollTop + element.getBoundingClientRect().top;
-    const before = topOnPage();
-    lists.forEach(list => {
-        list.classList.add('is-instant');
-        list.classList.remove('is-expanded');
+    const toggle = (element: HTMLElement): void => {
+        element.classList.toggle('is-expanded');
+    };
+    elements.forEach(element => {
+        element.classList.add('is-instant');
+        toggle(element);
     });
-    const folds = before - topOnPage();
+    const result = measure();
 
-    lists.forEach(list => {
-        list.classList.add('is-expanded');
-    });
-    // Asking for the position also lays the page out as it was, for the real closing to start from.
-    // Without the lists the page can have been too short to stay scrolled this far
+    elements.forEach(toggle);
+    // Asking for the position also lays the page out as it was, for the real change to start from.
+    // The page can have been too short for a moment to stay scrolled this far
     if (page.scrollTop !== scrolled) page.scrollTo({ top: scrolled, behavior: 'instant' });
-    lists.forEach(list => {
-        list.classList.remove('is-instant');
+    elements.forEach(element => {
+        element.classList.remove('is-instant');
     });
-    return folds < 1 ? 0 : folds;
+    return result;
 }
 
 /**
- * Brings something into view while it unfolds, moving only as far as needed: its end comes into view, but its start
- * never leaves it. Call it before anything changes, as things above can fold at the same time. A desktop panel then
- * scrolls along to keep the start where it was tapped. The page does not, as its lists fill the screen and scrolling
- * against one that folds makes everything shake: there, what was tapped slides up to where that list was.
+ * Glides to where all of it can be seen once everything is open or closed, or else from its start on. Lists above it
+ * can close at the same time. The page never scrolls against that, which makes everything shake: what was tapped slides
+ * up to where that list was, and any scrolling goes in step with it.
  */
-export function reveal(element: HTMLElement, spanOf: () => Span = (): Span => element.getBoundingClientRect()): void {
-    const scroller = scrollerOf(element);
-    if (!scroller) return;
+function revealOnPage(element: HTMLElement, spanOf: () => Span, toggles: boolean): void {
+    const topOnPage = (): number => page.scrollTop + element.getBoundingClientRect().top;
+    const from = page.scrollTop;
+    const tappedAt = topOnPage();
 
-    const { bottomInset } = scroller === page ? PAGE : PANEL;
-    const folds = scroller === page ? foldingAbove(element) : 0;
-    const scrolled = scroller.scrollTop;
-    const tappedAt = spanOf().top - viewOf(scroller).top;
-    const restsAt = tappedAt - folds;
-    const clearance = clearanceOf(scroller, restsAt);
-
-    glide(scroller, GLIDE_MS, () => {
-        const view = viewOf(scroller);
+    const closing = qsa(':is(.edu-group, .skill-group).is-expanded').filter(list => !list.contains(element));
+    const { start, end, folds } = tryToggled(toggles ? [...closing, element] : closing, () => {
         const { top, bottom } = spanOf();
-        const folded = folds > 0 ? scrolled + tappedAt - (scroller.scrollTop + top - view.top) : 0;
-        const toFold = folds - folded;
-        // As scroll positions once all has folded, which stay the same while the page moves
-        const startAtTop = scroller.scrollTop + top - view.top - toFold;
-        const endAtBottom = scroller.scrollTop + bottom - view.bottom - toFold;
-        const from = startAtTop - restsAt;
-        return {
-            from,
-            to: Math.min(Math.max(from, endAtBottom + bottomInset), startAtTop - clearance),
-            // In step with the folding, so what was tapped moves one way only
-            progress: folds > 0 ? Math.max(0, Math.min(1, folded / folds)) : undefined
-        };
+        return { start: page.scrollTop + top, end: page.scrollTop + bottom, folds: tappedAt - topOnPage() };
     });
+
+    const startInView = start - PAGE_INSET;
+    const endInView = end - window.innerHeight + PAGE_INSET;
+    const wanted = from > start ? startInView : Math.max(from, Math.min(endInView, startInView));
+    const to = Math.abs(wanted - from) < SMALLEST_MOVE ? from : wanted;
+
+    glide(page, GLIDE_MS, () => ({
+        from,
+        to,
+        progress: folds >= 1 ? Math.max(0, Math.min(1, (tappedAt - topOnPage()) / folds)) : undefined
+    }));
+}
+
+/** Moves only as far as needed: its end comes into view, but its start never leaves it. */
+function revealInPanel(panel: HTMLElement, spanOf: () => Span): void {
+    const { topInset, bottomInset, topTolerance } = PANEL;
+    const tappedAt = spanOf().top - viewOf(panel).top;
+    const clearance = tappedAt < topTolerance ? topInset : Math.min(tappedAt, topInset);
+
+    glide(panel, GLIDE_MS, () => {
+        const view = viewOf(panel);
+        const { top, bottom } = spanOf();
+        // As scroll positions, which stay the same while the panel moves
+        const startAtTop = panel.scrollTop + top - view.top;
+        const endAtBottom = panel.scrollTop + bottom - view.bottom;
+        // Where it was tapped, also when something above folds at the same time
+        const from = startAtTop - tappedAt;
+        return { from, to: Math.min(Math.max(from, endAtBottom + bottomInset), startAtTop - clearance) };
+    });
+}
+
+interface RevealOptions {
+    /** What has to be seen, when that is not simply the element itself. */
+    spanOf?: () => Span;
+    /** Its `is-expanded` is about to be switched. */
+    toggles?: boolean;
+}
+
+/** Brings something into view while it unfolds. Call it before anything changes. */
+export function reveal(
+    element: HTMLElement,
+    { spanOf = (): Span => element.getBoundingClientRect(), toggles = false }: RevealOptions = {}
+): void {
+    const scroller = scrollerOf(element);
+    if (scroller === page) revealOnPage(element, spanOf, toggles);
+    else if (scroller) revealInPanel(scroller, spanOf);
 }
 
 export function glideToTop(scroller: HTMLElement): void {

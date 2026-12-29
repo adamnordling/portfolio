@@ -17,7 +17,7 @@ export function initBio(): void {
         // Only the open text can be selected, and doing so must not fold it. The button always works
         if (!expanded && !onButton && window.getSelection()?.toString()) return;
         // On phones its start can be above the screen when it folds
-        if (expanded || !isTwoPanel()) reveal(bioCard);
+        if (expanded || !isTwoPanel()) reveal(bioCard, { toggles: true });
         setExpanded(bioCard, expanded);
     });
 

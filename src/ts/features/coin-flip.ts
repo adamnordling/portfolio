@@ -9,7 +9,7 @@ export function initCoinFlip(): void {
     // On the card, as that is round: the corners outside the photo do nothing
     on(qs('.profile-card-inner'), 'click', () => {
         if (prefersReducedMotion()) return;
-        reveal(coin, () => restingRect(coin));
+        reveal(coin, { spanOf: () => restingRect(coin) });
         coin.classList.add('is-spinning');
     });
     on(coin, 'animationend', () => {

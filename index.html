@@ -16,12 +16,14 @@
         <meta name="referrer" content="strict-origin-when-cross-origin" />
 
         <!-- 2. CRITICAL RENDERING PATH -->
+        <!-- Sizes are larger than the portrait is drawn, on purpose: its files are small and heavily compressed, and
+             look rough unless shrunk. Must match the img below, or the portrait downloads twice -->
         <link
             rel="preload"
             as="image"
             type="image/webp"
             imagesrcset="./src/assets/profile/profile-200.webp 200w, ./src/assets/profile/profile-300.webp 300w, ./src/assets/profile/profile-400.webp 400w, ./src/assets/profile/profile-600.webp 600w"
-            imagesizes="(max-width: 956px) 175px, 220px"
+            imagesizes="(max-width: 1250px) 220px, 600px"
             fetchpriority="high"
         />
         <link rel="stylesheet" href="./src/styles/main.css" />
@@ -241,7 +243,7 @@
                                             ./src/assets/profile/profile-400.webp 400w,
                                             ./src/assets/profile/profile-600.webp 600w
                                         "
-                                        sizes="(max-width: 956px) 175px, 220px"
+                                        sizes="(max-width: 1250px) 220px, 600px"
                                         alt="Adam Nordling Profile Portrait"
                                         data-sv-alt="Porträtt av Adam Nordling"
                                         class="profile-img"

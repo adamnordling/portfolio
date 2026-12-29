@@ -71,6 +71,7 @@
             align-items: center;
             gap: 14px;
             margin-top: 32px;
+            padding-bottom: 48px;
             font-family: var(--font-mono), monospace;
             font-size: 0.75rem;
             color: var(--text-muted);

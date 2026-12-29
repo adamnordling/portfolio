@@ -169,7 +169,10 @@
 
         .intro-quote.bio-card,
         .edu-group,
-        .skill-group {
+        .skill-group,
+        .activity-stats-bar,
+        .activity-item,
+        .activity-skeleton {
             padding-left: 14px;
         }
 

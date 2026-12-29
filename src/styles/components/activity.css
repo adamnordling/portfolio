@@ -5,30 +5,33 @@
     .section-activity {
         content-visibility: auto;
         contain-intrinsic-size: 0 auto 750px;
+        /* Room for the rings, which stick out past the line and would be cut off */
+        margin-left: -4px;
+        padding-left: 4px;
     }
 
-    /* No box: lines above and below the figures, then the commits */
-    .activity-feed {
-        margin-top: 4px;
-        border-top: 1px solid var(--border-color);
+    /* Same side line as in education.css, but unbroken: it is the branch the commits sit on */
+    .activity-stats-bar,
+    .activity-item,
+    .activity-skeleton {
+        padding: 8px 10px 8px 16px;
+        border-left: 2px solid var(--border-color);
     }
 
     .activity-stats-bar {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
-        border-bottom: 1px solid var(--border-color);
+        gap: 4px 18px;
     }
 
     .stat-pill {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        padding: 9px 8px;
         font-family: var(--font-mono), monospace;
         font-size: 0.75rem;
         color: var(--text-secondary);
-        flex: 1;
-        justify-content: center;
         cursor: default;
         user-select: none;
     }
@@ -37,7 +40,6 @@
     @media (max-width: 374px) {
         .stat-pill {
             gap: 4px;
-            padding: 9px 4px;
         }
 
         .stat-icon {
@@ -82,53 +84,44 @@
         flex-shrink: 0;
     }
 
-    /* Drawn like a git graph: a ring per commit, joined by a line */
+    /* Drawn like a git graph: a ring per commit, on the line */
     .activity-item {
         position: relative;
-        display: flex;
-        align-items: flex-start;
-        gap: 12px;
-        padding-left: 4px;
+        display: block;
         font-size: 0.84rem;
         text-decoration: none;
         color: inherit;
         cursor: pointer;
+        transition:
+            border-color 0.25s ease,
+            background 0.25s ease;
     }
 
     /* Inside the row, as the panel cuts off what sticks out */
     .activity-item:focus-visible {
         outline-offset: -2px;
+        border-left-color: var(--accent);
     }
 
-    .activity-item:hover .activity-title {
-        color: var(--accent);
+    /* Mouse only: on touch, :hover sticks after a tap */
+    @media (hover: hover) and (pointer: fine) {
+        .activity-item:hover {
+            border-left-color: var(--accent);
+            background: var(--hover-tint);
+        }
+
+        .activity-item:hover .activity-title {
+            color: var(--accent);
+        }
     }
 
-    /* Runs through the middle of the rings, 9px in and 19px down */
-    .activity-item::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        left: 9px;
-        width: 1px;
-        background: var(--border-color);
-    }
-
-    .activity-item:first-of-type::before {
-        top: 19px;
-    }
-
-    .activity-item:last-of-type::before {
-        bottom: calc(100% - 19px);
-    }
-
+    /* Centred on the 2px line, and level with the title */
     .activity-node {
-        position: relative;
-        flex-shrink: 0;
-        width: 11px;
-        height: 11px;
-        margin-top: 14px;
+        position: absolute;
+        top: 14px;
+        left: -6px;
+        width: 10px;
+        height: 10px;
         border: 2px solid var(--text-muted);
         border-radius: 50%;
         background: var(--bg-color);
@@ -142,27 +135,25 @@
         border-color: var(--accent);
     }
 
-    .activity-item:hover .activity-node,
     .activity-item:focus-visible .activity-node {
         border-color: var(--accent);
         background: var(--accent);
     }
 
+    @media (hover: hover) and (pointer: fine) {
+        .activity-item:hover .activity-node {
+            border-color: var(--accent);
+            background: var(--accent);
+        }
+    }
+
     .activity-body {
         display: flex;
-        flex: 1;
         flex-direction: column;
         gap: 2px;
-        min-width: 0;
-        padding: 9px 0;
-        border-bottom: 1px solid var(--border-color);
     }
 
-    .activity-item:last-of-type .activity-body {
-        border-bottom: none;
-    }
-
-    /* Phones show the five latest, so the fifth ends the list there */
+    /* Phones show the five latest */
     @media (max-width: 768px) {
         .section-activity {
             contain-intrinsic-size: 0 auto 400px;
@@ -170,14 +161,6 @@
 
         .activity-item:nth-of-type(n + 6) {
             display: none;
-        }
-
-        .activity-item:nth-of-type(5)::before {
-            bottom: calc(100% - 19px);
-        }
-
-        .activity-item:nth-of-type(5) .activity-body {
-            border-bottom: none;
         }
     }
 
@@ -223,7 +206,6 @@
         font-size: 0.82rem;
         color: var(--text-muted);
         font-family: var(--font-mono), monospace;
-        padding: 12px 8px;
     }
 
     .activity-pulse {

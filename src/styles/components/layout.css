@@ -96,10 +96,13 @@
             --reach: calc(var(--panel-gap, 70px) - 6px);
         }
 
+        /* And 4px out to the left, so the commit rings on their line are not cut off */
         .left-panel {
-            flex-basis: calc(var(--panel-share, 42%) + var(--reach));
+            flex-basis: calc(var(--panel-share, 42%) + var(--reach) + 4px);
             margin-right: calc(-1 * var(--reach));
+            margin-left: -4px;
             padding-right: calc(var(--panel-pad, 25px) + var(--reach) - 10px);
+            padding-left: 4px;
         }
 
         .right-panel {

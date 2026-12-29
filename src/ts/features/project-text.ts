@@ -24,12 +24,21 @@ export function initProjectText(): void {
         grid.classList.add('is-held');
     };
 
+    /** When the place below a card is empty, as beside a last odd one, it opens into that. */
+    const useRoomBelow = (card: HTMLElement): void => {
+        // Cards that are filtered out have no height
+        const lower = cards.filter(other => other.card.offsetHeight > 0 && other.card.offsetTop > card.offsetTop);
+        const hasRoom = lower.length > 0 && lower.every(other => other.card.offsetLeft !== card.offsetLeft);
+        card.classList.toggle('has-room-below', hasRoom);
+    };
+
     const releaseHeights = (): void => {
         clearTimeout(releaseTimer);
         if (cards.some(({ card }) => card.classList.contains('is-expanded'))) return;
         grid?.classList.remove('is-held');
         cards.forEach(({ card }) => {
             card.style.minHeight = '';
+            card.classList.remove('has-room-below');
         });
     };
 
@@ -48,8 +57,12 @@ export function initProjectText(): void {
 
         const setExpanded = (expanded: boolean): void => {
             if (card.classList.contains('is-expanded') === expanded) return;
-            if (expanded) holdHeights();
-            else releaseAfterFold();
+            if (expanded) {
+                holdHeights();
+                useRoomBelow(card);
+            } else {
+                releaseAfterFold();
+            }
             card.classList.toggle('is-expanded', expanded);
             button.setAttribute('aria-expanded', String(expanded));
         };

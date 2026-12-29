@@ -180,6 +180,11 @@
         align-items: start;
     }
 
+    /* Nor does it push down the next row when the place below it is empty. Set in project-text.ts */
+    .app-card.has-room-below {
+        grid-row: span 2;
+    }
+
     .desc-hint {
         align-self: flex-start;
         margin-bottom: 14px;

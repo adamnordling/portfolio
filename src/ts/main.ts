@@ -28,6 +28,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initProjectText();
     initCoinFlip();
     initPanels();
+    // Not left for later: an early click would do nothing
+    initClipboard();
 
     // 2. Schedule secondary background widgets in an idle slice to prevent long-task TBT
     whenIdle(() => {
@@ -36,7 +38,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         initCanvasBackground();
         initCardTilt();
-        initClipboard();
         initBackToTop();
         initKeyboard();
         initTooltips();

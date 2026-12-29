@@ -1,7 +1,6 @@
-import { qs, qsa, on, crossfade } from '../utils/dom';
+import { qs, qsa, on, closeMenus, crossfade } from '../utils/dom';
 
 export function initProjectFilter(): void {
-    const filterDropdown = qs('.filter-dropdown');
     const filterButtons = qsa('.filter-btn');
     const searchInput = qs('#project-search-input') as HTMLInputElement | null;
     const searchToggle = qs('.search-toggle');
@@ -82,14 +81,33 @@ export function initProjectFilter(): void {
                     applyFilters();
                     if (e.detail === 0) cards.find(card => card.style.display !== 'none')?.focus();
                 });
-
-                filterDropdown?.classList.remove('menu-open');
-                qs('#active-filter-label')?.setAttribute('aria-expanded', 'false');
             });
         });
     }
 
+    initFilterMenu();
     updateCategoryCounts();
+}
+
+function initFilterMenu(): void {
+    const trigger = qs('#active-filter-label');
+    const dropdown = qs('#projects-filter');
+    if (!trigger || !dropdown) return;
+
+    on(trigger, 'click', () => {
+        const isOpen = dropdown.classList.toggle('menu-open');
+        trigger.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    // Tabbing out of the menu closes it
+    on(dropdown, 'focusout', (e: FocusEvent) => {
+        if (e.relatedTarget && !dropdown.contains(e.relatedTarget as Node)) closeMenus();
+    });
+
+    // So does any click, also on a category. The button's own has just opened or closed it
+    on(document, 'click', (e: MouseEvent) => {
+        if (!trigger.contains(e.target as Node)) closeMenus();
+    });
 }
 
 function updateCategoryCounts(): void {

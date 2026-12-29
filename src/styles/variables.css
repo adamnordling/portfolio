@@ -41,6 +41,11 @@
         color-scheme: light;
     }
 
+    /* The page's own scrollbar follows the root, not the body */
+    :root:has(> body.light-theme) {
+        color-scheme: light;
+    }
+
     /* Phone and tablet screens show near black darker and near white brighter than most monitors do,
        and their sand is fainter. A little less of both looks the same there */
     @media (pointer: coarse) {

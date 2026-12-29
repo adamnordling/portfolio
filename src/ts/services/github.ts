@@ -58,6 +58,8 @@ const COMMITS_SHOWN = 10;
 const CHECK_INTERVAL_MS = 10 * 60 * 1000;
 /** Refetch everything this often anyway: totals lag behind pushes, and deletions are not pushes. */
 const FULL_REFRESH_MS = 60 * 60 * 1000;
+/** A request that hangs would otherwise leave "Connecting to GitHub..." on screen for minutes. */
+const REQUEST_TIMEOUT_MS = 10 * 1000;
 
 let renderedHtml = '';
 
@@ -82,8 +84,12 @@ function writeCache(activity: Activity): void {
 }
 
 async function request(path: string): Promise<Response> {
-    // `no-cache` still asks GitHub every time, but an unchanged answer comes back empty
-    return fetch(`${API}${path}`, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-cache' });
+    return fetch(`${API}${path}`, {
+        headers: { Accept: 'application/vnd.github+json' },
+        // Still asks GitHub every time, but an unchanged answer comes back empty
+        cache: 'no-cache',
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+    });
 }
 
 /** Resolves to `undefined` on any failure, for figures that can fall back to their last value. */
@@ -314,10 +320,15 @@ function fadeInOnceSeen(activityFeed: HTMLElement): void {
 
 /** Shows the saved activity at once, then updates it only if GitHub has something new. */
 export async function loadGitHubActivity(): Promise<void> {
-    const cached = readCache();
+    let cached = readCache();
     if (cached) {
-        renderActivity(cached);
-        if (Date.now() - cached.checkedAt < CHECK_INTERVAL_MS) return;
+        try {
+            renderActivity(cached);
+            if (Date.now() - cached.checkedAt < CHECK_INTERVAL_MS) return;
+        } catch {
+            // A damaged copy would fail on every visit, so a new one replaces it
+            cached = null;
+        }
     }
 
     try {

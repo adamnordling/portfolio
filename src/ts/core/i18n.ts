@@ -1,4 +1,4 @@
-import { qs, qsa, on, closeMenus, crossfade } from '../utils/dom';
+import { qs, qsa, on, crossfade } from '../utils/dom';
 import { readStorage, writeStorage } from '../utils/storage';
 
 export type Language = 'en' | 'sv';
@@ -36,8 +36,6 @@ export function initI18n(): void {
         const saved = readStorage('site_lang');
         if (e.persisted && (saved === 'en' || saved === 'sv') && saved !== currentLanguage()) setLanguage(saved);
     });
-
-    initDropdownInteractions();
 }
 
 function setLanguage(lang: Language): void {
@@ -60,30 +58,5 @@ function toggleLanguage(): void {
         // Saved only when chosen: a detected language should keep following the browser
         writeStorage('site_lang', lang);
         setLanguage(lang);
-    });
-}
-
-function initDropdownInteractions(): void {
-    const filterTrigger = qs('#active-filter-label');
-    const filterDropdown = qs('#projects-filter');
-
-    if (filterTrigger && filterDropdown) {
-        on(filterTrigger, 'click', (e: MouseEvent) => {
-            e.stopPropagation();
-            const isOpen = filterDropdown.classList.toggle('menu-open');
-            filterTrigger.setAttribute('aria-expanded', String(isOpen));
-        });
-    }
-
-    // Tabbing out of the menu closes it
-    on(filterDropdown, 'focusout', (e: FocusEvent) => {
-        if (e.relatedTarget && !filterDropdown?.contains(e.relatedTarget as Node)) {
-            filterDropdown?.classList.remove('menu-open');
-            filterTrigger?.setAttribute('aria-expanded', 'false');
-        }
-    });
-
-    on(document, 'click', () => {
-        closeMenus();
     });
 }

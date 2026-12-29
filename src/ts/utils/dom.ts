@@ -56,7 +56,10 @@ export function isTwoPanel(width = window.innerWidth): boolean {
     return width > 1250;
 }
 
-/** The visitor's choice with the header button, or else their system's setting. See core/theme.ts. */
+/**
+ * The visitor's choice with the header button, or else their system's setting. See core/theme.ts.
+ * Only for what moves: fades always run.
+ */
 export function prefersReducedMotion(): boolean {
     return document.documentElement.dataset.motion !== 'on';
 }
@@ -66,9 +69,9 @@ export function scrollBehavior(): ScrollBehavior {
     return prefersReducedMotion() ? 'instant' : 'smooth';
 }
 
-/** Makes a change to the page while the old look fades into the new one, or at once with animations off. */
+/** Makes a change to the page while the old look fades into the new one. */
 export function crossfade(change: () => void): void {
-    if ('startViewTransition' in document && !prefersReducedMotion()) {
+    if ('startViewTransition' in document) {
         // Rejects when the next click cuts the fade short. The change is made all the same
         document.startViewTransition(change).ready.catch(() => undefined);
     } else {

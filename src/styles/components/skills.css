@@ -111,8 +111,9 @@
         transform: rotate(180deg);
     }
 
-    /* Short preview (max 3 languages + ...) */
+    /* The main skills, while folded. May use the row's padding, like the name */
     .skill-horizontal-preview {
+        margin-right: -10px;
         font-size: 0.78rem;
         color: var(--text-muted);
         font-family: var(--font-mono), monospace;

@@ -53,9 +53,8 @@ export default defineConfig(
                     ],
                     allowPropertyValues: { 'text-wrap': ['balance', 'pretty'] },
                     allowSelectors: [
+                        'active-view-transition',
                         'selection',
-                        'view-transition',
-                        'view-transition-group',
                         'view-transition-new',
                         'view-transition-old'
                     ]

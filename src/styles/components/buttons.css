@@ -23,7 +23,9 @@
         cursor: pointer;
         user-select: none;
         -webkit-user-select: none;
-        transition: box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+        transition:
+            box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+            transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .btn-primary {
@@ -73,6 +75,9 @@
     .btn-primary:active,
     .btn-secondary:active {
         opacity: 0.8;
+        /* Gives way while pressed. In quickly, so a short tap shows it too */
+        transform: scale(0.97);
+        transition-duration: 0.06s;
     }
 }
 

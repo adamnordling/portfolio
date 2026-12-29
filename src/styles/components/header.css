@@ -29,16 +29,29 @@
         font-size: 0.78rem;
         font-weight: 700;
         cursor: pointer;
-        transition: color 0.2s;
+        transition:
+            color 0.2s,
+            transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .header-btn:focus-visible {
         color: var(--accent);
     }
 
+    /* Gives way while pressed. In quickly, so a short tap shows it too */
+    .header-btn:active {
+        transform: scale(0.88);
+        transition-duration: 0.06s;
+    }
+
     /* Mouse only: on touch, :hover sticks after a tap */
     @media (hover: hover) and (pointer: fine) {
         .header-btn:hover {
+            color: var(--accent);
+        }
+
+        /* The browser forgets the hover during a fade, but the clicked button still has the focus */
+        :root:active-view-transition .header-btn:focus {
             color: var(--accent);
         }
     }

@@ -145,31 +145,37 @@
         animation-duration: 0.3s;
     }
 
-    /* The page can be used meanwhile */
-    ::view-transition {
-        pointer-events: none;
+    /* Meanwhile the browser ignores what is under the mouse, and would flash the normal cursor over a clicked button */
+    :root:active-view-transition {
+        cursor: pointer;
     }
 }
 
 /* Here so the standalone pages get it too. Same layer as before, so the cascade is unchanged */
 @layer responsive {
-    /* No movement until the inline theme script allows it: the visitor's choice, or else their system's setting.
-       Not zero, so animationend and transitionend still fire */
+    /* Nothing slides, unfolds, loops or scrolls by itself until the inline theme script allows it: the visitor's
+       choice, or else their system's setting. That is what makes people dizzy. Fades, colours and the small
+       turns and presses of buttons do not, so those always stay smooth */
     :root:not([data-motion='on']),
     :root:not([data-motion='on']) *,
+    :root:not([data-motion='on']) *::before,
+    :root:not([data-motion='on']) *::after {
+        transition-property:
+            background-color, border-color, box-shadow, color, filter, opacity, transform, visibility !important;
+        scroll-behavior: auto !important;
+    }
+
+    /* The exceptions only fade in. Not zero for the rest, so animationend still fires */
+    :root:not([data-motion='on']) *:not(.activity-feed > *, .dynamic-bubble, .tooltip),
     :root:not([data-motion='on']) *::before,
     :root:not([data-motion='on']) *::after {
         animation-delay: 0s !important;
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
-        transition-delay: 0s !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
     }
 
-    :root:not([data-motion='on'])::view-transition-group(*),
-    :root:not([data-motion='on'])::view-transition-old(*),
-    :root:not([data-motion='on'])::view-transition-new(*) {
-        animation: none !important;
+    /* Folds at once, but project-text.ts still needs to hear when it is done */
+    :root:not([data-motion='on']) .desc-clamp {
+        transition: max-height 0.01ms !important;
     }
 }

@@ -13,6 +13,7 @@ export interface Degree {
 
 export interface SkillGroup {
     name: Label;
+    /** The main skills, shown while folded. At most 26 characters, or small laptops cut it off. */
     preview: Label;
     skills: { key: keyof typeof SKILLS_DATA; label: Label }[];
 }
@@ -113,7 +114,7 @@ export const SKILL_COLUMNS: SkillGroup[][] = [
     [
         {
             name: { en: 'Languages', sv: 'Programmeringsspråk' },
-            preview: { en: 'Python, Java, TypeScript...', sv: 'Python, Java, TypeScript...' },
+            preview: 'Python, Java, TypeScript',
             skills: [
                 { key: 'python', label: 'Python' },
                 { key: 'java', label: 'Java' },
@@ -127,7 +128,7 @@ export const SKILL_COLUMNS: SkillGroup[][] = [
         },
         {
             name: { en: 'AI & Machine Learning', sv: 'AI & Maskininlärning' },
-            preview: { en: 'Deep Learning, Optuna, TensorFlow...', sv: 'Djupinlärning, Optuna, TensorFlow...' },
+            preview: { en: 'Deep Learning, Data Mining', sv: 'Djupinlärning, Data Mining' },
             skills: [
                 {
                     key: 'deep-learning',
@@ -147,7 +148,7 @@ export const SKILL_COLUMNS: SkillGroup[][] = [
         },
         {
             name: { en: 'Web & Fullstack', sv: 'Webb & Fullstack' },
-            preview: { en: 'Node.js, Express, Angular...', sv: 'Node.js, Express, Angular...' },
+            preview: 'Node.js, Express, Angular',
             skills: [
                 { key: 'node-express', label: 'Node.js & Express' },
                 { key: 'angular', label: 'Angular' },
@@ -161,7 +162,7 @@ export const SKILL_COLUMNS: SkillGroup[][] = [
         },
         {
             name: { en: 'Architecture & Compilers', sv: 'Arkitektur & Kompilatorer' },
-            preview: { en: 'Compilers, AST, Bytecode...', sv: 'Kompilatorer, AST, Bytekod...' },
+            preview: { en: 'Compilers, AST, Bytecode', sv: 'Kompilatorer, AST, Bytekod' },
             skills: [
                 { key: 'compilers', label: { en: 'Compiler Construction & AST', sv: 'Kompilatorkonstruktion & AST' } },
                 { key: 'bytecode', label: { en: 'Bytecode & Virtual Machines', sv: 'Bytekod & Virtuella maskiner' } },
@@ -176,7 +177,7 @@ export const SKILL_COLUMNS: SkillGroup[][] = [
     [
         {
             name: { en: 'Security & Networks', sv: 'Säkerhet & Nätverk' },
-            preview: { en: 'Wireshark, OWASP, Cryptography...', sv: 'Wireshark, OWASP, Kryptografi...' },
+            preview: 'Wireshark, OWASP, PKI',
             skills: [
                 { key: 'wireshark', label: { en: 'Wireshark & Packet Analysis', sv: 'Wireshark & Paketanalys' } },
                 {
@@ -190,7 +191,7 @@ export const SKILL_COLUMNS: SkillGroup[][] = [
         },
         {
             name: { en: 'DevOps & Cloud', sv: 'DevOps & Moln' },
-            preview: { en: 'Docker, CI/CD, Cloudflare...', sv: 'Docker, CI/CD, Cloudflare...' },
+            preview: 'Docker, CI/CD, Cloudflare',
             skills: [
                 { key: 'docker', label: { en: 'Docker & Containerization', sv: 'Docker & Containerisering' } },
                 { key: 'cicd', label: 'GitLab & GitHub CI/CD' },
@@ -200,7 +201,7 @@ export const SKILL_COLUMNS: SkillGroup[][] = [
         },
         {
             name: { en: 'Data & Databases', sv: 'Data & Databaser' },
-            preview: { en: 'MongoDB, PyArrow, Pandas...', sv: 'MongoDB, PyArrow, Pandas...' },
+            preview: 'MongoDB, PyArrow, Pandas',
             skills: [
                 { key: 'mongodb', label: 'MongoDB (NoSQL)' },
                 { key: 'pyarrow', label: { en: 'PyArrow & Feather Storage', sv: 'PyArrow & Feather-lagring' } },
@@ -209,7 +210,7 @@ export const SKILL_COLUMNS: SkillGroup[][] = [
         },
         {
             name: { en: 'Forensics & Systems', sv: 'Forensik & System' },
-            preview: { en: 'Digital Forensics, Linux, Sockets...', sv: 'Digital forensik, Linux, Sockets...' },
+            preview: { en: 'Forensics, Linux, Sockets', sv: 'Forensik, Linux, Sockets' },
             skills: [
                 {
                     key: 'digital-forensics',

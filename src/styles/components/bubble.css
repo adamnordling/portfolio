@@ -60,6 +60,11 @@
         animation: bubble-out 0.15s ease forwards;
     }
 
+    /* With animations off it only fades: this outranks the keyframes */
+    :root:not([data-motion='on']) .dynamic-bubble {
+        transform: none !important;
+    }
+
     /* A folding group cuts the bubble off, so there it goes at once */
     :is(.edu-group, .skill-group):not(.is-expanded) .is-leaving {
         display: none;

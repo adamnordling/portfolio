@@ -1,5 +1,5 @@
 import { currentLanguage, translateAttributes } from '../core/i18n';
-import { prefersReducedMotion, qs } from '../utils/dom';
+import { qs } from '../utils/dom';
 import { escapeHTML, sanitizeGithubUrl } from '../utils/security';
 
 interface CommitItem {
@@ -286,7 +286,7 @@ function renderActivity({ commits, dates, totalCommits, totalRepos }: Activity):
 
 /** The rows fade in down the line, but only once in view: they are often ready before the visitor gets there. */
 function fadeInOnceSeen(activityFeed: HTMLElement): void {
-    if (prefersReducedMotion() || !('IntersectionObserver' in window)) return;
+    if (!('IntersectionObserver' in window)) return;
 
     activityFeed.classList.add('is-waiting');
     const observer = new IntersectionObserver(

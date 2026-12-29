@@ -8,6 +8,7 @@ export interface Degree {
     title: Label;
     credits: Label;
     years: string;
+    /** The `id` is the course code, shown after the name where there is room. */
     columns: { id: keyof typeof EDUCATION_COURSES; label: Label; thesis?: true }[][];
 }
 
@@ -25,40 +26,24 @@ export const DEGREES: Degree[] = [
         years: '2023 – 2026',
         columns: [
             [
-                { id: '4DV650', label: { en: 'Systems Modeling (4DV650)', sv: 'Systemmodellering (4DV650)' } },
-                { id: '4DV507', label: { en: 'Code Transformation (4DV507)', sv: 'Kodtransformation (4DV507)' } },
-                { id: '4DV651', label: { en: 'Model-based Project (4DV651)', sv: 'Modellbaserat projekt (4DV651)' } },
-                { id: '4DV701', label: { en: 'Formal Methods (4DV701)', sv: 'Formella metoder (4DV701)' } },
-                {
-                    id: '4DV504',
-                    label: { en: 'Selected Topics in CS (4DV504)', sv: 'Valda ämnen i datavetenskap (4DV504)' }
-                },
-                { id: '4DV660', label: { en: 'Machine Learning (4DV660)', sv: 'Maskininlärning (4DV660)' } },
-                { id: '4DV657', label: { en: 'Parallel Computing (4DV657)', sv: 'Parallella beräkningar (4DV657)' } },
-                { id: '4DV652', label: { en: 'Data Intensive Systems (4DV652)', sv: 'Dataintensiva system (4DV652)' } },
-                { id: '4DV661', label: { en: 'Deep Machine Learning (4DV661)', sv: 'Djup maskininlärning (4DV661)' } }
+                { id: '4DV650', label: { en: 'Systems Modeling', sv: 'Systemmodellering' } },
+                { id: '4DV507', label: { en: 'Code Transformation', sv: 'Kodtransformation' } },
+                { id: '4DV651', label: { en: 'Model-based Project', sv: 'Modellbaserat projekt' } },
+                { id: '4DV701', label: { en: 'Formal Methods', sv: 'Formella metoder' } },
+                { id: '4DV504', label: { en: 'Selected Topics in CS', sv: 'Valda ämnen i datavetenskap' } },
+                { id: '4DV660', label: { en: 'Machine Learning', sv: 'Maskininlärning' } },
+                { id: '4DV657', label: { en: 'Parallel Computing', sv: 'Parallella beräkningar' } },
+                { id: '4DV652', label: { en: 'Data Intensive Systems', sv: 'Dataintensiva system' } },
+                { id: '4DV661', label: { en: 'Deep Machine Learning', sv: 'Djup maskininlärning' } }
             ],
             [
-                { id: '2DV614', label: { en: 'Lean Startup (2DV614)', sv: 'Lean Startup (2DV614)' } },
-                {
-                    id: '4DV805',
-                    label: { en: 'Information Visualization (4DV805)', sv: 'Informationsvisualisering (4DV805)' }
-                },
-                { id: '4DV510', label: { en: 'Data Mining (4DV510)', sv: 'Data Mining (4DV510)' } },
-                { id: '4DV807', label: { en: 'Visualization Project (4DV807)', sv: 'Visualiseringsprojekt (4DV807)' } },
-                {
-                    id: '4DV806',
-                    label: { en: 'Advanced Visualization (4DV806)', sv: 'Avancerad visualisering (4DV806)' }
-                },
-                {
-                    id: '4DV502',
-                    label: { en: 'Scientific Methods in CS (4DV502)', sv: 'Vetenskapliga metoder (4DV502)' }
-                },
-                {
-                    id: '5DV50E',
-                    label: { en: "Master's Thesis (5DV50E)", sv: 'Masterexamensarbete (5DV50E)' },
-                    thesis: true
-                }
+                { id: '2DV614', label: { en: 'Lean Startup', sv: 'Lean Startup' } },
+                { id: '4DV805', label: { en: 'Information Visualization', sv: 'Informationsvisualisering' } },
+                { id: '4DV510', label: { en: 'Data Mining', sv: 'Data Mining' } },
+                { id: '4DV807', label: { en: 'Visualization Project', sv: 'Visualiseringsprojekt' } },
+                { id: '4DV806', label: { en: 'Advanced Visualization', sv: 'Avancerad visualisering' } },
+                { id: '4DV502', label: { en: 'Scientific Methods in CS', sv: 'Vetenskapliga metoder' } },
+                { id: '5DV50E', label: { en: "Master's Thesis", sv: 'Masterexamensarbete' }, thesis: true }
             ]
         ]
     },
@@ -68,43 +53,33 @@ export const DEGREES: Degree[] = [
         years: '2020 – 2023',
         columns: [
             [
-                { id: '1MA441', label: { en: 'Basic Mathematics (1MA441)', sv: 'Grundläggande matematik (1MA441)' } },
+                { id: '1MA441', label: { en: 'Basic Mathematics', sv: 'Grundläggande matematik' } },
+                { id: '1DV501', label: { en: 'Introduction to Programming', sv: 'Introduktionsprogrammering' } },
+                { id: '1DV700', label: { en: 'Computer Security', sv: 'Datorsäkerhet' } },
+                { id: '1DV510', label: { en: 'Technical Communication', sv: 'Teknisk kommunikation' } },
+                { id: '1DV503', label: { en: 'Database Technology', sv: 'Databasteknik' } },
+                { id: '1DV502', label: { en: 'Object-Oriented Programming', sv: 'Objektorienterad programmering' } },
+                { id: '1MA462', label: { en: 'Discrete Mathematics', sv: 'Diskret matematik' } },
+                { id: '1DV508', label: { en: 'Project in CS', sv: 'Projekt i datavetenskap' } },
+                { id: '1DT301', label: { en: 'Computer Technology 1', sv: 'Datorteknik 1' } },
                 {
-                    id: '1DV501',
-                    label: { en: 'Intro to Programming (1DV501)', sv: 'Introduktionsprogrammering (1DV501)' }
+                    id: '1DV607',
+                    label: { en: 'Object-Oriented Analysis & Design', sv: 'Objektorienterad analys & design' }
                 },
-                { id: '1DV700', label: { en: 'Computer Security (1DV700)', sv: 'Datorsäkerhet (1DV700)' } },
-                {
-                    id: '1DV510',
-                    label: { en: 'Technical Communication (1DV510)', sv: 'Teknisk kommunikation (1DV510)' }
-                },
-                { id: '1DV503', label: { en: 'Database Technology (1DV503)', sv: 'Databasteknik (1DV503)' } },
-                { id: '1DV502', label: { en: 'Object-Oriented Prog (1DV502)', sv: 'Objektorienterad prog (1DV502)' } },
-                { id: '1MA462', label: { en: 'Discrete Mathematics (1MA462)', sv: 'Diskret matematik (1MA462)' } },
-                { id: '1DV508', label: { en: 'Project in CS (1DV508)', sv: 'Projekt i datavetenskap (1DV508)' } },
-                { id: '1DT301', label: { en: 'Computer Technology 1 (1DT301)', sv: 'Datorteknik 1 (1DT301)' } },
-                { id: '1DV607', label: { en: 'OO Analysis & Design (1DV607)', sv: 'OO Analys & Design (1DV607)' } },
-                { id: '1DV512', label: { en: 'Operating Systems (1DV512)', sv: 'Operativsystem (1DV512)' } }
+                { id: '1DV512', label: { en: 'Operating Systems', sv: 'Operativsystem' } }
             ],
             [
-                { id: '1ME321', label: { en: 'Web Technology 1 (1ME321)', sv: 'Webbteknik 1 (1ME321)' } },
-                { id: '1DV701', label: { en: 'Computer Networks (1DV701)', sv: 'Datanät (1DV701)' } },
-                { id: '1MA464', label: { en: 'Cryptography (1MA464)', sv: 'Kryptografi (1MA464)' } },
-                { id: '2DV702', label: { en: 'Internet Security (2DV702)', sv: 'Internetsäkerhet (2DV702)' } },
-                { id: '1DV721', label: { en: 'System Administration (1DV721)', sv: 'Systemadministration (1DV721)' } },
-                {
-                    id: '2DV505',
-                    label: { en: 'Current Topics in CS (2DV505)', sv: 'Aktuella ämnen i datavetenskap (2DV505)' }
-                },
-                { id: '2DV703', label: { en: 'Wireless Security (2DV703)', sv: 'Trådlös säkerhet (2DV703)' } },
-                { id: '2DV704', label: { en: 'Digital Forensics (2DV704)', sv: 'Digital forensik (2DV704)' } },
-                { id: '1DV528', label: { en: 'Web Programming (1DV528)', sv: 'Webbprogrammering (1DV528)' } },
-                { id: '1ME322', label: { en: 'Web Technology 2 (1ME322)', sv: 'Webbteknik 2 (1ME322)' } },
-                {
-                    id: '2DV50E',
-                    label: { en: "Bachelor's Thesis (2DV50E)", sv: 'Kandidatarbete (2DV50E)' },
-                    thesis: true
-                }
+                { id: '1ME321', label: { en: 'Web Technology 1', sv: 'Webbteknik 1' } },
+                { id: '1DV701', label: { en: 'Computer Networks', sv: 'Datornät' } },
+                { id: '1MA464', label: { en: 'Cryptography', sv: 'Kryptografi' } },
+                { id: '2DV702', label: { en: 'Internet Security', sv: 'Internetsäkerhet' } },
+                { id: '1DV721', label: { en: 'System Administration', sv: 'Systemadministration' } },
+                { id: '2DV505', label: { en: 'Current Topics in CS', sv: 'Aktuella ämnen i datavetenskap' } },
+                { id: '2DV703', label: { en: 'Wireless Security', sv: 'Trådlös säkerhet' } },
+                { id: '2DV704', label: { en: 'Digital Forensics', sv: 'Digital forensik' } },
+                { id: '1DV528', label: { en: 'Web Programming', sv: 'Webbprogrammering' } },
+                { id: '1ME322', label: { en: 'Web Technology 2', sv: 'Webbteknik 2' } },
+                { id: '2DV50E', label: { en: "Bachelor's Thesis", sv: 'Kandidatarbete' }, thesis: true }
             ]
         ]
     }

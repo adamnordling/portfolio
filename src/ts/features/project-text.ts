@@ -68,9 +68,9 @@ export function initProjectText(): void {
 
         const toggle = (): void => {
             const expanded = !card.classList.contains('is-expanded');
-            if (expanded) reveal(card);
-            // On phones the title can be above the screen when the text folds
-            else if (!isTwoPanel()) reveal(qs('h3', card) ?? card);
+            // On phones from the title on, also when it folds. The picture above it can stay off the screen
+            if (!isTwoPanel()) reveal(text);
+            else if (expanded) reveal(card);
             setExpanded(expanded);
         };
 

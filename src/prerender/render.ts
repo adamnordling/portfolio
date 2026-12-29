@@ -33,7 +33,7 @@ function renderDegree({ title, credits, years, columns }: Degree): string {
                 .map(
                     ({ id, label, thesis }) =>
                         `<div class="course-item${thesis ? ' is-thesis' : ''}" data-course-id="${id}">
-                            <button type="button" class="item-trigger" aria-expanded="false">${wrapped(label)}</button>
+                            <button type="button" class="item-trigger" aria-expanded="false">${wrapped(label)}<span class="course-code"> (${id})</span></button>
                         </div>`
                 )
                 .join('\n');

@@ -231,22 +231,6 @@
         z-index: 700;
     }
 
-    .skill-group-header:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 3px;
-    }
-
-    .sub-skill-item > .item-trigger:focus-visible {
-        outline: none;
-    }
-
-    .sub-skill-item:has(> .item-trigger:focus-visible) {
-        outline: 2px solid var(--accent);
-        outline-offset: 2px;
-        background: color-mix(in srgb, var(--accent) 10%, transparent);
-        color: var(--accent);
-    }
-
     /* Rows a thumb can hit: the gaps between them become part of the rows */
     @media (pointer: coarse) {
         .skill-vertical-list {
@@ -254,7 +238,7 @@
         }
 
         .sub-skill-item {
-            padding-block: 6px;
+            padding-block: 5px;
         }
     }
 }

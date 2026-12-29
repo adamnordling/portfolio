@@ -49,6 +49,8 @@ interface Activity {
 }
 
 const GITHUB_USERNAME = 'adamnordling';
+/** Every public commit, newest first. The profile only shows how many there were per day. */
+const COMMITS_URL = `https://github.com/search?q=author%3A${GITHUB_USERNAME}&type=commits&s=author-date&o=desc`;
 const API = 'https://api.github.com';
 const CACHE_KEY = `gh_activity_${GITHUB_USERNAME}`;
 const COMMITS_SHOWN = 10;
@@ -272,8 +274,12 @@ function renderActivity({ commits, dates, totalCommits, totalRepos }: Activity):
         </div>
     `;
     const moreHtml = `
-        <a href="https://github.com/${GITHUB_USERNAME}" target="_blank" rel="noopener noreferrer" class="activity-item activity-more" style="--row: ${(commits.length + 1).toString()}">
-            <span lang="en">See all on GitHub</span><span lang="sv">Se allt på GitHub</span> ↗<span class="sr-only"><span lang="en"> (opens in new tab)</span><span lang="sv"> (öppnas i ny flik)</span></span>
+        <a href="${escapeHTML(COMMITS_URL)}" target="_blank" rel="noopener noreferrer" class="activity-more" style="--row: ${(commits.length + 1).toString()}">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                <path d="M9 18c-4.51 2-5-2-7-2"></path>
+            </svg>
+            <span lang="en">See all on GitHub ↗</span><span lang="sv">Se allt på GitHub ↗</span><span class="sr-only"><span lang="en"> (opens in new tab)</span><span lang="sv"> (öppnas i ny flik)</span></span>
         </a>
     `;
     const html = statsBarHtml + (commitsHtml || emptyHtml) + moreHtml;

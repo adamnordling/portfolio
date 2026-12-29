@@ -218,15 +218,6 @@
         background: color-mix(in srgb, var(--accent) 10%, transparent);
     }
 
-    .course-item:has(> .item-trigger:focus-visible) {
-        outline: 2px solid var(--accent);
-        outline-offset: 3px;
-    }
-
-    .course-item > .item-trigger:focus-visible {
-        outline: none;
-    }
-
     .course-item.is-thesis {
         font-weight: 600;
         color: var(--text-primary);
@@ -237,7 +228,8 @@
     }
 
     .course-item.is-thesis > .item-trigger::after {
-        content: ' ★';
+        /* A star, with a space that keeps it on the same row as the last word */
+        content: '\A0\2605';
         color: var(--accent);
     }
 
@@ -247,17 +239,33 @@
         width: 340px;
     }
 
-    /* Flip inward on the right column */
+    /* Reaches back to the left on the right column, however short the name is */
     @media (min-width: 901px) {
         .edu-course-col:last-child .course-item .white-talk-bubble {
-            left: auto;
-            right: 10px;
-            transform-origin: calc(100% - 32px) 100%;
+            left: -185px;
+            transform-origin: 232px 100%;
         }
 
         .edu-course-col:last-child .course-item .white-talk-bubble::after {
-            left: auto;
-            right: 24px;
+            left: 224px;
+        }
+    }
+
+    /* Beside the projects there is only room for the names. The codes are in the bubbles.
+       The first column has the longest names, so it may take what the second can spare */
+    @media (min-width: 1251px) {
+        .edu-courses-grid {
+            grid-template-columns: minmax(calc(50% - 4px), max-content) minmax(min-content, 1fr);
+            column-gap: 8px;
+        }
+
+        /* Enough for "System Administration" */
+        .edu-course-col:last-child {
+            min-width: 184px;
+        }
+
+        .course-code {
+            display: none;
         }
     }
 
@@ -290,7 +298,7 @@
         }
 
         .course-item {
-            padding-block: 8px;
+            padding-block: 5px;
         }
     }
 }

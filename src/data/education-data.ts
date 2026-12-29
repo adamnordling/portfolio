@@ -706,7 +706,7 @@ export const EDUCATION_COURSES = {
         code: '1DV701 · 7.5 HP (G1F)',
         title: {
             en: 'Computer Networks - An Introduction',
-            sv: 'Datanät - en introduktion'
+            sv: 'Datornät - en introduktion'
         },
         summary: { en: 'How data travels across the internet.', sv: 'Hur data tar sig fram över internet.' },
         points: {

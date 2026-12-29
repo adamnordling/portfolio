@@ -10,11 +10,18 @@
         -webkit-tap-highlight-color: transparent;
     }
 
-    /* The arrow of what opens a bubble. While open it turns up towards it, like the arrows of the rows */
+    /* Room for the arrow, so a name on two rows lines up beside it */
+    :is(.course-item, .sub-skill-item) > .item-trigger {
+        position: relative;
+        padding-left: 2ch;
+    }
+
+    /* The arrow of what opens a bubble. While open it turns up towards it, like the arrows of the rows.
+       Symbols are written as codes, so they show right whatever encoding the file is read in */
     :is(.course-item, .sub-skill-item) > .item-trigger::before {
-        content: '›';
-        display: inline-block;
-        margin-right: 1ch;
+        content: '\203A';
+        position: absolute;
+        left: 0;
         font-weight: 700;
         color: var(--text-muted);
         transition:
@@ -194,7 +201,7 @@
     }
 
     .bubble-points li::before {
-        content: '▸';
+        content: '\25B8';
         position: absolute;
         left: 0;
         color: var(--accent);

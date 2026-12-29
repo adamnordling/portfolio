@@ -124,9 +124,10 @@
             background 0.25s ease;
     }
 
-    /* Inside the row, as the panel cuts off what sticks out */
+    /* Its ring is inside, see reset.css */
     .activity-item:focus-visible {
-        outline-offset: -2px;
+        outline: none;
+        border-radius: 0;
         border-left-color: var(--accent);
     }
 
@@ -142,12 +143,42 @@
         }
     }
 
-    /* Where the line ends. Looks like "Read more" */
+    /* Looks like "Read more", centred like the figures at the other end of the line */
     .activity-more {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 11px 10px;
         font-family: var(--font-mono), monospace;
         font-size: 0.8rem;
         font-weight: 600;
+        line-height: 1;
+        text-decoration: none;
         color: var(--accent);
+    }
+
+    /* The line ends level with the text, while the row goes on below it for a thumb */
+    .activity-more::before {
+        content: '';
+        position: absolute;
+        inset: 0 auto 11px 0;
+        width: 2px;
+        background: var(--border-color);
+    }
+
+    /* Inside the row, as the panel cuts off what sticks out */
+    .activity-more:focus-visible {
+        outline-offset: -3px;
+        border-radius: 6px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .activity-more:hover {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
     }
 
     /* Centred on the 2px line, and level with the title */
@@ -198,7 +229,7 @@
             min-height: 360px;
         }
 
-        .activity-item:nth-of-type(n + 6):not(.activity-more) {
+        .activity-item:nth-of-type(n + 6) {
             display: none;
         }
     }

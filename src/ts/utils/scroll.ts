@@ -13,8 +13,10 @@ const page = document.documentElement;
  * Where something opened ends up: this far from the edges (`topInset`, `bottomInset`). Its start counts as cropped
  * when closer to the top than `topTolerance`. The desktop panels fade out at their edges, so they need more room.
  */
-const PAGE = { topInset: 72, bottomInset: 16, topTolerance: 8 };
+const PAGE = { topInset: 24, bottomInset: 16, topTolerance: -8 };
 const PANEL = { topInset: 80, bottomInset: 40, topTolerance: 24 };
+/** With this much of the screen left for it, there is enough to see on a phone without moving the page. */
+const ENOUGH_IN_VIEW = 150;
 
 /** What scrolls for an element: the page on one column, or the desktop panel it sits in. */
 function scrollerOf(element: HTMLElement): HTMLElement | null {
@@ -63,7 +65,11 @@ function glide(scroller: HTMLElement, duration: number, aim: () => { from: numbe
         const limit = scroller.scrollHeight - (view.bottom - view.top);
         const start = Math.max(0, Math.min(from, limit));
         const end = Math.max(0, Math.min(to, limit));
-        scroller.scrollTo({ top: start + (end - start) * eased, behavior: 'instant' });
+        const target = start + (end - start) * eased;
+        // When it only holds its place, rounding must not nudge it
+        if (start !== end || Math.abs(target - scroller.scrollTop) >= 1) {
+            scroller.scrollTo({ top: target, behavior: 'instant' });
+        }
 
         // A few frames more: with animations off, things still take one or two to unfold
         if (elapsed < ms + 50) frame = requestAnimationFrame(step);
@@ -79,6 +85,17 @@ function glide(scroller: HTMLElement, duration: number, aim: () => { from: numbe
     frame = requestAnimationFrame(step);
 }
 
+/** How close to the top the start of something may come, given where it was tapped. */
+function clearanceOf(scroller: HTMLElement, tappedAt: number): number {
+    const { topInset, topTolerance } = scroller === page ? PAGE : PANEL;
+    if (tappedAt < topTolerance) return topInset;
+    if (scroller !== page) return Math.min(tappedAt, topInset);
+
+    // The page only comes up when there is hardly anything to see: small moves under the thumb are just dizzying
+    const height = window.innerHeight;
+    return height - tappedAt < ENOUGH_IN_VIEW ? Math.min(tappedAt, height * 0.3) : tappedAt;
+}
+
 /**
  * Brings something into view while it unfolds, moving only as far as needed: its end comes into view, but its start
  * never leaves it. Call it before anything changes, as it also keeps the start where it was tapped when
@@ -88,9 +105,9 @@ export function reveal(element: HTMLElement, spanOf: () => Span = (): Span => el
     const scroller = scrollerOf(element);
     if (!scroller) return;
 
-    const { topInset, bottomInset, topTolerance } = scroller === page ? PAGE : PANEL;
+    const { bottomInset } = scroller === page ? PAGE : PANEL;
     const tappedAt = spanOf().top - viewOf(scroller).top;
-    const clearance = tappedAt < topTolerance ? topInset : Math.min(tappedAt, topInset);
+    const clearance = clearanceOf(scroller, tappedAt);
 
     glide(scroller, GLIDE_MS, () => {
         const view = viewOf(scroller);

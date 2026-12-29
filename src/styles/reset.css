@@ -75,9 +75,21 @@
         color: var(--text-primary);
     }
 
-    :focus-visible {
-        outline: 2px solid var(--accent);
+    /* Closes in softly on what Tab reaches. The small radius rounds the ring but hardly the element itself.
+       In the activity list it goes inside the row, clear of the line */
+    :focus-visible,
+    .activity-item:focus-visible .activity-body {
+        outline: 2px solid color-mix(in srgb, var(--accent) 75%, transparent);
         outline-offset: 3px;
+        border-radius: 2px;
+        animation: focus-in 0.2s ease;
+    }
+
+    @keyframes focus-in {
+        from {
+            outline-color: transparent;
+            outline-offset: 8px;
+        }
     }
 
     :focus:not(:focus-visible) {

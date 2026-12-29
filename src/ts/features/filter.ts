@@ -1,9 +1,10 @@
-import { qs, qsa, on, prefersReducedMotion } from '../utils/dom';
+import { qs, qsa, on, crossfade } from '../utils/dom';
 
 export function initProjectFilter(): void {
     const filterDropdown = qs('.filter-dropdown');
     const filterButtons = qsa('.filter-btn');
     const searchInput = qs('#project-search-input') as HTMLInputElement | null;
+    const searchToggle = qs('.search-toggle');
     const cards = qsa('.app-card');
 
     const applyFilters = (): void => {
@@ -12,9 +13,10 @@ export function initProjectFilter(): void {
 
         cards.forEach(card => {
             const category = card.getAttribute('data-category') ?? '';
-            const title = card.querySelector('h3')?.textContent.toLowerCase() ?? '';
+            // Not the description: it mentions too much that the project is not about
+            const searchable = qsa('h3, .app-tech', card).map(el => el.textContent.toLowerCase());
             const matchesCategory = activeFilter === 'all' || category === activeFilter;
-            const matchesQuery = query === '' || title.includes(query);
+            const matchesQuery = query === '' || searchable.some(text => text.includes(query));
 
             card.style.display = matchesCategory && matchesQuery ? 'flex' : 'none';
         });
@@ -23,9 +25,40 @@ export function initProjectFilter(): void {
         if (emptyMessage) emptyMessage.hidden = cards.some(card => card.style.display !== 'none');
     };
 
-    // 2. Search input filtering
-    if (searchInput) {
+    // 2. Search input filtering. The field slides out of its icon, and closing it clears the search
+    if (searchInput && searchToggle) {
+        const setSearchOpen = (open: boolean): void => {
+            if (searchInput.inert !== open) return;
+            searchInput.inert = !open;
+            searchInput.parentElement?.classList.toggle('is-open', open);
+            searchToggle.setAttribute('aria-expanded', String(open));
+            if (open) {
+                searchInput.focus();
+                return;
+            }
+            searchInput.blur();
+            if (searchInput.value === '') return;
+            searchInput.value = '';
+            applyFilters();
+        };
+
         on(searchInput, 'input', applyFilters);
+        // Leaving it empty closes it
+        on(searchInput, 'blur', () => {
+            if (searchInput.value === '') setSearchOpen(false);
+        });
+        on(searchInput, 'keydown', (e: KeyboardEvent) => {
+            if (e.key !== 'Escape') return;
+            searchToggle.focus();
+            setSearchOpen(false);
+        });
+        // Keeps the focus in the field, or it would close before the click and open again
+        on(searchToggle, 'mousedown', e => {
+            e.preventDefault();
+        });
+        on(searchToggle, 'click', () => {
+            setSearchOpen(searchInput.inert);
+        });
     }
 
     // 3. Category button selection
@@ -45,16 +78,10 @@ export function initProjectFilter(): void {
                 if (filterSelected && label) filterSelected.innerHTML = label.innerHTML;
 
                 // Chosen by keyboard: carry focus on to the first project, once it is showing
-                const update = (): void => {
+                crossfade(() => {
                     applyFilters();
                     if (e.detail === 0) cards.find(card => card.style.display !== 'none')?.focus();
-                };
-
-                if ('startViewTransition' in document && !prefersReducedMotion()) {
-                    document.startViewTransition(update);
-                } else {
-                    update();
-                }
+                });
 
                 filterDropdown?.classList.remove('menu-open');
                 qs('#active-filter-label')?.setAttribute('aria-expanded', 'false');

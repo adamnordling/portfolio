@@ -12,6 +12,8 @@ export interface Project {
     name: Translated;
     title: Label;
     badge: Translated;
+    /** Shown under the title, and found by the search. Three or four, so they fit on one line. */
+    technologies: string[];
     /** Shows a yellow dot in the badge instead of the green live one. */
     isInDevelopment?: boolean;
     /** Where the image leads. */
@@ -41,6 +43,7 @@ export const PROJECTS: Project[] = [
         name: { en: 'Everything', sv: 'Everything' },
         title: 'Everything',
         badge: { en: 'Live Web App', sv: 'Live applikation' },
+        technologies: ['TypeScript', 'Vite', 'WebAssembly'],
         url: 'https://everything.adamnordling.se/',
         image: '/src/assets/projects/everything',
         themeSuffixes: ['white', 'black'],
@@ -65,6 +68,7 @@ export const PROJECTS: Project[] = [
         name: { en: 'Trajectory ML Augmentation', sv: 'Trajektorieaugmentering' },
         title: { en: 'Trajectory ML Augmentation', sv: 'Trajektorieaugmentering (ML)' },
         badge: { en: 'M.Sc. Research · Open Science', sv: 'M.Sc. Forskning · Open Science' },
+        technologies: ['Python', 'Optuna', 'UMAP', 'PyArrow'],
         url: 'https://github.com/adamnordling/master-thesis-trajectory-data-augmentation',
         image: '/src/assets/projects/thesis-portfolio-cover',
         themeSuffixes: ['light', 'dark'],
@@ -92,6 +96,7 @@ export const PROJECTS: Project[] = [
         name: { en: 'Open Nutrition', sv: 'Open Nutrition' },
         title: 'Open Nutrition',
         badge: { en: 'Under development', sv: 'Under utveckling' },
+        technologies: ['TypeScript', 'Vite', 'CSS'],
         isInDevelopment: true,
         url: 'https://opennutrition.adamnordling.se/',
         image: '/src/assets/projects/opennutrition',

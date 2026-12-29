@@ -16,10 +16,12 @@ export function initClipboard(): void {
     const showToast = (html: string, visibleMs: number): void => {
         emailToast.innerHTML = html;
         emailToast.classList.add('is-visible');
+        emailCopyBtn.classList.remove('is-copied');
 
         if (toastTimeout) clearTimeout(toastTimeout);
         toastTimeout = setTimeout(() => {
             emailToast.classList.remove('is-visible');
+            emailCopyBtn.classList.remove('is-copied');
         }, visibleMs);
     };
 
@@ -51,6 +53,8 @@ export function initClipboard(): void {
             `,
             2200
         );
+        // The envelope is a checkmark for as long as the text shows
+        emailCopyBtn.classList.add('is-copied');
     };
 
     on(emailCopyBtn, 'click', e => {

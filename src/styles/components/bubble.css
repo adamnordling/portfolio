@@ -49,6 +49,34 @@
         isolation: isolate;
         /* The item around it is clickable; the bubble itself is for reading */
         cursor: default;
+        /* Grows out of the tip of its pointer */
+        transform-origin: 32px 100%;
+        animation: bubble-in 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Removed once faded out, see popup.ts */
+    .white-talk-bubble.dynamic-bubble.is-leaving {
+        pointer-events: none;
+        animation: bubble-out 0.15s ease forwards;
+    }
+
+    /* A folding group cuts the bubble off, so there it goes at once */
+    :is(.edu-group, .skill-group):not(.is-expanded) .is-leaving {
+        display: none;
+    }
+
+    @keyframes bubble-in {
+        from {
+            opacity: 0;
+            transform: translateY(6px) scale(0.9);
+        }
+    }
+
+    @keyframes bubble-out {
+        to {
+            opacity: 0;
+            transform: translateY(4px) scale(0.96);
+        }
     }
 
     .bubble-header {

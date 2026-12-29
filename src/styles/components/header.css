@@ -49,20 +49,34 @@
         font-size: 0.9rem;
     }
 
-    .theme-toggle .sun-icon {
-        display: block;
+    /* Both icons in the same spot, so one turns into the other */
+    .theme-toggle {
+        display: inline-grid;
+        view-transition-name: theme-toggle;
     }
 
-    .theme-toggle .moon-icon {
+    .theme-toggle svg {
+        grid-area: 1 / 1;
+        transition:
+            opacity 0.4s ease,
+            filter 0.4s ease,
+            transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body:not(.light-theme) .moon-icon,
+    body.light-theme .sun-icon {
+        opacity: 0;
+        filter: blur(4px);
+        transform: rotate(-90deg) scale(0.5);
+    }
+
+    /* Left out of the page's fade, which would cover up the turn */
+    ::view-transition-old(theme-toggle) {
         display: none;
     }
 
-    body.light-theme .theme-toggle .sun-icon {
-        display: none;
-    }
-
-    body.light-theme .theme-toggle .moon-icon {
-        display: block;
+    ::view-transition-new(theme-toggle) {
+        animation: none;
     }
 
     /* Like the theme's, the icon shows what a click does */

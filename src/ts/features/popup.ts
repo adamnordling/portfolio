@@ -20,6 +20,9 @@ export interface Popup {
     openSpan: () => Span | null;
 }
 
+/** Matches `bubble-out` in bubble.css. */
+const LEAVE_MS = 150;
+
 /** One speech bubble shared by many items: it moves to whichever item is open. */
 export function createPopup<T>({ load, keyAttribute, render }: PopupOptions<T>): Popup {
     const bubble = document.createElement('div');
@@ -27,6 +30,9 @@ export function createPopup<T>({ load, keyAttribute, render }: PopupOptions<T>):
     let activeItem: HTMLElement | null = null;
     /** Clicked, but its text has not arrived yet. */
     let pendingItem: HTMLElement | null = null;
+    /** Closed, but its bubble is still fading out. */
+    let leavingItem: HTMLElement | null = null;
+    let leaveTimer: ReturnType<typeof setTimeout> | undefined;
     let data: Record<string, T | undefined> | null = null;
     let request: Promise<void> | null = null;
 
@@ -42,17 +48,28 @@ export function createPopup<T>({ load, keyAttribute, render }: PopupOptions<T>):
         ));
 
     const setOpen = (item: HTMLElement, open: boolean): void => {
-        item.classList.toggle('has-bubble-open', open);
         item.classList.toggle('is-selected', open);
         qs('.item-trigger', item)?.setAttribute('aria-expanded', String(open));
+    };
+
+    const finishLeaving = (): void => {
+        if (!leavingItem) return;
+        clearTimeout(leaveTimer);
+        leavingItem.classList.remove('has-bubble-open');
+        leavingItem = null;
+        bubble.remove();
+        bubble.classList.remove('is-leaving');
     };
 
     const show = (item: HTMLElement): void => {
         const entry = data?.[item.getAttribute(keyAttribute) ?? ''];
         if (!entry) return;
 
+        finishLeaving();
         bubble.innerHTML = render(entry, currentLanguage());
-        item.appendChild(bubble);
+        // Adding it again would restart its animation when only the language changes
+        if (bubble.parentElement !== item) item.appendChild(bubble);
+        item.classList.add('has-bubble-open');
         setOpen(item, true);
         activeItem = item;
     };
@@ -66,16 +83,17 @@ export function createPopup<T>({ load, keyAttribute, render }: PopupOptions<T>):
             qs('.item-trigger', activeItem)?.focus({ preventScroll: true });
         }
         setOpen(activeItem, false);
-        bubble.remove();
+        // `has-bubble-open` stays until it has faded out, as it keeps the bubble above its neighbours
+        bubble.classList.add('is-leaving');
+        leavingItem = activeItem;
         activeItem = null;
+        leaveTimer = setTimeout(finishLeaving, LEAVE_MS);
     };
 
     // On touch screens a tap anywhere on the bubble closes it. With a mouse, people click and select text there
     bubble.addEventListener('click', e => {
         if (!window.matchMedia('(pointer: coarse)').matches) return;
         if ((e.target as Element).closest('a') || window.getSelection()?.toString()) return;
-        // Once removed, the bubble would count as a click outside the section, which folds the whole group
-        e.stopPropagation();
         close();
     });
 
@@ -84,8 +102,9 @@ export function createPopup<T>({ load, keyAttribute, render }: PopupOptions<T>):
         show(item);
         if (activeItem !== item) return;
 
-        // By its height above the item, which stays the same if it is closed on the way
-        const rise = item.getBoundingClientRect().top - bubble.getBoundingClientRect().top;
+        // By its height above the item, which stays the same if it is closed on the way.
+        // Not measured on screen, where it is still growing
+        const rise = -bubble.offsetTop;
         reveal(item, () => {
             const { top, bottom } = item.getBoundingClientRect();
             return { top: top - rise, bottom };

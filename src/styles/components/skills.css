@@ -90,11 +90,25 @@
     }
 
     .skill-group-name {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        /* The arrow may use the row's padding, so the longest names stay on one line on small laptops */
+        margin-right: -10px;
         font-size: 0.92rem;
         font-weight: 600;
         color: var(--text-primary);
         line-height: 1.2;
         transition: color 0.15s ease;
+    }
+
+    .skill-group-name .bio-chevron {
+        flex-shrink: 0;
+        opacity: 0.6;
+    }
+
+    .skill-group.is-expanded .bio-chevron {
+        transform: rotate(180deg);
     }
 
     /* Short preview (max 3 languages + ...) */
@@ -196,6 +210,7 @@
         .skills-column:last-child .white-talk-bubble {
             left: auto;
             right: 15px;
+            transform-origin: calc(100% - 36px) 100%;
         }
 
         .skills-column:last-child .white-talk-bubble::after {

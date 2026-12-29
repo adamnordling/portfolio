@@ -125,6 +125,15 @@
         color: var(--text-secondary);
     }
 
+    .edu-school-preview .bio-chevron {
+        flex-shrink: 0;
+        color: var(--accent);
+    }
+
+    .edu-group.is-expanded .bio-chevron {
+        transform: rotate(180deg);
+    }
+
     /* Drawer */
     .edu-vertical-drawer {
         width: 100%;
@@ -245,6 +254,7 @@
         .edu-course-col:last-child .course-item .white-talk-bubble {
             left: auto;
             right: 10px;
+            transform-origin: calc(100% - 32px) 100%;
         }
 
         .edu-course-col:last-child .course-item .white-talk-bubble::after {

@@ -1,5 +1,5 @@
 import { currentLanguage, translateAttributes } from '../core/i18n';
-import { qs } from '../utils/dom';
+import { prefersReducedMotion, qs } from '../utils/dom';
 import { escapeHTML, sanitizeGithubUrl } from '../utils/security';
 
 interface CommitItem {
@@ -238,7 +238,7 @@ function renderActivity({ commits, dates, totalCommits, totalRepos }: Activity):
     `;
 
     const commitsHtml = commits
-        .map(item => {
+        .map((item, index) => {
             const rawMsg = item.commit.message || 'Code commit';
             const commitMessage = escapeHTML((rawMsg.split('\n')[0] ?? '').trim());
             const repoName = escapeHTML(item.repository.name);
@@ -248,7 +248,7 @@ function renderActivity({ commits, dates, totalCommits, totalRepos }: Activity):
             const shortSha = escapeHTML(rawSha);
 
             return `
-                <a href="${commitUrl}" target="_blank" rel="noopener noreferrer" class="activity-item">
+                <a href="${commitUrl}" target="_blank" rel="noopener noreferrer" class="activity-item" style="--row: ${(index + 1).toString()}">
                     <div class="activity-node" aria-hidden="true"></div>
                     <div class="activity-body">
                         <div class="activity-title">${commitMessage} <span style="font-size: 0.75rem; color: var(--accent);">↗</span><span class="sr-only"><span lang="en"> (opens in new tab)</span><span lang="sv"> (öppnas i ny flik)</span></span></div>
@@ -275,9 +275,30 @@ function renderActivity({ commits, dates, totalCommits, totalRepos }: Activity):
 
     // Redrawing identical content would only cause a flicker
     if (html === renderedHtml) return;
+    const isFirst = renderedHtml === '';
     renderedHtml = html;
+    // A later update must not fade everything in again
+    activityFeed.classList.remove('is-arriving');
     activityFeed.innerHTML = html;
     translateAttributes(currentLanguage(), activityFeed);
+    if (isFirst) fadeInOnceSeen(activityFeed);
+}
+
+/** The rows fade in down the line, but only once in view: they are often ready before the visitor gets there. */
+function fadeInOnceSeen(activityFeed: HTMLElement): void {
+    if (prefersReducedMotion() || !('IntersectionObserver' in window)) return;
+
+    activityFeed.classList.add('is-waiting');
+    const observer = new IntersectionObserver(
+        entries => {
+            if (!entries.some(entry => entry.isIntersecting)) return;
+            observer.disconnect();
+            activityFeed.classList.replace('is-waiting', 'is-arriving');
+        },
+        // Past the heading, so the first rows are not missed
+        { rootMargin: '0px 0px -120px' }
+    );
+    observer.observe(activityFeed.closest('.section-activity') ?? activityFeed);
 }
 
 /** Shows the saved activity at once, then updates it only if GitHub has something new. */

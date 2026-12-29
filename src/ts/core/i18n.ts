@@ -1,4 +1,4 @@
-import { qs, qsa, on, closeMenus } from '../utils/dom';
+import { qs, qsa, on, closeMenus, crossfade } from '../utils/dom';
 import { readStorage, writeStorage } from '../utils/storage';
 
 export type Language = 'en' | 'sv';
@@ -55,10 +55,12 @@ function toggleLanguage(): void {
         url.searchParams.delete('lang');
         window.history.replaceState(window.history.state, '', url);
     }
-    const lang = currentLanguage() === 'sv' ? 'en' : 'sv';
-    // Saved only when chosen: a detected language should keep following the browser
-    writeStorage('site_lang', lang);
-    setLanguage(lang);
+    crossfade(() => {
+        const lang = currentLanguage() === 'sv' ? 'en' : 'sv';
+        // Saved only when chosen: a detected language should keep following the browser
+        writeStorage('site_lang', lang);
+        setLanguage(lang);
+    });
 }
 
 function initDropdownInteractions(): void {

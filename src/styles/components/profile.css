@@ -511,10 +511,26 @@
     }
 
     .email-wrapper button.contact-btn-3 {
+        display: inline-grid;
         background: transparent;
         border: none;
         cursor: pointer;
         padding: 0;
+    }
+
+    /* The envelope and the checkmark in the same spot, so one turns into the other.
+       Without a transform, as that belongs to their wave */
+    .contact-btn-3 svg {
+        grid-area: 1 / 1;
+        transition:
+            opacity 0.25s ease,
+            filter 0.25s ease;
+    }
+
+    .contact-btn-3:not(.is-copied) .copied-icon,
+    .contact-btn-3.is-copied .mail-icon {
+        opacity: 0;
+        filter: blur(4px);
     }
 
     .email-toast {
@@ -557,12 +573,33 @@
         visibility: visible;
     }
 
-    .toast-checkmark {
+    .toast-checkmark,
+    .copied-icon {
         color: #10b981;
         font-weight: bold;
     }
 
-    body.light-theme .toast-checkmark {
+    body.light-theme :is(.toast-checkmark, .copied-icon) {
         color: #047857;
+    }
+
+    /* Easy to hit with a thumb. The icons stay as big as before, and the margins keep everything else in place */
+    @media (pointer: coarse) {
+        .profile-links {
+            gap: 0;
+            margin: -8px 0 -6px;
+        }
+
+        .profile-links a,
+        .profile-links button {
+            width: 44px;
+            height: 44px;
+            /* Its flash would be as big as the button */
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .email-toast {
+            bottom: calc(100% - 4px);
+        }
     }
 }

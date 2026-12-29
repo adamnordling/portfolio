@@ -51,7 +51,6 @@
             visibility 0.18s;
     }
 
-    /* Open State: works reliably on mobile click AND desktop hover */
     .filter-dropdown.menu-open .filter-menu {
         opacity: 1;
         visibility: visible;
@@ -59,17 +58,8 @@
         transform: translateY(0);
     }
 
-    @media (hover: hover) and (pointer: fine) {
-        .filter-dropdown:hover .filter-menu {
-            opacity: 1;
-            visibility: visible;
-            pointer-events: auto;
-            transform: translateY(0);
-        }
-
-        .filter-dropdown:hover .chevron {
-            transform: rotate(180deg);
-        }
+    .filter-trigger .chevron {
+        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .filter-dropdown.menu-open .chevron {
@@ -118,15 +108,5 @@
         font-size: 0.75rem;
         color: var(--text-muted);
         margin-left: 8px;
-    }
-
-    /* Generous invisible hover bridge: covers the gap so hover NEVER breaks */
-    .filter-menu::before {
-        content: '';
-        position: absolute;
-        top: -14px;
-        left: -12px;
-        right: -12px;
-        height: 18px;
     }
 }

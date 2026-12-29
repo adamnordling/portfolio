@@ -18,6 +18,9 @@ function wrapped(label: Label): string {
     return typeof label === 'string' ? text(label) : `<span>${text(label)}</span>`;
 }
 
+/** Points down, and up once what it belongs to is open. */
+const CHEVRON = `<svg class="bio-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
+
 function renderDegree({ title, credits, years, columns }: Degree): string {
     const titled = (lang: 'en' | 'sv'): string => {
         const pick = (label: Label): string => escapeHTML(typeof label === 'string' ? label : label[lang]);
@@ -47,6 +50,7 @@ function renderDegree({ title, credits, years, columns }: Degree): string {
             <span class="edu-school-preview">
                 ${text({ en: 'Linnaeus University — ', sv: 'Linnéuniversitetet — ' })}
                 <span class="edu-course-count">${text({ en: `${count} courses`, sv: `${count} kurser` })}</span>
+                ${CHEVRON}
             </span>
         </button>
         <div class="edu-vertical-drawer">
@@ -69,7 +73,7 @@ function renderSkillGroup({ name, preview, skills }: SkillGroup): string {
 
     return `<div class="skill-group">
         <button type="button" class="item-trigger skill-group-header" aria-expanded="false">
-            <span class="skill-group-name">${text(name)}</span>
+            <span class="skill-group-name">${text(name)}${CHEVRON}</span>
             <span class="skill-horizontal-preview">${text(preview)}</span>
         </button>
         <div class="skill-vertical-drawer">
@@ -106,10 +110,10 @@ function renderImages({ image, themeSuffixes }: Project, attributes: string): st
 /** Both texts are in the page; CSS shows the one that fits. */
 const READ_MORE_TEXT = `<span class="when-closed">${text({ en: 'Read more', sv: 'Läs mer' })}</span><span class="when-open">${text({ en: 'Read less', sv: 'Läs mindre' })}</span>`;
 const READ_MORE = `${READ_MORE_TEXT}
-    <svg class="bio-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
+    ${CHEVRON}`;
 
 function renderProject(project: Project, index: number): string {
-    const { category, name, title, badge, isInDevelopment, url, alt, description, links } = project;
+    const { category, name, title, badge, technologies, isInDevelopment, url, alt, description, links } = project;
     const href = (value: string): string => `href="${escapeHTML(value)}" target="_blank" rel="noopener noreferrer"`;
     const translated = (attribute: string, value: { en: string; sv: string }): string =>
         `${attribute}="${escapeHTML(value.en)}" data-sv-${attribute}="${escapeHTML(value.sv)}"`;
@@ -144,6 +148,7 @@ function renderProject(project: Project, index: number): string {
         <div class="app-content">
             <div class="app-text">
                 <h3>${text(title)}</h3>
+                <div class="app-tech">${escapeHTML(technologies.join(' · '))}</div>
                 <div class="desc-clamp" id="project-desc-${index.toString()}">
                     <p><span lang="en">${description.en}</span><span lang="sv">${description.sv}</span></p>
                 </div>

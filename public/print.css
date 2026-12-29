@@ -61,6 +61,11 @@
         display: block !important;
     }
 
+    /* Rows that have not been scrolled to yet are still to fade in */
+    .activity-feed > * {
+        opacity: 1 !important;
+    }
+
     .app-card {
         page-break-inside: avoid;
         break-inside: avoid;

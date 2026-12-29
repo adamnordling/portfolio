@@ -66,6 +66,16 @@ export function scrollBehavior(): ScrollBehavior {
     return prefersReducedMotion() ? 'instant' : 'smooth';
 }
 
+/** Makes a change to the page while the old look fades into the new one, or at once with animations off. */
+export function crossfade(change: () => void): void {
+    if ('startViewTransition' in document && !prefersReducedMotion()) {
+        // Rejects when the next click cuts the fade short. The change is made all the same
+        document.startViewTransition(change).ready.catch(() => undefined);
+    } else {
+        change();
+    }
+}
+
 /** Closes the filter menu. */
 export function closeMenus(): void {
     qsa('.menu-open').forEach(el => {

@@ -323,6 +323,7 @@
                                         data-sv-aria-label="Kopiera e-postadressen"
                                     >
                                         <svg
+                                            class="mail-icon"
                                             xmlns="http://www.w3.org/2000/svg"
                                             width="20"
                                             height="20"
@@ -335,6 +336,20 @@
                                         >
                                             <rect x="2" y="4" width="20" height="16" rx="2"></rect>
                                             <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                        </svg>
+                                        <svg
+                                            class="copied-icon"
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="20"
+                                            height="20"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                        >
+                                            <path d="M20 6 9 17l-5-5"></path>
                                         </svg>
                                     </button>
                                     <!-- Filled by clipboard.ts: Google quoted the text when it was here -->
@@ -555,30 +570,42 @@
                         <!-- SEARCH INPUT & FILTER DROPDOWN IN .right-header -->
                         <div class="header-actions" role="search" data-nosnippet>
                             <div class="search-input-wrapper">
-                                <svg
-                                    class="search-icon"
-                                    width="13"
-                                    height="13"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="2.2"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true"
+                                <button
+                                    type="button"
+                                    class="search-toggle"
+                                    aria-expanded="false"
+                                    aria-controls="project-search-input"
+                                    aria-label="Search projects"
+                                    data-sv-aria-label="Sök projekt"
+                                    title="Search projects"
+                                    data-sv-title="Sök projekt"
                                 >
-                                    <circle cx="11" cy="11" r="8"></circle>
-                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                                </svg>
+                                    <svg
+                                        width="16"
+                                        height="16"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2.2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                    >
+                                        <circle cx="11" cy="11" r="8"></circle>
+                                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    </svg>
+                                </button>
+                                <!-- Opened from the button, see filter.ts -->
                                 <input
                                     type="search"
                                     id="project-search-input"
                                     class="project-search-field"
-                                    placeholder="Search projects"
-                                    data-sv-placeholder="Sök projekt"
-                                    aria-label="Search projects by name"
-                                    data-sv-aria-label="Sök projekt på namn"
+                                    placeholder="Name or technology"
+                                    data-sv-placeholder="Namn eller teknik"
+                                    aria-label="Search projects by name or technology"
+                                    data-sv-aria-label="Sök projekt på namn eller teknik"
                                     autocomplete="off"
+                                    inert
                                 />
                             </div>
 

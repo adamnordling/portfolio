@@ -10,6 +10,27 @@
         padding-left: 4px;
     }
 
+    /* While loading, as tall as the list that comes, so nothing jumps */
+    .activity-feed:has(.activity-pulse) {
+        min-height: 624px;
+    }
+
+    /* The rows fade in down the line once they are in view. Set in github.ts */
+    .activity-feed.is-waiting > * {
+        opacity: 0;
+    }
+
+    .activity-feed.is-arriving > * {
+        animation: activity-arrive 0.4s ease backwards;
+        animation-delay: calc(var(--row, 0) * 60ms);
+    }
+
+    @keyframes activity-arrive {
+        from {
+            opacity: 0;
+        }
+    }
+
     /* Same side line as in education.css, but unbroken: it is the branch the commits sit on */
     .activity-stats-bar,
     .activity-item,
@@ -163,6 +184,10 @@
     @media (max-width: 768px) {
         .section-activity {
             contain-intrinsic-size: 0 auto 400px;
+        }
+
+        .activity-feed:has(.activity-pulse) {
+            min-height: 324px;
         }
 
         .activity-item:nth-of-type(n + 6) {

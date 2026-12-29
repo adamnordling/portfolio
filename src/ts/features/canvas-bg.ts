@@ -282,6 +282,7 @@ export function initCanvasBackground(): void {
         '.bio-expandable-content p',
         '.skill-group-name',
         '.skill-horizontal-preview',
+        '.app-tech',
         '.app-content p',
         '.no-projects',
         '.breadcrumb-link',

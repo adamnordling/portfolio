@@ -40,7 +40,7 @@ export default defineConfig(
             'css/use-baseline': [
                 'error',
                 {
-                    allowAtRules: ['property'],
+                    allowAtRules: ['property', 'view-transition'],
                     allowProperties: [
                         'backdrop-filter',
                         'content-visibility',
@@ -48,10 +48,17 @@ export default defineConfig(
                         'scrollbar-color',
                         'scrollbar-gutter',
                         'scrollbar-width',
-                        'user-select'
+                        'user-select',
+                        'view-transition-name'
                     ],
                     allowPropertyValues: { 'text-wrap': ['balance', 'pretty'] },
-                    allowSelectors: ['selection']
+                    allowSelectors: [
+                        'selection',
+                        'view-transition',
+                        'view-transition-group',
+                        'view-transition-new',
+                        'view-transition-old'
+                    ]
                 }
             ],
             // Files wrap themselves in a layer, so their @imports need none

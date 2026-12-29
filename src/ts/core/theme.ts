@@ -1,4 +1,4 @@
-import { qs, qsa, on, prefersReducedMotion } from '../utils/dom';
+import { qs, qsa, on, crossfade, prefersReducedMotion } from '../utils/dom';
 import { readStorage, writeStorage } from '../utils/storage';
 
 type FontType = 'default' | 'serif' | 'monospace';
@@ -41,10 +41,12 @@ function isLightTheme(): boolean {
 }
 
 function toggleTheme(): void {
-    const isLight = !isLightTheme();
-    // Saved only when chosen: until then the site keeps following the system
-    writeStorage('site_theme', isLight ? 'light' : 'dark');
-    applyTheme(isLight);
+    crossfade(() => {
+        const isLight = !isLightTheme();
+        // Saved only when chosen: until then the site keeps following the system
+        writeStorage('site_theme', isLight ? 'light' : 'dark');
+        applyTheme(isLight);
+    });
 }
 
 function applyTheme(isLight: boolean): void {
@@ -69,9 +71,11 @@ function applyFont(font: FontType): void {
 }
 
 function cycleFont(): void {
-    const order = Object.keys(FONTS).filter(isFontType);
-    applyFont(order[(order.indexOf(currentFont) + 1) % order.length] ?? 'default');
-    writeStorage('site_font', currentFont);
+    crossfade(() => {
+        const order = Object.keys(FONTS).filter(isFontType);
+        applyFont(order[(order.indexOf(currentFont) + 1) % order.length] ?? 'default');
+        writeStorage('site_font', currentFont);
+    });
 }
 
 function restoreFont(): void {

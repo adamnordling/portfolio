@@ -78,8 +78,8 @@
 
 @layer responsive {
     @media (max-width: 480px) {
-        .btn-primary:not(.cv-fallback-btn),
-        .btn-secondary:not(.cv-fallback-btn) {
+        .btn-primary,
+        .btn-secondary {
             width: 100%;
             padding: 10px 14px;
         }

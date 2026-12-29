@@ -64,7 +64,7 @@ npm run preview    # Serve the production build
 index.html          The page, with markers that the build fills in
 privacy.html        Privacy page, with 404.html beside it
 vite.config.ts      Prerendering, inlined CSS and the script hash check
-public/             CV, icons and _headers, served as they are
+public/             Icons and _headers, served as they are
 src/
 ├── assets/         Portrait and project images
 ├── data/           Projects, courses and skills, in English and Swedish
@@ -81,5 +81,5 @@ src/
 
 <p align="center">
 The code is <a href="LICENSE">MIT licensed</a>, so feel free to build on it.<br>
-My photo, CV and written content are not included: © Adam Nordling, all rights reserved.
+My photo and written content are not included: © Adam Nordling, all rights reserved.
 </p>

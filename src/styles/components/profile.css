@@ -120,7 +120,7 @@
     }
 
     /* =========================================================================
-       3. TEXT LOCKUP (Centered Icons -> Name -> Subtitle -> CV Pill)
+       3. TEXT LOCKUP (Centered Icons -> Name -> Subtitle -> Status)
        ========================================================================= */
     .profile-info {
         display: flex;
@@ -212,9 +212,58 @@
         margin-bottom: 10px;
     }
 
-    .cv-action-wrapper {
-        margin: 0 auto;
-        align-self: center;
+    /* Open to work | Location */
+    .profile-status {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 2px 0;
+        font-family: var(--font-mono), monospace;
+        font-size: 0.75rem;
+        white-space: nowrap;
+    }
+
+    .open-to-work,
+    .location {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .open-to-work {
+        color: var(--text-primary);
+        font-weight: 600;
+    }
+
+    .open-to-work-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: var(--accent);
+    }
+
+    .location {
+        padding-left: 8px;
+        border-left: 1px solid var(--border-color);
+        color: var(--text-muted);
+    }
+
+    .location svg {
+        color: var(--accent);
+    }
+
+    /* Too narrow beside the portrait for one row */
+    @media (min-width: 1251px) and (max-width: 1450px) {
+        .profile-status {
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .location {
+            padding-left: 0;
+            border-left: none;
+        }
     }
 
     /* =========================================================================
@@ -276,8 +325,8 @@
             gap: 20px;
         }
 
-        .profile-info .cv-action-wrapper {
-            margin: 4px auto 0 auto;
+        .profile-status {
+            margin-top: 4px;
         }
     }
 

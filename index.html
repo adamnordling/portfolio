@@ -346,36 +346,33 @@
                                 <span lang="en">Software Engineer</span>
                                 <span lang="sv">Mjukvaruingenjör</span>
                             </p>
-                            <div class="cv-action-wrapper">
-                                <div class="cv-badge">
-                                    <span class="cv-badge-dot"></span>
-                                    <span lang="en">CV: </span>
-                                    <span lang="sv">CV:</span>
-                                </div>
-                                <div class="cv-actions">
-                                    <button
-                                        aria-label="View my CV"
-                                        data-sv-aria-label="Visa mitt CV"
-                                        type="button"
-                                        class="cv-btn"
-                                        id="open-cv-modal"
+                            <div class="profile-status">
+                                <span class="open-to-work">
+                                    <span class="open-to-work-dot" aria-hidden="true"></span>
+                                    <span lang="en">Open to work</span>
+                                    <span lang="sv">Söker jobb</span>
+                                </span>
+                                <span class="location">
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="12"
+                                        height="12"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2.2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
                                     >
-                                        <span lang="en">View</span>
-                                        <span lang="sv">Visa</span>
-                                    </button>
-                                    <span class="cv-divider" aria-hidden="true">/</span>
-                                    <a
-                                        aria-label="Download my CV"
-                                        data-sv-aria-label="Ladda ner mitt CV"
-                                        href="./assets/resume-en.pdf"
-                                        data-sv-href="./assets/resume-sv.pdf"
-                                        download="Adam_Nordling_CV.pdf"
-                                        class="cv-btn"
-                                    >
-                                        <span lang="en">Download</span>
-                                        <span lang="sv">Ladda ner</span>
-                                    </a>
-                                </div>
+                                        <path
+                                            d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+                                        ></path>
+                                        <circle cx="12" cy="10" r="3"></circle>
+                                    </svg>
+                                    <span lang="en">Växjö, Sweden</span>
+                                    <span lang="sv">Växjö, Sverige</span>
+                                </span>
                             </div>
                         </div>
                     </header>
@@ -715,115 +712,6 @@
             </nav>
             <p>© <span class="footer-year">2026</span> Adam Nordling</p>
         </footer>
-
-        <!-- CV MODAL PREVIEW -->
-        <div
-            class="cv-modal-overlay"
-            id="cv-modal"
-            data-nosnippet
-            aria-hidden="true"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="cv-modal-heading"
-        >
-            <div class="cv-modal-window">
-                <div class="cv-modal-header">
-                    <div class="cv-modal-title" id="cv-modal-heading">
-                        <span lang="en">Adam Nordling — CV</span>
-                        <span lang="sv">Adam Nordling — CV</span>
-                    </div>
-                    <div class="cv-modal-actions">
-                        <a
-                            href="./assets/resume-en.pdf"
-                            data-sv-href="./assets/resume-sv.pdf"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="btn-secondary cv-modal-download-btn"
-                        >
-                            <span lang="en">Open tab ↗</span>
-                            <span lang="sv">Öppna flik ↗</span>
-                            <!-- build:new-tab -->
-                        </a>
-                        <a
-                            aria-label="Download my CV"
-                            data-sv-aria-label="Ladda ner mitt CV"
-                            href="./assets/resume-en.pdf"
-                            data-sv-href="./assets/resume-sv.pdf"
-                            download="Adam_Nordling_CV.pdf"
-                            class="btn-primary cv-modal-download-btn"
-                        >
-                            <span lang="en">Download</span>
-                            <span lang="sv">Ladda ner</span>
-                        </a>
-                        <button
-                            type="button"
-                            class="cv-modal-close"
-                            id="close-cv-modal"
-                            aria-label="Close CV Modal"
-                            data-sv-aria-label="Stäng CV"
-                        >
-                            ✕
-                        </button>
-                    </div>
-                </div>
-                <div class="cv-modal-body">
-                    <!-- Fetched when first opened. "Fit" is the whole page: Firefox reads zoom, the others view -->
-                    <iframe
-                        data-src="./assets/resume-en.pdf#toolbar=0&amp;navpanes=0&amp;view=Fit&amp;zoom=Fit"
-                        data-sv-data-src="./assets/resume-sv.pdf#toolbar=0&amp;navpanes=0&amp;view=Fit&amp;zoom=Fit"
-                        title="Adam Nordling's CV"
-                        data-sv-title="Adam Nordlings CV"
-                    ></iframe>
-
-                    <!-- Phones and tablets cannot show a PDF inside a page -->
-                    <div class="cv-mobile-fallback">
-                        <div class="cv-fallback-icon" aria-hidden="true">
-                            <svg
-                                width="36"
-                                height="36"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.8"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                            >
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                                <polyline points="14 2 14 8 20 8"></polyline>
-                                <line x1="16" y1="13" x2="8" y2="13"></line>
-                                <line x1="16" y1="17" x2="8" y2="17"></line>
-                            </svg>
-                        </div>
-                        <p>
-                            <span lang="en">Open my CV in a new tab, or download it as a PDF.</span>
-                            <span lang="sv">Öppna mitt CV i en ny flik, eller ladda ner det som PDF.</span>
-                        </p>
-                        <div class="cv-fallback-buttons">
-                            <a
-                                href="./assets/resume-en.pdf"
-                                data-sv-href="./assets/resume-sv.pdf"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="btn-primary cv-fallback-btn"
-                            >
-                                <span lang="en">Open CV ↗</span>
-                                <span lang="sv">Öppna CV ↗</span>
-                                <!-- build:new-tab -->
-                            </a>
-                            <a
-                                href="./assets/resume-en.pdf"
-                                data-sv-href="./assets/resume-sv.pdf"
-                                download="Adam_Nordling_CV.pdf"
-                                class="btn-secondary cv-fallback-btn"
-                            >
-                                <span lang="en">Download PDF</span>
-                                <span lang="sv">Ladda ner PDF</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
 
         <!-- Single Entrypoint Bundled by Vite -->
         <script type="module" src="./src/ts/main.ts"></script>

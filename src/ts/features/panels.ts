@@ -1,5 +1,4 @@
 import { isTwoPanel } from '../utils/dom';
-import { isModalOpen } from './modal';
 
 export function initPanels(): void {
     initTopEdgeMask();
@@ -75,17 +74,14 @@ function initZoneScrolling(): void {
             // Ctrl+wheel and trackpad pinches zoom the page
             if (!isTwoPanel() || e.ctrlKey) return;
 
-            // 1. Never scroll background if CV Modal is open
-            if (isModalOpen()) return;
-
-            // 2. Ignore horizontal swipes or micro-jitter on trackpads
+            // 1. Ignore horizontal swipes or micro-jitter on trackpads
             if (Math.abs(e.deltaY) <= Math.abs(e.deltaX) || Math.abs(e.deltaY) < 1) return;
 
             const target = e.target as HTMLElement | null;
             const isInsideLeft = !!target?.closest('.left-panel');
             const isInsideRight = !!target?.closest('#projects-view');
 
-            // 3. Only forward wheel events if cursor is outside both panels (gutter / margins)
+            // 2. Only forward wheel events if cursor is outside both panels (gutter / margins)
             if (!isInsideLeft && !isInsideRight) {
                 const targetPanel = e.clientX < cachedDividerX ? leftPanel : projects;
                 targetPanel.scrollBy({ top: e.deltaY, behavior: 'auto' });

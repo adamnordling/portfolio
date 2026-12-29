@@ -68,8 +68,7 @@ export function initTooltips(): void {
     const enter = (node: EventTarget | null, holdTitle: boolean): void => {
         if (!(node instanceof Element) || owner?.contains(node)) return;
         hide();
-        // The title of a frame is only its name for screen readers
-        const target = node.closest<HTMLElement>('[title]:not(iframe)');
+        const target = node.closest<HTMLElement>('[title]');
         if (target) show(target, holdTitle);
     };
 

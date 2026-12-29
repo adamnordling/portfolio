@@ -1,5 +1,4 @@
 import { qs, qsa, on, closeMenus, isTwoPanel, scrollBehavior } from '../utils/dom';
-import { closeModal, isModalOpen } from '../features/modal';
 
 /** Escape closes what is open, the arrow keys move in the category menu, and the usual keys scroll a panel. */
 export function initKeyboard(): void {
@@ -12,16 +11,10 @@ export function initKeyboard(): void {
         if (e.ctrlKey || e.metaKey || e.altKey) return;
 
         if (e.key === 'Escape') {
-            if (isModalOpen()) {
-                e.preventDefault();
-                closeModal();
-            } else {
-                closeOnEscape(activeEl);
-            }
+            closeOnEscape(activeEl);
             return;
         }
 
-        if (isModalOpen()) return;
         const step = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
 
         if (step !== 0 && activeEl?.classList.contains('filter-btn')) {

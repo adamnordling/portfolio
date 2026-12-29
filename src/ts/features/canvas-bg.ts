@@ -1,5 +1,4 @@
 import { qs, on, isTwoPanel, prefersReducedMotion, whenIdle } from '../utils/dom';
-import { isModalOpen } from './modal';
 
 interface CachedRect {
     pageLeft: number;
@@ -302,7 +301,7 @@ export function initCanvasBackground(): void {
         '.profile-img',
         '.profile-links a svg',
         '.profile-links button svg',
-        '.cv-action-wrapper',
+        '.profile-status',
         '.bio-hint',
         '.filter-trigger',
         '.search-input-wrapper',
@@ -331,9 +330,6 @@ export function initCanvasBackground(): void {
             const skillGroup = el.closest('.skill-group');
             if (!skillGroup || !skillGroup.classList.contains('is-expanded')) return false;
         }
-
-        const modal = el.closest('#cv-modal');
-        if (modal && !modal.classList.contains('is-open')) return false;
 
         return true;
     }
@@ -826,8 +822,7 @@ export function initCanvasBackground(): void {
     }
 
     const movePointer = ({ clientX, clientY }: MouseEvent | Touch, by: Feel): void => {
-        // Behind the open CV, every frame would also redraw the blur over the whole window
-        if (prefersReducedMotion() || isModalOpen()) {
+        if (prefersReducedMotion()) {
             liftPointer();
             return;
         }

@@ -9,7 +9,6 @@ import { initCoinFlip } from './features/coin-flip';
 import { initEducation } from './features/education';
 import { initProjectFilter } from './features/filter';
 import { initProjectText } from './features/project-text';
-import { initModal } from './features/modal';
 import { initPanels } from './features/panels';
 import { initSkills } from './features/skills';
 import { initCardTilt } from './features/tilt';
@@ -27,7 +26,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initSkills();
     initProjectFilter();
     initProjectText();
-    initModal();
     initCoinFlip();
     initPanels();
 

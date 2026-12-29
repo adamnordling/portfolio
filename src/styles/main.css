@@ -15,7 +15,6 @@
 @import './components/header.css';
 @import './components/footer.css';
 @import './components/layout.css';
-@import './components/modal.css';
 @import './components/tooltip.css';
 
 /* Last layer, so these overrides win without !important */
@@ -185,14 +184,6 @@
         .skills-grid {
             grid-template-columns: 1fr 1fr;
             column-gap: 20px;
-        }
-
-        .cv-modal-overlay {
-            padding: 10px;
-        }
-
-        .cv-modal-window {
-            max-height: 94vh;
         }
     }
 

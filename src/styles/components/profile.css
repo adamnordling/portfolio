@@ -129,6 +129,8 @@
         text-align: center;
         justify-content: center;
         flex: 1;
+        /* Keeps its centre when the status row is a few pixels wider */
+        min-width: 0;
         gap: 3px;
     }
 
@@ -212,12 +214,11 @@
         margin-bottom: 10px;
     }
 
-    /* Open to work | Location */
+    /* Open to work | Location. Two equal halves, so the line is in the middle in both languages */
     .profile-status {
-        display: flex;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
         align-items: center;
-        justify-content: center;
-        gap: 8px;
         padding: 2px 0;
         font-family: var(--font-mono), monospace;
         font-size: 0.75rem;
@@ -232,6 +233,8 @@
     }
 
     .open-to-work {
+        justify-self: end;
+        padding-right: 8px;
         color: var(--text-primary);
         font-weight: 600;
     }
@@ -244,6 +247,7 @@
     }
 
     .location {
+        justify-self: start;
         padding-left: 8px;
         border-left: 1px solid var(--border-color);
         color: var(--text-muted);
@@ -256,12 +260,15 @@
     /* Too narrow beside the portrait for one row */
     @media (min-width: 1251px) and (max-width: 1450px) {
         .profile-status {
-            flex-direction: column;
+            grid-template-columns: auto;
+            justify-items: center;
             gap: 2px;
         }
 
+        .open-to-work,
         .location {
-            padding-left: 0;
+            justify-self: center;
+            padding: 0;
             border-left: none;
         }
     }

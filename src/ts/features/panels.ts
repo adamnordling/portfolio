@@ -1,28 +1,35 @@
 import { isTwoPanel } from '../utils/dom';
 
 export function initPanels(): void {
-    initTopEdgeMask();
+    trackScrolling();
     initZoneScrolling();
 }
 
 /** The fade is full size here. At least `--top-fade` in layout.css. */
 const MAX_FADE_PX = 120;
 
-/** Tells the top-edge fade how far each panel has scrolled. */
-function initTopEdgeMask(): void {
+/** Tells the top-edge fade and the scrollbar how far each panel has scrolled. */
+function trackScrolling(): void {
     document.querySelectorAll<HTMLElement>('.left-panel, #projects-view').forEach(panel => {
         let lastScrolled = 0;
-        panel.addEventListener(
-            'scroll',
-            () => {
-                // Every write repaints the panel, so stop once the fade no longer changes
-                const scrolled = Math.min(panel.scrollTop, MAX_FADE_PX);
-                if (scrolled === lastScrolled) return;
-                lastScrolled = scrolled;
-                panel.style.setProperty('--scrolled', `${String(scrolled)}px`);
-            },
-            { passive: true }
-        );
+        const update = (): void => {
+            const { scrollTop, scrollHeight, clientHeight } = panel;
+            const range = scrollHeight - clientHeight;
+            // Only the scrollbar uses this one, so it does not repaint the panel
+            if (range > 0) panel.style.setProperty('--progress', `${String((scrollTop / range) * 100)}%`);
+
+            // Every write repaints the panel, so stop once the fade no longer changes
+            const scrolled = Math.min(scrollTop, MAX_FADE_PX);
+            if (scrolled === lastScrolled) return;
+            lastScrolled = scrolled;
+            panel.style.setProperty('--scrolled', `${String(scrolled)}px`);
+        };
+        panel.addEventListener('scroll', update, { passive: true });
+
+        // Without a scroll, the bar also moves when something unfolds or the window changes
+        const observer = new ResizeObserver(update);
+        observer.observe(panel);
+        for (const child of panel.children) observer.observe(child);
     });
 }
 

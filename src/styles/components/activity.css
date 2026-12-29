@@ -12,7 +12,7 @@
 
     /* While loading, as tall as the list that comes, so nothing jumps */
     .activity-feed:has(.activity-pulse) {
-        min-height: 624px;
+        min-height: 660px;
     }
 
     /* The rows fade in down the line once they are in view. Set in github.ts */
@@ -142,6 +142,14 @@
         }
     }
 
+    /* Where the line ends. Looks like "Read more" */
+    .activity-more {
+        font-family: var(--font-mono), monospace;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--accent);
+    }
+
     /* Centred on the 2px line, and level with the title */
     .activity-node {
         position: absolute;
@@ -183,14 +191,14 @@
     /* Phones show the five latest */
     @media (max-width: 768px) {
         .section-activity {
-            contain-intrinsic-size: 0 auto 400px;
+            contain-intrinsic-size: 0 auto 440px;
         }
 
         .activity-feed:has(.activity-pulse) {
-            min-height: 324px;
+            min-height: 360px;
         }
 
-        .activity-item:nth-of-type(n + 6) {
+        .activity-item:nth-of-type(n + 6):not(.activity-more) {
             display: none;
         }
     }

@@ -223,7 +223,7 @@ function renderActivity({ commits, dates, totalCommits, totalRepos }: Activity):
                 </small>
             </div>
 
-            <div class="stat-pill">
+            <div class="stat-pill" title="Public repositories" data-sv-title="Publika repon">
                 <svg class="stat-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
                     <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
@@ -271,7 +271,12 @@ function renderActivity({ commits, dates, totalCommits, totalRepos }: Activity):
             <span lang="sv">Inga nyliga offentliga commits hittades.</span>
         </div>
     `;
-    const html = statsBarHtml + (commitsHtml || emptyHtml);
+    const moreHtml = `
+        <a href="https://github.com/${GITHUB_USERNAME}" target="_blank" rel="noopener noreferrer" class="activity-item activity-more" style="--row: ${(commits.length + 1).toString()}">
+            <span lang="en">See all on GitHub</span><span lang="sv">Se allt på GitHub</span> ↗<span class="sr-only"><span lang="en"> (opens in new tab)</span><span lang="sv"> (öppnas i ny flik)</span></span>
+        </a>
+    `;
+    const html = statsBarHtml + (commitsHtml || emptyHtml) + moreHtml;
 
     // Redrawing identical content would only cause a flicker
     if (html === renderedHtml) return;

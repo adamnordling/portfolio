@@ -27,11 +27,6 @@
         text-decoration: none;
     }
 
-    .desktop-metacard .footer-links a:hover,
-    .mobile-footer .footer-links a:hover {
-        color: var(--accent);
-    }
-
     .desktop-metacard .return-to-top,
     .mobile-footer .return-to-top {
         display: inline-flex;
@@ -44,9 +39,11 @@
         text-decoration: none;
     }
 
-    .desktop-metacard .return-to-top:hover,
-    .mobile-footer .return-to-top:hover {
-        color: var(--accent);
+    /* Mouse only: on touch, :hover sticks after a tap */
+    @media (hover: hover) and (pointer: fine) {
+        :is(.desktop-metacard, .mobile-footer) :is(.footer-links a, .return-to-top):hover {
+            color: var(--accent);
+        }
     }
 
     .meta-row-bottom {

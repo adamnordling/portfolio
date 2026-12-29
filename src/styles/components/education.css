@@ -195,13 +195,16 @@
             background 0.15s ease;
     }
 
-    .course-item:hover {
-        color: var(--accent);
-        background: rgba(255, 255, 255, 0.04);
-    }
+    /* Mouse only: on touch, :hover sticks after a tap */
+    @media (hover: hover) and (pointer: fine) {
+        .course-item:hover {
+            color: var(--accent);
+            background: rgba(255, 255, 255, 0.04);
+        }
 
-    body.light-theme .course-item:hover {
-        background: rgba(0, 0, 0, 0.04);
+        body.light-theme .course-item:hover {
+            background: rgba(0, 0, 0, 0.04);
+        }
     }
 
     .course-item.is-selected {
@@ -277,6 +280,17 @@
         .course-item .white-talk-bubble {
             width: 86vw;
             left: 0;
+        }
+    }
+
+    /* Rows a thumb can hit, with no gaps between them */
+    @media (pointer: coarse) {
+        .edu-course-col {
+            gap: 0;
+        }
+
+        .course-item {
+            padding-block: 8px;
         }
     }
 }

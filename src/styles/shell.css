@@ -42,8 +42,11 @@
         transition: color 0.2s ease;
     }
 
-    .left-panel a:hover {
-        color: var(--accent);
+    /* Mouse only: on touch, :hover sticks after a tap */
+    @media (hover: hover) and (pointer: fine) {
+        .left-panel a:hover {
+            color: var(--accent);
+        }
     }
 
     .right-panel {
@@ -166,8 +169,10 @@
         align-items: center;
     }
 
-    .breadcrumb-link:hover {
-        color: var(--accent);
+    @media (hover: hover) and (pointer: fine) {
+        .breadcrumb-link:hover {
+            color: var(--accent);
+        }
     }
 
     .breadcrumb-sep {

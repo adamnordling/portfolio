@@ -22,12 +22,16 @@
             color 0.15s ease;
     }
 
-    :is(.course-item, .sub-skill-item):is(:hover, .is-selected) > .item-trigger::before {
+    :is(.course-item, .sub-skill-item).is-selected > .item-trigger::before {
         color: inherit;
+        transform: rotate(-90deg);
     }
 
-    :is(.course-item, .sub-skill-item).is-selected > .item-trigger::before {
-        transform: rotate(-90deg);
+    /* Mouse only: on touch, :hover sticks after a tap */
+    @media (hover: hover) and (pointer: fine) {
+        :is(.course-item, .sub-skill-item):hover > .item-trigger::before {
+            color: inherit;
+        }
     }
 
     /* Triangle pointer, pointing down */
@@ -137,8 +141,11 @@
         cursor: pointer;
     }
 
-    .bubble-close-btn:hover {
-        color: var(--accent);
+    /* Mouse only: on touch, :hover sticks after a tap */
+    @media (hover: hover) and (pointer: fine) {
+        .bubble-close-btn:hover {
+            color: var(--accent);
+        }
     }
 
     /* Only the body scrolls, so the pointer under the bubble is never clipped */
@@ -233,8 +240,11 @@
         text-decoration: none;
     }
 
-    .course-ext-btn:hover {
-        border-color: var(--accent);
-        color: var(--accent);
+    /* Mouse only: on touch, :hover sticks after a tap */
+    @media (hover: hover) and (pointer: fine) {
+        .course-ext-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
     }
 }

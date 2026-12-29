@@ -89,9 +89,12 @@
         text-decoration: none;
     }
 
-    .page-toc a:hover {
-        color: var(--accent);
-        border-color: var(--accent);
+    /* Mouse only: on touch, :hover sticks after a tap */
+    @media (hover: hover) and (pointer: fine) {
+        .page-toc a:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+        }
     }
 
     .page-card {

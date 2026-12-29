@@ -24,9 +24,15 @@
         transition: border-color 0.25s ease;
     }
 
-    .filter-trigger:hover,
     .filter-trigger:focus-visible {
         border-color: var(--accent);
+    }
+
+    /* Mouse only: on touch, :hover sticks after a tap */
+    @media (hover: hover) and (pointer: fine) {
+        .filter-trigger:hover {
+            border-color: var(--accent);
+        }
     }
 
     .filter-menu {
@@ -84,18 +90,26 @@
             color 0.15s ease;
     }
 
-    .filter-btn:hover,
     .filter-btn:focus-visible {
         background: rgba(255, 255, 255, 0.08);
         color: var(--text-primary);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .filter-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-primary);
+        }
     }
 
     body.light-theme .filter-menu {
         box-shadow: 0 10px 28px rgba(0, 0, 0, 0.15);
     }
 
-    body.light-theme .filter-btn:hover {
-        background: rgba(0, 0, 0, 0.05);
+    @media (hover: hover) and (pointer: fine) {
+        body.light-theme .filter-btn:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
     }
 
     .filter-btn.active {

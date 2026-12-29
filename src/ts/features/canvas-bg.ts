@@ -292,6 +292,7 @@ export function initCanvasBackground(): void {
         '.activity-title',
         '.activity-desc',
         '.activity-time',
+        '.activity-more',
         '.activity-skeleton',
         '.footer-links a',
         '.meta-row-bottom > span',

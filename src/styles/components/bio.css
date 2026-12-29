@@ -55,9 +55,11 @@
         user-select: none;
     }
 
-    .intro-quote.bio-card:hover .bio-hint {
-        text-decoration: underline;
-        text-underline-offset: 4px;
+    @media (hover: hover) and (pointer: fine) {
+        .intro-quote.bio-card:hover .bio-hint {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
     }
 
     .bio-chevron {

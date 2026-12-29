@@ -187,10 +187,12 @@
         border: none;
     }
 
-    .desc-hint:hover,
-    .app-card:not(.fits) .app-text:hover .desc-hint {
-        text-decoration: underline;
-        text-underline-offset: 4px;
+    @media (hover: hover) and (pointer: fine) {
+        .desc-hint:hover,
+        .app-card:not(.fits) .app-text:hover .desc-hint {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
     }
 
     .app-card.fits .desc-hint {
@@ -296,10 +298,6 @@
         user-select: none;
     }
 
-    .header-cli-repo-link:hover {
-        color: var(--accent);
-    }
-
     .header-cli-repo-link .cli-sep {
         color: color-mix(in srgb, var(--text-muted) 60%, var(--border-color));
     }
@@ -308,8 +306,14 @@
         color: var(--text-secondary);
     }
 
-    .header-cli-repo-link:hover .cli-file {
-        color: var(--accent);
+    @media (hover: hover) and (pointer: fine) {
+        .header-cli-repo-link:hover {
+            color: var(--accent);
+        }
+
+        .header-cli-repo-link:hover .cli-file {
+            color: var(--accent);
+        }
     }
 
     .header-cli-repo-link .cli-arrow {

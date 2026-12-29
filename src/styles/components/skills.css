@@ -181,13 +181,16 @@
             background 0.15s ease;
     }
 
-    .sub-skill-item:hover {
-        color: var(--accent);
-        background: rgba(255, 255, 255, 0.04);
-    }
+    /* Mouse only: on touch, :hover sticks after a tap */
+    @media (hover: hover) and (pointer: fine) {
+        .sub-skill-item:hover {
+            color: var(--accent);
+            background: rgba(255, 255, 255, 0.04);
+        }
 
-    body.light-theme .sub-skill-item:hover {
-        background: rgba(0, 0, 0, 0.04);
+        body.light-theme .sub-skill-item:hover {
+            background: rgba(0, 0, 0, 0.04);
+        }
     }
 
     .sub-skill-item.is-selected {
@@ -242,5 +245,16 @@
         outline-offset: 2px;
         background: color-mix(in srgb, var(--accent) 10%, transparent);
         color: var(--accent);
+    }
+
+    /* Rows a thumb can hit: the gaps between them become part of the rows */
+    @media (pointer: coarse) {
+        .skill-vertical-list {
+            gap: 0;
+        }
+
+        .sub-skill-item {
+            padding-block: 6px;
+        }
     }
 }

@@ -134,7 +134,7 @@ function renderProject(project: Project, index: number): string {
         )
         .join('\n');
 
-    return `<article class="app-card" data-category="${category}" tabindex="0" ${translated('aria-label', cardName)}>
+    return `<article class="app-card" data-category="${category}" tabindex="-1" ${translated('aria-label', cardName)}>
         <div class="app-img-container">
             <div class="app-status-badge${isInDevelopment ? '' : ' is-live'}">
                 <span class="status-dot"></span>

@@ -23,14 +23,20 @@
         flex-wrap: wrap;
         align-items: center;
         gap: 4px 18px;
+        /* Nothing above the figures, so the line ends level with them. With the line, the left is as wide
+           as the right, which keeps them centred */
+        padding: 0 10px 12px 8px;
     }
 
     .stat-pill {
         display: inline-flex;
+        flex: 1;
         align-items: center;
+        justify-content: center;
         gap: 6px;
         font-family: var(--font-mono), monospace;
         font-size: 0.75rem;
+        line-height: 1;
         color: var(--text-secondary);
         cursor: default;
         user-select: none;
